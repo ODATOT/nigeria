@@ -606,9 +606,11 @@ th{background:#eef3ef;font-weight:700} tr:last-child td{border-bottom:none}
 .chain div.proof{border-color:#2f8a57;background:#e9f6ee}
 .plat td{font-size:13.6px;vertical-align:top}.plat th{font-size:13px}
 .plat td:first-child{font-weight:700;white-space:nowrap}
-.rings{display:flex;justify-content:center;align-items:center;margin:6px 0}
-.ring{border-radius:50%;display:flex;align-items:flex-start;justify-content:center;text-align:center;font-size:13.5px;padding-top:10px;box-sizing:border-box}
-.ring b{display:block;font-size:15px}
+.nest{border:2px solid;border-radius:16px;padding:10px 14px 14px;text-align:center}
+.nest>b{display:block;font-size:17px}.nest>span{display:block;font-size:14px;color:#3d4a44;margin-bottom:10px}
+.nest.n1{background:#eef4fb;border-color:#4a7fc1}.nest.n2{background:#e9f6ee;border-color:#2f8a57}.nest.n3{background:#fff6dc;border-color:#c98a00;margin-bottom:0}.nest.n3>span{margin-bottom:0}
+.howto .r,.howto .hd{grid-template-columns:38px 2.4fr .7fr}
+@media (max-width:900px){.howto .r,.howto .hd{grid-template-columns:1fr}}
 .lane{border:2px dashed #9aa9a1;border-radius:14px;padding:10px 14px}
 
 </style>
@@ -770,9 +772,9 @@ th{background:#eef3ef;font-weight:700} tr:last-child td{border-bottom:none}
 <div class="kicker">Government · impact</div>
 <h1>Value for users, <em>and for the people around them</em></h1>
 <div class="grid g2"><div>
-<div class="rings"><div class="ring" style="width:380px;height:380px;background:#eef4fb;border:2px solid #4a7fc1"><div><b>Society / sector</b>savings, SMEs, policy data
-<div class="ring" style="width:270px;height:270px;margin:8px auto 0;background:#e9f6ee;border:2px solid #2f8a57"><div><b>Indirect</b>households, customers, workers
-<div class="ring" style="width:150px;height:150px;margin:8px auto 0;background:#fff6dc;border:2px solid #c98a00"><div><b>Direct</b>your users</div></div></div></div></div></div></div></div>
+<div class="nest n1"><b>Society / sector</b><span>savings mobilised · SMEs grow · data for policy</span>
+<div class="nest n2"><b>Indirect beneficiaries</b><span>households · customers · workers</span>
+<div class="nest n3"><b>Direct beneficiaries</b><span>your users (counted in your data)</span></div></div></div></div>
 <div><div class="card tint-g"><h3>Simple formula</h3><p><b>Direct</b> = active users in your data<br><b>Indirect</b> = direct × people around each user<br><b>Value</b> = what changes for each person (money, time, access)</p></div>
 <div class="card tint-y" style="margin-top:10px"><h3>Example · ajo savings app</h3><p>300 members (direct, 72% women traders) × ~5 per household (assumption, check NBS / DHS) ≈ <b>1,500 people</b>.<br>Value: ₦18M saved on time, 96% payouts on schedule, no lost notebook.</p></div>
 <p class="note">Always write the <b>assumption</b> and its <b>source</b>. A guess with a source beats a big number with none.</p></div></div>
@@ -1346,32 +1348,20 @@ Don't add achievements without evidence.</pre></div>
       var notesBtn = document.getElementById("notesToggle");
       window.fitOne = fitOne;
       function fitOne(sl){
-        var tps = Array.from(sl.querySelectorAll('.tp'));
-        function fitRaw(targetSl){
-          var inn = targetSl.querySelector('.inner');
-          if(!inn) return;
-          var lo = 0.45, hi = Math.max(0.6, targetSl.clientWidth / 1200);
-          inn.style.zoom = hi;
-          if(targetSl.scrollHeight <= targetSl.clientHeight + 2) return;
-          for(var k = 0; k < 14; k++){
-            var mid = (lo + hi) / 2;
-            inn.style.zoom = mid;
-            if(targetSl.scrollHeight <= targetSl.clientHeight + 2) lo = mid; else hi = mid;
-          }
-          inn.style.zoom = lo;
+        return fitRaw(sl);
+      }
+      function fitRaw(targetSl){
+        var inn = targetSl.querySelector('.inner');
+        if(!inn) return;
+        var lo = 0.4, hi = Math.max(0.6, Math.min(targetSl.clientWidth / 1000, 2.2));
+        inn.style.zoom = hi;
+        if(targetSl.scrollHeight <= targetSl.clientHeight + 2) return;
+        for(var k = 0; k < 14; k++){
+          var mid = (lo + hi) / 2;
+          inn.style.zoom = mid;
+          if(targetSl.scrollHeight <= targetSl.clientHeight + 2) lo = mid; else hi = mid;
         }
-        if(!tps.length) return fitRaw(sl);
-        var onIdx = Math.max(0, tps.findIndex(function(p){ return p.classList.contains('on'); }));
-        var best = 9;
-        tps.forEach(function(p){
-          tps.forEach(function(q){ q.classList.toggle('on', q === p); });
-          fitRaw(sl);
-          var inn = sl.querySelector('.inner');
-          best = Math.min(best, inn ? (Number(inn.style.zoom) || 1) : 1);
-        });
-        tps.forEach(function(p, idx){ p.classList.toggle('on', idx === onIdx); });
-        var inn = sl.querySelector('.inner');
-        if(inn) inn.style.zoom = best;
+        inn.style.zoom = lo;
       }
       function showSlide(value){
         index = Math.max(0, Math.min(slides.length - 1, value));
