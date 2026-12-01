@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>일간 분석 리포트 대시보드 (샘플)</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 고정 문구는 data-i18n 키로 표시하며, 한국어/영어 문장은 js/app.js 의 STATIC 에 있습니다. -->
+  <header class="top">
+    <div class="top-inner">
+      <div class="brand">
+        <h1 data-i18n="title">일간 분석 리포트</h1>
+        <p><span id="report-date"></span> · <span data-i18n="service">샘플 인터넷 서비스</span></p>
+      </div>
+      <div class="top-actions">
+        <div class="seg lang" role="group" aria-label="언어 / Language">
+          <button type="button" data-lang="ko" lang="ko">한국어</button>
+          <button type="button" data-lang="en" lang="en">English</button>
+        </div>
+        <button id="theme" class="ghost" type="button">테마: 자동</button>
+      </div>
+    </div>
+    <div class="filters" role="group" aria-label="리포트 조건">
+      <div class="f-item">
+        <label for="date" data-i18n="date">기준일</label>
+        <div class="date-nav">
+          <button id="prev" class="ghost icon" type="button" aria-label="전날">‹</button>
+          <input id="date" type="date">
+          <button id="next" class="ghost icon" type="button" aria-label="다음 날">›</button>
+        </div>
+      </div>
+      <div class="f-item">
+        <span class="f-label" id="range-label" data-i18n="range">추세 기간</span>
+        <div class="seg" role="group" aria-labelledby="range-label">
+          <button type="button" data-range="7" data-i18n="d7">7일</button>
+          <button type="button" data-range="30" data-i18n="d30">30일</button>
+          <button type="button" data-range="90" data-i18n="d90">90일</button>
+        </div>
+      </div>
+      <div class="f-item">
+        <label for="cmp" data-i18n="cmp">비교 기준</label>
+        <select id="cmp">
+          <option value="prev" data-i18n="cmpPrev">전일</option>
+          <option value="week" data-i18n="cmpWeek">전주 같은 요일</option>
+        </select>
+      </div>
+    </div>
+    <nav class="tabs" role="tablist" aria-label="리포트 구성">
+      <button class="tab" role="tab" data-tab="summary" data-i18n="tabSummary">요약</button>
+      <button class="tab" role="tab" data-tab="basic" data-i18n="tabBasic">1. 기본 분석</button>
+      <button class="tab" role="tab" data-tab="composite" data-i18n="tabComposite">2. 복합 분석</button>
+      <button class="tab" role="tab" data-tab="social" data-i18n="tabSocial">3. 사회 분석</button>
+      <button class="tab" role="tab" data-tab="infra" data-i18n="tabInfra">4. 인프라·비용</button>
+    </nav>
+  </header>
+
+  <main>
+    <p class="notice"><span data-i18n="notice1">이 화면의 모든 수치, 회사명, 이벤트는 구조를 보여 주기 위한</span> <strong data-i18n="notice2">가상 샘플 데이터</strong><span data-i18n="notice3">입니다.</span></p>
+    <div id="view"></div>
+  </main>
+
+  <footer class="foot" data-i18n="footer">샘플 대시보드 · 데이터 원본: js/data.js (실데이터 연결 시 이 파일을 교체) · 번역 사전: js/i18n.js</footer>
+
+  <script src="js/data.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/charts.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
