@@ -606,6 +606,268 @@ document.addEventListener('click',later,true);document.addEventListener('keyup',
   </style>
   <link rel="stylesheet" href="daily-feedback.css" />
   <script src="./shared/lms-header.js?v=20261118-unified"></script>
+<style id="day7-slides">
+#slideDeck {
+  --bg:#f4f7f3;--card:#fff;--ink:#1d2a24;--muted:#5b6b63;--line:#dbe4de;--green:#1f7a52;--green-soft:#dcefe4;--blue:#2c5ea8;--blue-soft:#e3ecf8;--gold:#8a6400;--gold-soft:#f6edd2;--red:#b0383b;--red-soft:#f8e4e3;--purple:#6a4bb0;--purple-soft:#ece6f8;--code:#f1f4f0;
+}
+#slideDeck .slide-stage { min-height:600px; aspect-ratio:auto; position:relative; overflow:hidden; }
+#slideDeck .slide-stage .slide {
+  position:absolute;inset:0;padding:28px 40px;overflow-y:auto;display:none;
+  background-image:linear-gradient(#e6ece8 1px,transparent 1px),linear-gradient(90deg,#e6ece8 1px,transparent 1px);
+  background-size:44px 44px;background-color:var(--bg);color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+#slideDeck .slide-stage .slide.active { display:flex; flex-direction:column; justify-content:safe center; }
+#slideDeck .slide-stage .slide.active > .inner { width:100%; flex:0 0 auto; }
+#slideDeck .slide-stage .slide .inner { margin:0 auto; position:relative; max-width:1200px; }
+#slideDeck * { box-sizing:border-box }
+#slideDeck .kicker { font-size:15px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:10px }
+#slideDeck .kicker.g { color:var(--green) }
+#slideDeck h1 { font-size:46px;line-height:1.1;margin:0 0 14px;letter-spacing:-.02em;font-weight:800 }
+#slideDeck h1 em { font-style:normal;color:var(--green) }
+#slideDeck h1 .b { color:var(--blue) }
+#slideDeck h2 { font-size:24px;margin:18px 0 10px }
+#slideDeck h3 { font-size:19px;margin:0 0 8px }
+#slideDeck p, #slideDeck li { font-size:18px;line-height:1.5;margin:0 0 8px }
+#slideDeck .lead { font-size:21px;color:var(--muted);margin:0 0 20px;max-width:1150px }
+#slideDeck .grid { display:grid;gap:16px }
+#slideDeck .g2 { grid-template-columns:1fr 1fr }
+#slideDeck .g3 { grid-template-columns:repeat(3,1fr) }
+#slideDeck .g4 { grid-template-columns:repeat(4,1fr) }
+#slideDeck .g5 { grid-template-columns:repeat(5,1fr) }
+#slideDeck .card { background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px }
+#slideDeck .card p, #slideDeck .card li { font-size:16.5px }
+#slideDeck .card h3 small { font-weight:500;color:var(--muted);font-size:14px }
+#slideDeck .tint-g { background:var(--green-soft);border-color:#b9dcc8 }
+#slideDeck .tint-b { background:var(--blue-soft);border-color:#c3d4ee }
+#slideDeck .tint-y { background:var(--gold-soft);border-color:#e6d7a8 }
+#slideDeck .tint-r { background:var(--red-soft);border-color:#ecc3c1 }
+#slideDeck .tint-p { background:var(--purple-soft);border-color:#d5caef }
+#slideDeck code { font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px;background:var(--code);padding:1px 6px;border-radius:6px }
+#slideDeck pre { font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14.5px;line-height:1.55;background:#fbfcfa;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0;white-space:pre-wrap }
+#slideDeck pre.term { background:#1f2a25;color:#e6f2ea;border-color:#1f2a25 }
+#slideDeck table { width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line) }
+#slideDeck th, #slideDeck td { text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);font-size:15.5px;vertical-align:top }
+#slideDeck th { background:#eef3ef;font-weight:700 }
+#slideDeck tr:last-child td { border-bottom:none }
+#slideDeck .goal { display:flex;gap:14px;align-items:center;background:var(--gold-soft);border-left:6px solid #b08a2a;border-radius:12px;padding:12px 18px;margin:0 0 18px }
+#slideDeck .goal b.tag { background:#fbf3d9;border-radius:8px;padding:4px 10px;font-size:15px }
+#slideDeck .goal span { font-size:19px;color:var(--gold);font-weight:600 }
+#slideDeck .pills { display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap }
+#slideDeck .pill { border:1.5px solid #9ccab2;border-radius:999px;padding:6px 14px;font-weight:600;color:var(--green);font-size:15px;background:#fff }
+#slideDeck .pill.dark { background:var(--green-soft);border-color:var(--green-soft);color:#174c35;letter-spacing:.08em }
+#slideDeck .timer { position:absolute;right:0;top:0;border:2px solid #79b394;background:var(--green-soft);border-radius:16px;padding:12px 22px;font-family:"JetBrains Mono",monospace;font-size:34px;color:#174c35;cursor:pointer;user-select:none }
+#slideDeck .timer.run { background:#fff7da;border-color:#c9a33b }
+#slideDeck .timer.done { background:var(--red-soft);border-color:var(--red);color:var(--red) }
+#slideDeck .timer ~ h1 { padding-right:230px }
+#slideDeck .steps { display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px }
+#slideDeck .step { background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px }
+#slideDeck .step .n { font-weight:800;color:var(--green);font-size:18px }
+#slideDeck .step b { display:block;font-size:17px;margin:4px 0 }
+#slideDeck .step p { font-size:15.5px;margin:0;color:var(--muted) }
+#slideDeck .say { border-left:5px solid var(--green);background:#fff;border-radius:0 12px 12px 0;padding:10px 16px;font-size:17.5px;font-style:italic;margin:12px 0 }
+#slideDeck .note { font-size:14.5px;color:var(--muted) }
+#slideDeck .fileref { display:inline-block;font-family:"JetBrains Mono",monospace;font-size:13.5px;background:var(--gold-soft);color:var(--gold);border-radius:6px;padding:2px 8px;margin:2px 4px 2px 0 }
+#slideDeck .x { color:var(--red);font-weight:700 }
+#slideDeck .v { color:var(--green);font-weight:700 }
+#slideDeck .big-q { font-size:28px;font-weight:700;text-align:center;background:linear-gradient(90deg,#e3ecf8,#e4f1ea);border:1.5px solid #b9cbe6;border-radius:16px;padding:18px;margin:6px 0 18px }
+#slideDeck .flow { display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin:10px 0 }
+#slideDeck .flow .f { flex:1;min-width:120px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center }
+#slideDeck .flow .f b { display:block;font-size:17px }
+#slideDeck .flow .f span { font-size:13.5px;color:var(--muted) }
+#slideDeck .flow .f.on { border-color:var(--green);background:var(--green-soft) }
+#slideDeck .flow .a { align-self:center;color:var(--muted);font-size:20px }
+#slideDeck .video { display:flex;gap:18px;align-items:center;background:#fff;border:1.5px solid #e3b5b5;border-radius:16px;padding:16px 20px;text-decoration:none;color:inherit }
+#slideDeck .video .play { width:64px;height:46px;border-radius:12px;background:#d33;color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;flex:none }
+@media (max-width:900px) {
+#slideDeck .g2, #slideDeck .g3, #slideDeck .g4, #slideDeck .g5, #slideDeck .steps { grid-template-columns:1fr }
+#slideDeck h1 { font-size:32px }
+#slideDeck .timer { position:static;display:inline-block;margin-bottom:10px }
+#slideDeck .timer ~ h1 { padding-right:0 }
+}
+#slideDeck .vsplit { display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,440px);gap:26px;align-items:center }
+#slideDeck .vsplit.wide { grid-template-columns:minmax(0,1fr) minmax(320px,420px) }
+#slideDeck .vsplit.fl { grid-template-columns:minmax(300px,440px) minmax(0,1fr) }
+#slideDeck .g3x { display:grid;grid-template-columns:1fr minmax(260px,400px) 1fr;gap:16px;align-items:center }
+#slideDeck .fig { margin:0 }
+#slideDeck .fig .viz { display:block;width:100%;height:auto;overflow:visible }
+#slideDeck .fig figcaption { text-align:center;font-size:14px;color:var(--muted);margin-top:6px }
+#slideDeck .ico { margin-bottom:6px }
+#slideDeck .osh { display:flex;align-items:center;gap:10px }
+#slideDeck .emo { font-size:24px }
+#slideDeck .video .thumb { position:relative;flex:none;width:200px;border-radius:12px;overflow:hidden;background:#222;min-height:60px }
+#slideDeck .video .thumb img { display:block;width:100% }
+#slideDeck .video .thumb .play { position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) }
+@media (max-width:900px) {
+#slideDeck .vsplit, #slideDeck .vsplit.wide, #slideDeck .vsplit.fl, #slideDeck .g3x { grid-template-columns:1fr }
+}
+#slideDeck .steps.s5 { grid-template-columns:repeat(5,1fr) }
+#slideDeck .abc { display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px;font-size:14px }
+#slideDeck .abc span { background:#fff;border:1px solid #e6d7a8;border-radius:999px;padding:3px 10px }
+#slideDeck .abc b { color:var(--green) }
+#slideDeck .abc i { color:var(--muted);font-size:13px }
+#slideDeck .roles .role { padding:14px 14px 12px }
+#slideDeck .roles .ico { margin-bottom:2px }
+#slideDeck .roles h3 { margin:2px 0 4px;font-size:17px }
+#slideDeck .roles .q { font-size:14px;font-weight:700;margin:0 0 6px;min-height:40px }
+#slideDeck .roles .two { display:grid;grid-template-columns:1fr;gap:4px;font-size:12.5px;line-height:1.6 }
+#slideDeck .roles .two code { font-size:11.5px;word-break:break-all }
+#slideDeck .roles .lab { display:block;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em }
+#slideDeck .roles .out { font-size:13px;font-weight:700;margin:8px 0 0;color:var(--ink) }
+#slideDeck .diffs .card { padding:10px 14px;font-size:14px }
+#slideDeck .diffs b { display:block;margin-bottom:2px }
+#slideDeck .howto { display:grid;gap:7px }
+#slideDeck .howto .hd { display:grid;grid-template-columns:38px 1.25fr 1fr;gap:12px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:0 12px }
+#slideDeck .howto .r { display:grid;grid-template-columns:38px 1.25fr 1fr;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px }
+#slideDeck .howto .n { width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px }
+#slideDeck .howto .do { font-size:15.5px;line-height:1.45 }
+#slideDeck .howto .do code { white-space:normal;word-break:break-word }
+#slideDeck .howto .see { font-size:14.5px;color:var(--muted);border-left:3px solid var(--green-soft);padding-left:10px }
+#slideDeck .hsplit { display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:18px;align-items:start }
+@media (max-width:900px) {
+#slideDeck .hsplit, #slideDeck .howto .r, #slideDeck .howto .hd { grid-template-columns:1fr }
+}
+#slideDeck .tabs { display:flex;gap:8px;margin:12px 0 10px;flex-wrap:wrap }
+#slideDeck .tabs .tb { border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font:700 15px Inter,system-ui,sans-serif;color:var(--muted);cursor:pointer }
+#slideDeck .tabs .tb b { display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);margin-right:8px;font-size:13px }
+#slideDeck .tabs .tb.on { border-color:var(--green);color:var(--green);background:var(--green-soft) }
+#slideDeck .tabs .tb.on b { background:var(--green);color:#fff }
+#slideDeck .tp { display:none }
+#slideDeck .tp.on { display:block }
+#slideDeck .mflow { display:grid;grid-template-columns:repeat(4,1fr);gap:10px }
+#slideDeck .mflow .ms { background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;position:relative }
+#slideDeck .mflow .ms .no { display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;margin-bottom:6px }
+#slideDeck .mflow .ms b { display:block;font-size:17px }
+#slideDeck .mflow .ms span:last-child { font-size:14px;color:var(--muted) }
+#slideDeck .pbox { display:flex;align-items:flex-start;gap:8px;background:#1e2a25;border-radius:10px;padding:8px 10px;margin:6px 0 2px }
+#slideDeck .pbox code { background:none;color:#e8f3ec;font-size:13.5px;white-space:pre-wrap;flex:1;padding:0 }
+#slideDeck .pbox .copy { border:0;background:#2f4a3f;color:#fff;border-radius:7px;padding:4px 10px;font:700 12px Inter,system-ui,sans-serif;cursor:pointer }
+#slideDeck .pbox .copy.ok { background:var(--green) }
+#slideDeck .chks { display:grid;grid-template-columns:1fr 1fr;gap:8px }
+#slideDeck .chk { display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:600 15px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer }
+#slideDeck .chk i { width:22px;height:22px;border-radius:6px;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-style:normal }
+#slideDeck .chk.on { border-color:var(--green);background:var(--green-soft) }
+#slideDeck .chk.on i { background:var(--green);border-color:var(--green);color:#fff }
+#slideDeck .chk.on i::after { content:"✓";font-weight:800 }
+@media (max-width:900px) {
+#slideDeck .mflow, #slideDeck .chks { grid-template-columns:1fr 1fr }
+}
+#slideDeck .cs td, #slideDeck .cs th { padding:6px 10px }
+#slideDeck .cs td:first-child { white-space:nowrap }
+#slideDeck .cs code { white-space:nowrap }
+#slideDeck .ide { display:grid;grid-template-columns:120px 1fr 200px;grid-template-rows:1fr 70px;gap:6px;background:#2a3530;border-radius:14px;padding:8px;min-height:300px }
+#slideDeck .ide>div { border-radius:8px;padding:8px 10px;font-size:13.5px;color:#e8f3ec }
+#slideDeck .ide .ex { background:#34423b;grid-row:1/3 }
+#slideDeck .ide .ed { background:#fbfcfa;color:#1d2a24;font-family:"JetBrains Mono",monospace;font-size:12.5px }
+#slideDeck .ide .ag { background:#e3ecf8;color:#1d2a24;grid-row:1/3 }
+#slideDeck .ide .te { background:#1b2420;font-family:"JetBrains Mono",monospace;font-size:12.5px }
+#slideDeck .ide b.l { display:inline-block;background:#f6edd2;color:#8a6400;border-radius:6px;padding:1px 7px;font:700 12px Inter,sans-serif;margin-bottom:6px }
+#slideDeck .ide .del { background:#f8e4e3 }
+#slideDeck .ide .add { background:#dcefe4 }
+#slideDeck .status { display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700 }
+#slideDeck .ok { background:#dcefe4;color:#174c35 }
+#slideDeck .warn { background:#f6edd2;color:#8a6400 }
+#slideDeck .bad { background:#f8e4e3;color:#b0383b }
+#slideDeck .tree { font-family:"JetBrains Mono",monospace;font-size:14px;line-height:1.6;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;white-space:pre }
+#slideDeck .tree i { font-style:normal;color:var(--muted) }
+#slideDeck .phone { border:8px solid #1d2a24;border-radius:26px;overflow:hidden;max-width:260px;margin:0 auto;background:#fff }
+#slideDeck .phone img { display:block;width:100% }
+#slideDeck .ck { display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#b08a2a;color:#fff;font-weight:800;font-size:14px;margin-right:6px }
+#slideDeck .fbcard { background:#fffdf3;border:2px dashed #e6d7a8;border-radius:14px;padding:12px 16px }
+#slideDeck .fbcard p { margin:4px 0;font-size:16px }
+#slideDeck .dmap { display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px }
+#slideDeck .dmap .st { border-radius:16px;padding:14px 16px;border:2px solid var(--line);background:#fff;position:relative }
+#slideDeck .dmap .st h3 { margin:0 0 4px;font-size:22px }
+#slideDeck .dmap .st .q { font-size:16px;font-weight:700;margin:4px 0 8px }
+#slideDeck .dmap .st p { margin:4px 0;font-size:14.5px }
+#slideDeck .dmap .st .k { display:inline-block;font:700 13px "JetBrains Mono",monospace;background:#1d2a24;color:#f6edd2;border-radius:6px;padding:2px 8px;margin:2px 0 }
+#slideDeck .dmap .s1 { border-color:#4a7fc1;background:#eef4fb }
+#slideDeck .dmap .s2 { border-color:#1f7a52;background:#eaf5ee }
+#slideDeck .dmap .s3 { border-color:#b08a2a;background:#fbf5e3 }
+#slideDeck .dmap .s4 { border-style:dashed;background:#f6f6f3;color:#5b6b63 }
+#slideDeck .dmap .num { position:absolute;top:-12px;left:14px;background:#1d2a24;color:#fff;border-radius:999px;padding:1px 10px;font-weight:800;font-size:13px }
+#slideDeck .trend { display:grid;grid-template-columns:repeat(5,1fr);gap:10px }
+#slideDeck .trend .card { padding:14px }
+#slideDeck .trend .ico { font-size:30px;display:block;margin-bottom:4px }
+#slideDeck .trend h3 { font-size:17px;margin:2px 0 6px }
+#slideDeck .trend p { font-size:14.5px;margin:0 }
+#slideDeck .ladder { display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end }
+#slideDeck .ladder .card { border-width:2px }
+#slideDeck .ladder .l1 { min-height:150px }
+#slideDeck .ladder .l2 { min-height:180px }
+#slideDeck .ladder .l3 { min-height:210px }
+#slideDeck .sample { background:#fbfcfa;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:13px/1.5 "JetBrains Mono",monospace;white-space:pre;overflow:hidden }
+#slideDeck .qcard { background:#fffdf3;border:2px solid #e6d7a8;border-radius:14px;padding:12px 16px }
+#slideDeck .qcard b { color:#8a6400 }
+#slideDeck .roles { display:grid;grid-template-columns:repeat(4,1fr);gap:10px }
+#slideDeck .roles .card { border-width:2px }
+#slideDeck .roles .ico { font-size:34px;display:block }
+#slideDeck .roles h3 { margin:2px 0 6px;font-size:21px }
+#slideDeck .roles p { font-size:15px;margin:3px 0 }
+#slideDeck .scn { display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0 }
+#slideDeck .scn div { border:2px solid #4a7fc1;background:#eef4fb;border-radius:12px;padding:8px 10px;font-size:15px }
+#slideDeck .scn b { display:block;font-size:12px;color:#5b6b63;font-family:"JetBrains Mono",monospace }
+#slideDeck .demo li { margin:5px 0;font-size:18px }
+#slideDeck .chain { display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:8px 0 }
+#slideDeck .chain div { flex:1 1 120px;border:2px solid #4a7fc1;background:#eef4fb;border-radius:12px;padding:8px 10px;font-size:14.5px;position:relative }
+#slideDeck .chain div>b:first-child { display:block;font-size:11.5px;color:#5b6b63;font-family:"JetBrains Mono",monospace;text-transform:uppercase }
+#slideDeck .chain div.wow { border-color:#c98a00;background:#fff6dc }
+#slideDeck .chain div.proof { border-color:#2f8a57;background:#e9f6ee }
+#slideDeck .plat td { font-size:13.6px;vertical-align:top }
+#slideDeck .plat th { font-size:13px }
+#slideDeck .plat td:first-child { font-weight:700;white-space:nowrap }
+#slideDeck .nest { border:2px solid;border-radius:16px;padding:10px 14px 14px;text-align:center }
+#slideDeck .nest>b { display:block;font-size:17px }
+#slideDeck .nest>span { display:block;font-size:14px;color:#3d4a44;margin-bottom:10px }
+#slideDeck .nest.n1 { background:#eef4fb;border-color:#4a7fc1 }
+#slideDeck .nest.n2 { background:#e9f6ee;border-color:#2f8a57 }
+#slideDeck .nest.n3 { background:#fff6dc;border-color:#c98a00;margin-bottom:0 }
+#slideDeck .nest.n3>span { margin-bottom:0 }
+#slideDeck .howto .r, #slideDeck .howto .hd { grid-template-columns:38px 2.4fr .7fr }
+@media (max-width:900px) {
+#slideDeck .howto .r, #slideDeck .howto .hd { grid-template-columns:1fr }
+}
+#slideDeck .lane { border:2px dashed #9aa9a1;border-radius:14px;padding:10px 14px }
+#slideDeck .big7 { display:grid;grid-template-columns:repeat(5,1fr);gap:8px }
+#slideDeck .big7 .card { padding:10px 12px }
+#slideDeck .big7 h3 { font-size:16px;margin:0 0 4px }
+#slideDeck .big7 p { font-size:13.5px;margin:0 }
+#slideDeck .big7 .n { display:inline-block;background:#1d2a24;color:#fff;border-radius:999px;font-weight:800;font-size:12px;padding:1px 8px;margin-bottom:4px }
+#slideDeck .proc td { font-size:14px;vertical-align:top }
+#slideDeck .proc td:first-child { font-weight:800;white-space:nowrap }
+#slideDeck .prog { display:flex;gap:4px;margin:0 0 10px;flex-wrap:wrap }
+#slideDeck .prog span { border:1.5px solid var(--line);border-radius:8px;padding:3px 9px;font-size:13px;font-weight:700;color:var(--muted);background:#fff }
+#slideDeck .prog span.done { background:#eef3f0;color:#7d8c84 }
+#slideDeck .prog span.on { background:var(--green);border-color:var(--green);color:#fff }
+#slideDeck .howto.w .r, #slideDeck .howto.w .hd { grid-template-columns:38px 2.1fr 1fr }
+#slideDeck .howto.w .do { font-size:15px }
+#slideDeck .skill { display:inline-block;background:#1d2a24;color:#fff;border-radius:7px;padding:1px 8px;font:700 14px ui-monospace,Menlo,monospace }
+#slideDeck .why4 .card h3 { font-size:19px;margin:0 0 6px }
+#slideDeck .why4 .card p, #slideDeck .why4 .card li { font-size:17px;line-height:1.5;margin:0 }
+#slideDeck .flow { display:flex;align-items:stretch;gap:8px;margin:18px 0 8px }
+#slideDeck .flow .fs { flex:1;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;position:relative }
+#slideDeck .flow .fs b { font-size:20px;color:var(--ink) }
+#slideDeck .flow .fs small { font-size:14.5px;color:var(--muted);line-height:1.4 }
+#slideDeck .flow .fn { font-size:12.5px;font-weight:800;color:var(--green);letter-spacing:.08em;text-transform:uppercase }
+#slideDeck .flow>i { align-self:center;font-style:normal;font-size:28px;color:#9aa9a1;font-weight:800 }
+#slideDeck .flow .fs.up { flex:1.35;background:var(--green-soft);border:2.5px dashed var(--green) }
+#slideDeck .flow .loopi { position:absolute;right:12px;top:6px;font-style:normal;font-size:30px;color:var(--green);font-weight:800 }
+#slideDeck .lstrip { display:flex;gap:5px;flex-wrap:wrap;margin:0 0 8px }
+#slideDeck .lstrip span { border:1.5px solid var(--line);border-radius:8px;padding:3px 10px;font-size:13.5px;font-weight:700;color:var(--muted);background:#fff }
+#slideDeck .lstrip span.on { background:var(--green);border-color:var(--green);color:#fff }
+#slideDeck .sc1 { background:var(--red-soft)!important }
+#slideDeck .sc2 { background:var(--gold-soft)!important }
+#slideDeck .sc3 { background:var(--green-soft)!important }
+#slideDeck .why4 ul { margin:0;padding-left:18px }
+#slideDeck .recipe td { font-size:15px;vertical-align:top }
+#slideDeck .recipe td:first-child { font-weight:800;white-space:nowrap }
+#slideDeck .ov>.card p { font-size:19px;line-height:1.5 }
+#slideDeck .ov>.card h3 { font-size:22px }
+#slideDeck .nextbox { background:var(--green);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;font-size:15px;margin-top:10px }
+@media (max-width:900px) {
+#slideDeck .howto.w .r, #slideDeck .howto.w .hd { grid-template-columns:1fr }
+}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -654,58 +916,282 @@ document.addEventListener('click',later,true);document.addEventListener('keyup',
         <div class="section-head"><div><p class="eyebrow">Briefing · 10 min</p><h2 class="section-title">Today's short guide slides</h2></div><p class="section-lead">Keep explanations under 10 minutes and move straight to team work. Move with ←/→; N key for lecture notes.</p></div>
         <div class="slide-deck" id="slideDeck">
           <div class="slide-stage" aria-live="polite">
-            <article class="slide dense active" data-note="Keep the lecture under 10 minutes. Today's success standard: before leaving, &#x27;what we'll build tomorrow and in what order&#x27; is written down."><div class="slide-inner">
-              <div class="viz-split"><div>
-              <span class="slide-kicker">Day 7 mission</span>
-              <h2 class="sm">In the morning <span class="hl">finish the design</span>,<br />in the afternoon <span class="hl">get feedback</span></h2>
-              <p>Today isn't a day for lots of code. It's the day to lock the design in docs so tomorrow's MVP build doesn't wobble.</p>
-              </div><figure class="viz-fig"><svg class="viz" viewBox="0 20 466 256" role="img" aria-label="Finish the design in the morning, get talks and feedback in the afternoon" font-family="Pretendard,DM Sans,sans-serif" style="" xmlns="http://www.w3.org/2000/svg"><defs><marker id="d1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EEF4EC"/></marker></defs><rect x="10" y="40" width="200" height="190" rx="18" fill="rgba(133,96,0,0.088)" stroke="#856000"/><circle cx="110" cy="92" r="26" fill="#F5F0BB"/><text x="110" y="150" text-anchor="middle" fill="#243B35" font-size="18" font-weight="900" >Morning</text><text x="110" y="176" text-anchor="middle" fill="#856000" font-size="14" font-weight="800" >Finish the design</text><text x="110" y="200" text-anchor="middle" fill="#4A605A" font-size="12" font-weight="700" >Flow · screens · data · API</text><path d="M216 135 H250" stroke="#4A605A" stroke-width="2.4" marker-end="url(#d1)"/><rect x="256" y="40" width="200" height="190" rx="18" fill="rgba(43,92,166,0.088)" stroke="#2B5CA6"/><circle cx="356" cy="92" r="26" fill="#F6F9F4" stroke="#2B5CA6" stroke-width="2.2"/><g transform="translate(344.0 80.0) scale(1.0)" fill="none" stroke="#2B5CA6" stroke-width="1.90" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></g><text x="356" y="150" text-anchor="middle" fill="#243B35" font-size="18" font-weight="900" >Afternoon</text><text x="356" y="176" text-anchor="middle" fill="#2B5CA6" font-size="14" font-weight="800" >Get feedback</text><text x="356" y="200" text-anchor="middle" fill="#4A605A" font-size="12" font-weight="700" >5-min talk · 3-min Q&amp;A</text><text x="233" y="262" text-anchor="middle" fill="#27765B" font-size="13.5" font-weight="900" >Before leaving: tomorrow's build order in writing!</text></svg></figure></div>
-              <div class="slide-grid steps"><div class="slide-card"><strong>Morning · Build</strong><span>Detailed design of 1 core flow</span></div><div class="slide-card"><strong>Morning · Spec</strong><span>Screen · data · API specs</span></div><div class="slide-card"><strong>Afternoon · Review</strong><span>5-min mid-term talk + 3-min Q&amp;A</span></div><div class="slide-card"><strong>Afternoon · Decide</strong><span>Confirm the feedback plan</span></div></div>
-            </div></article>
-            <article class="slide dense" data-note="Same principle as Day 2's &#x27;typical task&#x27; and Day 3's &#x27;vertical cycle&#x27;. If a team insists on 2+ flows, have them record one as &#x27;out of scope this time&#x27; in DECISION_LOG."><div class="slide-inner">
-              <span class="slide-kicker">Core user flow</span>
-              <h2 class="sm"><span class="hl">Exactly one</span> core user flow</h2>
-              <p>Don't design many features shallowly; design the most important flow deeply, all the way through.</p>
-              <div class="viz-strip"><svg class="viz" viewBox="0 0 1000 266" role="img" aria-label="Core flow from start screen, key action, result check to done, with failure and recovery path" font-family="Pretendard,DM Sans,sans-serif" style="" xmlns="http://www.w3.org/2000/svg"><defs><marker id="f1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D2E0FB"/></marker><marker id="f2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#F6D5CF"/></marker><marker id="f3" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D7EEDD"/></marker></defs><circle cx="90" cy="60" r="30" fill="#F6F9F4" stroke="#2B5CA6" stroke-width="2.2"/><g transform="translate(76.0 46.0) scale(1.1666666666666667)" fill="none" stroke="#2B5CA6" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></g><text x="90" y="112" text-anchor="middle" fill="#243B35" font-size="15" font-weight="900" >Start screen</text><text x="90" y="132" text-anchor="middle" fill="#4A605A" font-size="12.5" font-weight="700" >Open the QR attendance page</text><path class="flow" d="M126 60 H282" stroke="#2B5CA6" stroke-width="2.4" marker-end="url(#f1)"/><circle cx="320" cy="60" r="30" fill="#F6F9F4" stroke="#2B5CA6" stroke-width="2.2"/><g transform="translate(306.0 46.0) scale(1.1666666666666667)" fill="none" stroke="#2B5CA6" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></g><text x="320" y="112" text-anchor="middle" fill="#243B35" font-size="15" font-weight="900" >Key action</text><text x="320" y="132" text-anchor="middle" fill="#4A605A" font-size="12.5" font-weight="700" >Choose name → check in</text><path class="flow" d="M356 60 H512" stroke="#2B5CA6" stroke-width="2.4" marker-end="url(#f1)"/><circle cx="550" cy="60" r="30" fill="#F6F9F4" stroke="#5D4AA8" stroke-width="2.2"/><g transform="translate(536.0 46.0) scale(1.1666666666666667)" fill="none" stroke="#5D4AA8" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/></g><text x="550" y="112" text-anchor="middle" fill="#243B35" font-size="15" font-weight="900" >Check result</text><text x="550" y="132" text-anchor="middle" fill="#4A605A" font-size="12.5" font-weight="700" >"Checked in 09:02"</text><path class="flow" d="M586 60 H742" stroke="#2B5CA6" stroke-width="2.4" marker-end="url(#f1)"/><circle cx="780" cy="60" r="30" fill="#F6F9F4" stroke="#27765B" stroke-width="2.2"/><g transform="translate(766.0 46.0) scale(1.1666666666666667)" fill="none" stroke="#27765B" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g><text x="780" y="112" text-anchor="middle" fill="#243B35" font-size="15" font-weight="900" >Done · next</text><text x="780" y="132" text-anchor="middle" fill="#4A605A" font-size="12.5" font-weight="700" >Shows on dashboard</text><path d="M320 142 C320 190 380 200 430 200" fill="none" stroke="#A83A45" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#f2)"/><rect x="436" y="176" width="250" height="50" rx="12" fill="rgba(168,58,69,0.132)" stroke="#A83A45"/><text x="561" y="198" text-anchor="middle" fill="#A83A45" font-size="14" font-weight="900" >Failure · recovery</text><text x="561" y="216" text-anchor="middle" fill="#A83A45" font-size="11.5" font-weight="700" >Duplicate check-in · network drop → try again</text><path d="M690 200 C760 200 780 170 780 146" fill="none" stroke="#27765B" stroke-width="2" stroke-dasharray="5 4" marker-end="url(#f3)"/><text x="800" y="186" text-anchor="start" fill="#27765B" font-size="12" font-weight="800" >Back to the flow after recovery</text><text x="500" y="256" text-anchor="middle" fill="#4A605A" font-size="13" font-weight="700" >Example: Project Day QR attendance service · design one flow including the success path + failure and recovery path</text></svg></div>
-            </div></article>
-            <article class="slide explain dense" data-note="Analogy: to get water, you don't dig many shallow holes — you drill one deep borehole all the way. Build 6 features a little each and no &quot;working flow&quot; comes out anywhere. Design one core flow all the way through screens, data, API and exception handling, and you get a demo you can show every day. Have each team say in one sentence: &quot;Which flow is our borehole?&quot;"><div class="slide-inner">
-              <span class="slide-kicker">Analogy · Borehole</span>
-              <h2 class="sm"><span class="hl">One deep borehole</span> beats many shallow holes</h2>
-              <div class="viz-strip"><svg class="viz" viewBox="0 0 1000 340" role="img" aria-label="Many shallow holes give no water; one deep borehole does. One core flow all the way beats many features done shallowly" font-family="Pretendard,DM Sans,sans-serif" style="" xmlns="http://www.w3.org/2000/svg"><rect x="0" y="60" width="1000" height="280" fill="#F6F9F4"/><rect x="0" y="40" width="1000" height="22" fill="#C4DFAA"/><rect x="0" y="290" width="1000" height="50" fill="rgba(43,92,166,0.385)"/><text x="990" y="320" text-anchor="end" fill="#2B5CA6" font-size="13" font-weight="900" >Water (user value)</text><text x="250" y="26" text-anchor="middle" fill="#A83A45" font-size="16" font-weight="900" >✗ 6 shallow holes — 6 features a little each</text><rect x="40" y="62" width="30" height="50" fill="#F6F9F4" stroke="#A83A45"/><rect x="115" y="62" width="30" height="65" fill="#F6F9F4" stroke="#A83A45"/><rect x="190" y="62" width="30" height="80" fill="#F6F9F4" stroke="#A83A45"/><rect x="265" y="62" width="30" height="50" fill="#F6F9F4" stroke="#A83A45"/><rect x="340" y="62" width="30" height="65" fill="#F6F9F4" stroke="#A83A45"/><rect x="415" y="62" width="30" height="80" fill="#F6F9F4" stroke="#A83A45"/><text x="250" y="180" text-anchor="middle" fill="#A83A45" font-size="14" font-weight="800" >No water anywhere</text><text x="250" y="202" text-anchor="middle" fill="#4A605A" font-size="12.5" font-weight="700" >= no flow that works end to end</text><text x="760" y="26" text-anchor="middle" fill="#27765B" font-size="16" font-weight="900" >✓ 1 deep borehole — one core flow all the way</text><rect x="745" y="62" width="34" height="232" fill="#F6F9F4" stroke="#27765B" stroke-width="2"/><path d="M780 100 H840" stroke="#27765B" stroke-dasharray="3 3"/><text x="848" y="105" text-anchor="start" fill="#27765B" font-size="13" font-weight="800" >Screens</text><path d="M780 150 H840" stroke="#27765B" stroke-dasharray="3 3"/><text x="848" y="155" text-anchor="start" fill="#27765B" font-size="13" font-weight="800" >Data</text><path d="M780 200 H840" stroke="#27765B" stroke-dasharray="3 3"/><text x="848" y="205" text-anchor="start" fill="#27765B" font-size="13" font-weight="800" >API</text><path d="M780 250 H840" stroke="#27765B" stroke-dasharray="3 3"/><text x="848" y="255" text-anchor="start" fill="#27765B" font-size="13" font-weight="800" >Exceptions · recovery</text><path d="M762 300 c-8 -14 8 -14 0 -28" stroke="#2B5CA6" stroke-width="3" fill="none"/><text x="620" y="180" text-anchor="middle" fill="#2B5CA6" font-size="15" font-weight="900" >Water comes out!</text><text x="620" y="202" text-anchor="middle" fill="#4A605A" font-size="12.5" font-weight="700" >= a demo you can show every day</text></svg></div>
-            </div></article>
-            <article class="slide dense" data-note="Don't try to write every doc perfectly — just what the core flow needs. Mark blanks as &#x27;needs checking&#x27;."><div class="slide-inner">
-              <span class="slide-kicker">Design package</span>
-              <h2 class="sm">The <span class="hl">design package</span> to finish today</h2>
-              <div class="viz-strip tight"><svg class="viz" viewBox="0 4 1000 118" role="img" aria-label="Design docs from USER_FLOW to TRACEABILITY, with a shared DECISION_LOG" font-family="Pretendard,DM Sans,sans-serif" style="" xmlns="http://www.w3.org/2000/svg"><defs><marker id="dm" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EEF4EC"/></marker></defs><path d="M20 14 h126 l14 14 v42 h-140z" fill="#F6F9F4" stroke="#2B5CA6" stroke-width="2"/><text x="90" y="42" text-anchor="middle" fill="#2B5CA6" font-size="13" font-weight="900" >USER_FLOW</text><text x="90" y="60" text-anchor="middle" fill="#4A605A" font-size="11.5" font-weight="700" >Steps · states</text><path class="flow" d="M164 42 H216" stroke="#4A605A" stroke-width="2" marker-end="url(#dm)"/><path d="M220 14 h126 l14 14 v42 h-140z" fill="#F6F9F4" stroke="#2B5CA6" stroke-width="2"/><text x="290" y="42" text-anchor="middle" fill="#2B5CA6" font-size="13" font-weight="900" >Screen specs</text><text x="290" y="60" text-anchor="middle" fill="#4A605A" font-size="11.5" font-weight="700" >UI</text><path class="flow" d="M364 42 H416" stroke="#4A605A" stroke-width="2" marker-end="url(#dm)"/><path d="M420 14 h126 l14 14 v42 h-140z" fill="#F6F9F4" stroke="#856000" stroke-width="2"/><text x="490" y="42" text-anchor="middle" fill="#856000" font-size="13" font-weight="900" >DATA · API</text><text x="490" y="60" text-anchor="middle" fill="#4A605A" font-size="11.5" font-weight="700" >Fields · requests</text><path class="flow" d="M564 42 H616" stroke="#4A605A" stroke-width="2" marker-end="url(#dm)"/><path d="M620 14 h126 l14 14 v42 h-140z" fill="#F6F9F4" stroke="#5D4AA8" stroke-width="2"/><text x="690" y="42" text-anchor="middle" fill="#5D4AA8" font-size="13" font-weight="900" >LAYER_MAP</text><text x="690" y="60" text-anchor="middle" fill="#4A605A" font-size="11.5" font-weight="700" >Rule · Workflow</text><path class="flow" d="M764 42 H816" stroke="#4A605A" stroke-width="2" marker-end="url(#dm)"/><path d="M820 14 h126 l14 14 v42 h-140z" fill="#F6F9F4" stroke="#27765B" stroke-width="2"/><text x="890" y="42" text-anchor="middle" fill="#27765B" font-size="13" font-weight="900" >TRACEABILITY</text><text x="890" y="60" text-anchor="middle" fill="#4A605A" font-size="11.5" font-weight="700" >REQ→TEST</text><rect x="300" y="88" width="400" height="30" rx="15" fill="rgba(133,96,0,0.132)" stroke="#856000" stroke-dasharray="4 3"/><text x="500" y="108" text-anchor="middle" fill="#856000" font-size="12.5" font-weight="800" >DECISION_LOG — decisions, reasons and exclusions for every step</text></svg></div>
-              <div class="slide-grid cols-3"><div class="slide-card"><svg class="viz" viewBox="0 0 64 64" role="img" aria-label="route" font-family="Pretendard,DM Sans,sans-serif" style="height:46px;width:46px;display:block;margin-bottom:6px" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#F6F9F4" stroke="#2B5CA6" stroke-width="2.2"/><g transform="translate(18.0 18.0) scale(1.1666666666666667)" fill="none" stroke="#2B5CA6" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h7.5"/></g></svg><strong>USER_FLOW.md</strong><span>Steps · screen IDs · states</span></div><div class="slide-card"><svg class="viz" viewBox="0 0 64 64" role="img" aria-label="phone" font-family="Pretendard,DM Sans,sans-serif" style="height:46px;width:46px;display:block;margin-bottom:6px" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#F6F9F4" stroke="#2B5CA6" stroke-width="2.2"/><g transform="translate(18.0 18.0) scale(1.1666666666666667)" fill="none" stroke="#2B5CA6" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></g></svg><strong>Screen specs</strong><span>Purpose · info · actions · next state · acceptance criteria</span></div><div class="slide-card"><svg class="viz" viewBox="0 0 64 64" role="img" aria-label="db" font-family="Pretendard,DM Sans,sans-serif" style="height:46px;width:46px;display:block;margin-bottom:6px" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#F6F9F4" stroke="#856000" stroke-width="2.2"/><g transform="translate(18.0 18.0) scale(1.1666666666666667)" fill="none" stroke="#856000" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></svg><strong>DATA · API</strong><span>Fields · state transitions · request/response/error</span></div><div class="slide-card"><svg class="viz" viewBox="0 0 64 64" role="img" aria-label="flag" font-family="Pretendard,DM Sans,sans-serif" style="height:46px;width:46px;display:block;margin-bottom:6px" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#F6F9F4" stroke="#27765B" stroke-width="2.2"/><g transform="translate(18.0 18.0) scale(1.1666666666666667)" fill="none" stroke="#27765B" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><path d="M5 21V4M5 4h12l-2 4 2 4H5"/></g></svg><strong>TRACEABILITY.md</strong><span>REQ → UI → DATA → API → TEST</span></div><div class="slide-card"><svg class="viz" viewBox="0 0 64 64" role="img" aria-label="layers" font-family="Pretendard,DM Sans,sans-serif" style="height:46px;width:46px;display:block;margin-bottom:6px" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#F6F9F4" stroke="#5D4AA8" stroke-width="2.2"/><g transform="translate(18.0 18.0) scale(1.1666666666666667)" fill="none" stroke="#5D4AA8" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 5-9 5-9-5z"/><path d="M3 13l9 5 9-5"/></g></svg><strong>LAYER_MAP.md</strong><span>Rule · Policy · Workflow location per REQ (Day 5)</span></div><div class="slide-card"><svg class="viz" viewBox="0 0 64 64" role="img" aria-label="book" font-family="Pretendard,DM Sans,sans-serif" style="height:46px;width:46px;display:block;margin-bottom:6px" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#F6F9F4" stroke="#856000" stroke-width="2.2"/><g transform="translate(18.0 18.0) scale(1.1666666666666667)" fill="none" stroke="#856000" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a3 3 0 0 0-3 3"/><path d="M20 4v15h-6"/></g></svg><strong>DECISION_LOG.md</strong><span>Decisions · reasons · exclusions</span></div></div>
-            </div></article>
-            <article class="slide dense" data-note="Always end prompts with &#x27;don't write code yet&#x27;. Have teams record accept/change/reject for each AI finding."><div class="slide-inner">
-              <span class="slide-kicker">AI review loop</span>
-              <h2 class="sm">Use AI first as <span class="hl">a reviewer</span></h2>
-              <p>No code at the design stage. Find gaps with gstack; the team makes the decisions.</p>
-              <div class="viz-strip"><svg class="viz" viewBox="0 8 1000 150" role="img" aria-label="gstack reviewers find gaps; the team decides accept/change/reject and records it in DECISION_LOG. No code yet" font-family="Pretendard,DM Sans,sans-serif" style="" xmlns="http://www.w3.org/2000/svg"><defs><marker id="r1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D2E0FB"/></marker><marker id="r2" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D7EEDD"/></marker></defs><circle cx="80" cy="46" r="22" fill="#F6F9F4" stroke="#5D4AA8" stroke-width="2.2"/><g transform="translate(70.0 36.0) scale(0.8333333333333334)" fill="none" stroke="#5D4AA8" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 17h6"/></g><text x="80" y="88" text-anchor="middle" fill="#856000" font-size="12" font-weight="900" font-family="ui-monospace,Menlo,monospace">/office-hours</text><text x="80" y="106" text-anchor="middle" fill="#4A605A" font-size="12" font-weight="700" >Re-check</text><path class="flow" d="M106 46 H224" stroke="#2B5CA6" stroke-width="2" marker-end="url(#r1)"/><circle cx="250" cy="46" r="22" fill="#F6F9F4" stroke="#5D4AA8" stroke-width="2.2"/><g transform="translate(240.0 36.0) scale(0.8333333333333334)" fill="none" stroke="#5D4AA8" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 17h6"/></g><text x="250" y="88" text-anchor="middle" fill="#856000" font-size="12" font-weight="900" font-family="ui-monospace,Menlo,monospace">/spec</text><text x="250" y="106" text-anchor="middle" fill="#4A605A" font-size="12" font-weight="700" >Spec</text><path class="flow" d="M276 46 H394" stroke="#2B5CA6" stroke-width="2" marker-end="url(#r1)"/><circle cx="420" cy="46" r="22" fill="#F6F9F4" stroke="#5D4AA8" stroke-width="2.2"/><g transform="translate(410.0 36.0) scale(0.8333333333333334)" fill="none" stroke="#5D4AA8" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 17h6"/></g><text x="420" y="88" text-anchor="middle" fill="#856000" font-size="12" font-weight="900" font-family="ui-monospace,Menlo,monospace">/plan-design-review</text><text x="420" y="106" text-anchor="middle" fill="#4A605A" font-size="12" font-weight="700" >Screen gaps</text><path class="flow" d="M446 46 H564" stroke="#2B5CA6" stroke-width="2" marker-end="url(#r1)"/><circle cx="590" cy="46" r="22" fill="#F6F9F4" stroke="#5D4AA8" stroke-width="2.2"/><g transform="translate(580.0 36.0) scale(0.8333333333333334)" fill="none" stroke="#5D4AA8" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="8" width="16" height="12" rx="3"/><path d="M12 8V4M9 13h.01M15 13h.01M9 17h6"/></g><text x="590" y="88" text-anchor="middle" fill="#856000" font-size="12" font-weight="900" font-family="ui-monospace,Menlo,monospace">/plan-eng-review</text><text x="590" y="106" text-anchor="middle" fill="#4A605A" font-size="12" font-weight="700" >Structure gaps</text><path class="flow" d="M616 46 H700" stroke="#27765B" stroke-width="2.4" marker-end="url(#r2)"/><circle cx="740" cy="46" r="26" fill="#F6F9F4" stroke="#856000" stroke-width="2.2"/><g transform="translate(728.0 34.0) scale(1.0)" fill="none" stroke="#856000" stroke-width="1.90" stroke-linecap="round" stroke-linejoin="round"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20c.5-4 3-6 6.5-6s6 2 6.5 6"/><circle cx="17" cy="9" r="2.5"/><path d="M17 14c2.5 0 4 1.8 4.5 5"/></g><text x="740" y="92" text-anchor="middle" fill="#243B35" font-size="13" font-weight="900" >Team decides</text><rect x="800" y="30" width="58" height="30" rx="15" fill="#D7EEDD" fill-opacity=".18" stroke="#27765B"/><text x="829" y="50" text-anchor="middle" fill="#27765B" font-size="12.5" font-weight="900" >Accepted</text><rect x="864" y="30" width="58" height="30" rx="15" fill="#F5F0BB" fill-opacity=".18" stroke="#856000"/><text x="893" y="50" text-anchor="middle" fill="#856000" font-size="12.5" font-weight="900" >Update</text><rect x="928" y="30" width="58" height="30" rx="15" fill="#F6D5CF" fill-opacity=".18" stroke="#A83A45"/><text x="957" y="50" text-anchor="middle" fill="#A83A45" font-size="12.5" font-weight="900" >Reject</text><text x="895" y="92" text-anchor="middle" fill="#856000" font-size="12.5" font-weight="900" >→ DECISION_LOG</text><rect x="300" y="122" width="400" height="30" rx="15" fill="#F6F9F4" stroke="#A83A45"/><g transform="translate(318 128) scale(0.75)" fill="none" stroke="#A83A45" stroke-width="2.53" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="11" width="14" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></g><text x="510" y="142" text-anchor="middle" fill="#A83A45" font-size="13" font-weight="900" >Design stage: "don't write code yet"</text></svg></div>
-            </div></article>
-            <article class="slide dense" data-note="Every team member takes a turn presenting. Make sure they include a &#x27;request for help&#x27; — it changes the quality of feedback."><div class="slide-inner">
-              <span class="slide-kicker">Mid-review pitch · 5 min</span>
-              <h2 class="sm">The mid-term talk is <span class="hl">5 minutes · 4 scenes</span></h2>
-              <p>It shows the design's reasons and risks, not how finished it is.</p>
-              <div class="viz-strip tight"><svg class="viz" viewBox="0 0 1000 78" role="img" aria-label="5-minute talk timing: problem 1 min, core flow 2 min, structure 1 min, risks 1 min" font-family="Pretendard,DM Sans,sans-serif" style="" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="6" width="196.0" height="44" rx="10" fill="#F6D5CF" fill-opacity=".8"/><text x="100.0" y="34" text-anchor="middle" fill="#243B35" font-size="15" font-weight="900" >Problem · 1 min</text><text x="100.0" y="70" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="700" >Whose pain, and what pain</text><rect x="202.0" y="6" width="396.0" height="44" rx="10" fill="#D2E0FB" fill-opacity=".8"/><text x="400.0" y="34" text-anchor="middle" fill="#243B35" font-size="15" font-weight="900" >Core flow · 2 min</text><text x="400.0" y="70" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="700" >With wireframes</text><rect x="602.0" y="6" width="196.0" height="44" rx="10" fill="#DFD8F6" fill-opacity=".8"/><text x="700.0" y="34" text-anchor="middle" fill="#243B35" font-size="15" font-weight="900" >Structure · 1 min</text><text x="700.0" y="70" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="700" >Data · API · layers</text><rect x="802.0" y="6" width="196.0" height="44" rx="10" fill="#F5F0BB" fill-opacity=".8"/><text x="900.0" y="34" text-anchor="middle" fill="#243B35" font-size="15" font-weight="900" >Risks · 1 min</text><text x="900.0" y="70" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="700" >Uncertainties + request for help</text></svg></div>
-              <div class="slide-grid steps"><div class="slide-card"><strong>1 min · Problem</strong><span>Whose pain, and what pain</span></div><div class="slide-card"><strong>2 min · Core flow</strong><span>Walk through with wireframes</span></div><div class="slide-card"><strong>1 min · Structure</strong><span>Data · API · layer placement</span></div><div class="slide-card"><strong>1 min · Risks</strong><span>The most uncertain point + request for help</span></div></div>
-            </div></article>
-            <article class="slide dense" data-note="Audience teams give feedback as &#x27;1 good point · 1 question · 1 suggestion&#x27;. The presenting team moves the feedback straight into DECISION_LOG."><div class="slide-inner">
-              <span class="slide-kicker">Taking feedback</span>
-              <h2 class="sm"><span class="hl">Sort feedback, then decide</span></h2>
-              <p>You don't have to apply all feedback. Decide, with reasons.</p>
-              <div class="viz-strip"><svg class="viz" viewBox="0 0 1000 160" role="img" aria-label="The audience gives one good point, question and suggestion each; the presenting team sorts them into keep · change · hold" font-family="Pretendard,DM Sans,sans-serif" style="" xmlns="http://www.w3.org/2000/svg"><defs><marker id="fb" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EEF4EC"/></marker></defs><text x="150" y="18" text-anchor="middle" fill="#4A605A" font-size="14" font-weight="900" >Audience team: 1 · 1 · 1 format</text><rect x="40" y="30" width="220" height="36" rx="18" fill="#D7EEDD" fill-opacity=".14" stroke="#27765B"/><text x="150" y="53" text-anchor="middle" fill="#243B35" font-size="13.5" font-weight="800" >1 good point</text><rect x="40" y="74" width="220" height="36" rx="18" fill="#D2E0FB" fill-opacity=".14" stroke="#2B5CA6"/><text x="150" y="97" text-anchor="middle" fill="#243B35" font-size="13.5" font-weight="800" >Question 1</text><rect x="40" y="118" width="220" height="36" rx="18" fill="#F5F0BB" fill-opacity=".14" stroke="#856000"/><text x="150" y="141" text-anchor="middle" fill="#243B35" font-size="13.5" font-weight="800" >1 suggestion</text><path class="flow" d="M270 96 H360" stroke="#4A605A" stroke-width="2.4" marker-end="url(#fb)"/><text x="315" y="86" text-anchor="middle" fill="#4A605A" font-size="12" font-weight="800" >Presenting team sorts</text><path d="M380 40 h190 l-14 110 h-162z" fill="#D7EEDD" fill-opacity=".12" stroke="#27765B" stroke-width="2"/><text x="475" y="80" text-anchor="middle" fill="#27765B" font-size="18" font-weight="900" >Retention</text><text x="475" y="104" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="700" >Record the reason</text><path d="M585 40 h190 l-14 110 h-162z" fill="#F5F0BB" fill-opacity=".12" stroke="#856000" stroke-width="2"/><text x="680" y="80" text-anchor="middle" fill="#856000" font-size="18" font-weight="900" >Update</text><text x="680" y="104" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="700" >Apply before tomorrow's build</text><path d="M790 40 h190 l-14 110 h-162z" fill="#DFD8F6" fill-opacity=".12" stroke="#5D4AA8" stroke-width="2"/><text x="885" y="80" text-anchor="middle" fill="#5D4AA8" font-size="18" font-weight="900" >Hold</text><text x="885" y="104" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="700" >After MVP · record the reason</text></svg></div>
-              <div class="slide-grid cols-3"><div class="slide-card"><strong>Keep</strong><span>Our design is right — record the reason</span></div><div class="slide-card"><strong>Change</strong><span>Apply before tomorrow's build</span></div><div class="slide-card"><strong>Hold</strong><span>After the MVP — record the reason</span></div></div>
-            </div></article>
+<article class="slide active" data-t="Day 7 · Start again, on purpose" data-note="Open the day with the purpose of the whole course. This is a Training of Trainers. A POC is good, but the real goal is that each of you can do the whole process again without help, explain why each step exists, and teach it to other people. The best way to check that is to start again from an empty folder and walk through every step we learned, on purpose and in order.">
+<div class="inner">
+<div class="kicker">ACE AI ToT · Day 7 · Week 2</div>
+<h1>Build it once more from zero,<br><em>so you can teach it.</em></h1>
+<div class="grid g3" style="margin-top:16px">
+<div class="card tint-b"><h3>🔁 Review</h3><p>Day 1 → Day 6 in <b>one process</b>, step by step, in order.</p></div>
+<div class="card tint-y"><h3>🛠️ Rebuild</h3><p>A POC from an <b>empty folder</b>, using every step on purpose.</p></div>
+<div class="card tint-g"><h3>🗣️ Teach</h3><p>Explain <b>what</b> you did and <b>why</b>, so another person can do it.</p></div></div>
+<div class="flow"><div class="fs"><span class="fn">Lab 1</span><b>Think</b><small>observe 1–2 services · /office-hours · brief with every role + strength</small></div><i>→</i><div class="fs"><span class="fn">Lab 1</span><b>Plan</b><small>AGENTS.md · plan file · /plan-eng-review</small></div><i>→</i><div class="fs"><span class="fn">Lab 2</span><b>First version</b><small>every role, roughly · data by script · /review /qa</small></div><i>→</i><div class="fs up"><span class="fn">Lab 3</span><b>Upgrade, again and again</b><small>score 7 lenses · upgrade the weakest · check · repeat</small><em class="loopi">↻</em></div><i>→</i><div class="fs"><span class="fn">Lab 4</span><b>Show + teach</b><small>3-min strength demo · teach one step</small></div></div><p class="note">Goal by Friday: a POC + a strength demo scenario + an explanation that <b>persuades</b> an investor or an official.</p>
+</div></article>
+<article class="slide" data-t="Why start again?" data-note="Say it plainly. Last week the trainer led every step. This time you lead. Most of you built your POC with a lot of help and in a rush. If someone asks you next month to teach a group in your state, you need the process in your head, not only a finished site. Starting again is faster the second time, and you will notice which steps you really understand and which you only copied.">
+<div class="inner">
+<div class="kicker">Why</div>
+<h1>A POC shows you can build. <em>The process shows you can teach.</em></h1>
+<div class="grid g2"><div class="card tint-r"><h3>If you only keep the POC</h3><p>"It works, but I'm not sure how I got here." You can show it, but you can't repeat it, explain it, or help a trainee who is stuck.</p></div>
+<div class="card tint-g"><h3>If you rebuild with the process</h3><p>"Here is step 3, here is why it matters, here is the prompt, here is the mistake people make." You can <b>do it again</b>, <b>explain it</b>, and <b>teach it</b>.</p></div></div>
+<div class="grid g3" style="margin-top:12px">
+<div class="card tint-b"><h3>Second time is faster</h3><p>You know the steps; you spend time on <b>thinking</b>, not on searching.</p></div>
+<div class="card tint-y"><h3>You find your gaps</h3><p>Every step you can't explain is a step to review today.</p></div>
+<div class="card tint-g"><h3>You collect teaching material</h3><p>Your <code>PROCESS_LOG.md</code> becomes your own lesson notes.</p></div></div>
+</div></article>
+<article class="slide" data-t="Today&#x27;s map" data-note="Walk through the day. The morning review is together. After that the labs are self-paced: no timers. Lab 0 to Lab 2 are done once: start, think and plan, then a first full version. Lab 3 is different: it is a loop. Students score their own POC with seven upgrade lenses, pick what is weakest, upgrade it, and repeat. Lab 4 is the show and the teach-back. Wednesday continues from wherever each student stopped.">
+<div class="inner">
+<div class="kicker">Map</div>
+<h1>Build it once, <em>then make it better, again and again</em></h1><div class="flow"><div class="fs"><span class="fn">Lab 1</span><b>Think</b><small>observe 1–2 services · /office-hours · brief with every role + strength</small></div><i>→</i><div class="fs"><span class="fn">Lab 1</span><b>Plan</b><small>AGENTS.md · plan file · /plan-eng-review</small></div><i>→</i><div class="fs"><span class="fn">Lab 2</span><b>First version</b><small>every role, roughly · data by script · /review /qa</small></div><i>→</i><div class="fs up"><span class="fn">Lab 3</span><b>Upgrade, again and again</b><small>score 7 lenses · upgrade the weakest · check · repeat</small><em class="loopi">↻</em></div><i>→</i><div class="fs"><span class="fn">Lab 4</span><b>Show + teach</b><small>3-min strength demo · teach one step</small></div></div>
+<div class="grid g2"><div class="card tint-b"><h3>🧑‍🏫 Together (morning)</h3><p>Why start again · Day 1–6 in one picture · how we build from zero · 10 big lessons · habits · new or continue · how the labs work</p></div>
+<div class="card tint-g"><h3>🚶 Self-paced (rest of Tue + Wed)</h3><p>Lab 0 → Lab 4. <b>No timer.</b> Tick every "Done when" box, then go on. Lab 3 is a <b>loop</b>: repeat it as many times as you can.</p></div></div>
+
+<p class="note">Wednesday: continue where you stopped, finish Lab 4. Thursday: demo. Friday: final pitch.</p>
+</div></article>
+<article class="slide" data-t="Day 1 to Day 6 in one picture" data-note="Go through the six days quickly, one sentence each, and the one habit to keep. Ask the class to say the &quot;keep&quot; line for each day before you reveal it, if time allows.">
+<div class="inner">
+<div class="kicker g">Review</div>
+<h1>Six days, <em>one way of working</em></h1>
+<table><tr><th>Day</th><th>We learned</th><th>Tools / files</th><th>Keep this</th></tr>
+<tr><td><b>1 · Tools</b></td><td>an AI that builds in your folder; save points</td><td>Codex / Claude desktop app · git · gstack</td><td>commit before every change; undo instead of fixing a mess</td></tr>
+<tr><td><b>2 · Observe</b></td><td>look at a real service like a growth hacker</td><td>OBS cards · AARRR · growth loop · ICE · ICEBERG · PRD_BM</td><td>start from <b>users and numbers</b>, not screens</td></tr>
+<tr><td><b>3 · gstack sprint</b></td><td>think → plan → design → build → review → test</td><td>/office-hours · /plan-ceo-review · /plan-eng-review · /review · /qa</td><td><b>think and plan before code</b>; check after</td></tr>
+<tr><td><b>4 · IDE</b></td><td>work like a developer</td><td>VS Code · AGENTS.md · plan files · diffs · AI_WORK_LOG</td><td><b>you approve every change</b>; one small request at a time</td></tr>
+<tr><td><b>5 · Users + data</b></td><td>every role, scenarios, data model, mock data</td><td>PRODUCT_BRIEF · SCENARIOS · DATA_MODEL · generator script</td><td>believable data made by a script; numbers <b>calculated</b></td></tr>
+<tr><td><b>6 · Strength</b></td><td>one clickable, provable chain for one audience</td><td>DEMO_STORY · DEMO_CHAIN plan · proof screen · DEMO_SCRIPT</td><td>basics are the ticket; <b>one clear strength</b> wins</td></tr></table>
+</div></article>
+<article class="slide" data-t="Starting from zero: how we build" data-note="This is the most important slide of the morning. We do not copy the order of the week one day at a time. Real teams think and plan, build a rough first version of the whole product, and then keep finding what is weak and improving it. Everything we learned is still used, but in the place where it helps most: Day 2 and Day 3 in thinking and planning, Day 4 in every build, Day 5 and Day 6 as upgrade lenses. Read the bottom line out loud: making a product is filling gaps, again and again.">
+<div class="inner">
+<div class="kicker">The process</div>
+<h1>Think, plan, build once, <em>then upgrade in loops</em></h1><div class="flow"><div class="fs"><span class="fn">Lab 1</span><b>Think</b><small>observe 1–2 services · /office-hours · brief with every role + strength</small></div><i>→</i><div class="fs"><span class="fn">Lab 1</span><b>Plan</b><small>AGENTS.md · plan file · /plan-eng-review</small></div><i>→</i><div class="fs"><span class="fn">Lab 2</span><b>First version</b><small>every role, roughly · data by script · /review /qa</small></div><i>→</i><div class="fs up"><span class="fn">Lab 3</span><b>Upgrade, again and again</b><small>score 7 lenses · upgrade the weakest · check · repeat</small><em class="loopi">↻</em></div><i>→</i><div class="fs"><span class="fn">Lab 4</span><b>Show + teach</b><small>3-min strength demo · teach one step</small></div></div>
+<table class="proc"><tr><th>Stage</th><th>Question</th><th>What we use from the week</th><th>File that proves it</th></tr>
+<tr><td>Think</td><td>Who has this problem? What do they use today? Where can I win?</td><td>observe 1–2 services, AARRR (Day 2) · <code>/office-hours</code> (Day 3) · roles + strength idea (Days 5–6)</td><td><code>OBS_LOG.md</code> · <code>PRODUCT_BRIEF.md</code></td></tr>
+<tr><td>Plan</td><td>What is the first full version? What are the rules for the AI?</td><td>AGENTS.md, plan file (Day 4) · <code>/plan-eng-review</code> (Day 3)</td><td><code>AGENTS.md</code> · <code>docs/plans/</code></td></tr>
+<tr><td>First version</td><td>Does every role work, roughly, from start to end?</td><td>branch, small steps, read the diff, commit (Day 4) · mock data by script (Day 5) · <code>/review</code> <code>/qa</code></td><td>commits · working POC</td></tr>
+<tr><td>🔁 Upgrade</td><td>What is weakest now? Make it better, check, repeat.</td><td>7 lenses: roles · data · strength · admin · AARRR · value · demo-ready (Days 2, 5, 6)</td><td><code>UPGRADE_LOG.md</code> · <code>DECISION_LOG.md</code></td></tr>
+<tr><td>Show + teach</td><td>Can a stranger click it and be persuaded? Can I explain how I made it?</td><td>strength demo, rehearsal (Day 6) · teach-back</td><td><code>DEMO_SCRIPT.md</code> · <code>PROCESS_LOG.md</code></td></tr></table>
+<p class="note"><b>Making a product is filling what is missing, again and again.</b> The first version is never the last one.</p>
+</div></article>
+<article class="slide" data-t="The 10 big lessons of this course" data-note="Read them as a class. Ask students to vote with their fingers: which lesson was hardest for you? Those are the steps to slow down on today. These ten lines are also the backbone of what they will teach others.">
+<div class="inner">
+<div class="kicker">What matters most</div><h1>Ten lessons to keep, <em>and to teach</em></h1><div class="big7"><div class="card tint-y"><span class="n">1</span><h3>Users and numbers first</h3><p>not screens. Who, what problem, which number shows success.</p></div><div class="card tint-y"><span class="n">2</span><h3>Docs are for people and AI</h3><p>team, investors and the AI read them. Detail only what is distinctive.</p></div><div class="card tint-y"><span class="n">3</span><h3>Think and plan before code</h3><p>/office-hours and plan reviews cost minutes, save hours.</p></div><div class="card tint-b"><span class="n">4</span><h3>Save points</h3><p>commit before every change. Undo beats five more prompts.</p></div><div class="card tint-b"><span class="n">5</span><h3>Small steps, you decide</h3><p>one feature, a plan file, read the diff, accept or reject.</p></div><div class="card tint-b"><span class="n">6</span><h3>Check after building</h3><p>/review and /qa, then try it yourself as every role.</p></div><div class="card tint-g"><span class="n">7</span><h3>Every role, connected</h3><p>one role acts, the next one sees it, the admin counts it.</p></div><div class="card tint-g"><span class="n">8</span><h3>Data by script, numbers calculated</h3><p>believable mock data, never typed; labelled "mock".</p></div><div class="card tint-g"><span class="n">9</span><h3>One strength, provable</h3><p>a short chain the visitor clicks, ending on a number.</p></div><div class="card tint-g"><span class="n">10</span><h3>Know your audience and why</h3><p>investor or official; DEC lines answer "why did you choose this?"</p></div></div><p class="note">Yellow = how to think · Blue = how to work with AI · Green = how to show value.</p>
+</div></article>
+<article class="slide" data-t="Habits and the words to say" data-note="These are the sentences that saved students last week. Students can copy them into their own prompts. Point to &quot;undo instead of fixing a mess&quot;: many students lost an hour last week by asking the AI to repair a broken build again and again.">
+<div class="inner">
+<div class="kicker">Habits</div>
+<h1>Eight habits, <em>with the exact words</em></h1>
+<table><tr><th>Habit</th><th>Why</th><th>Say this to the AI</th></tr>
+<tr><td>Save point first</td><td>you can always go back</td><td>"Commit everything with the message 'before chain'."</td></tr>
+<tr><td>Undo, don't repair a mess</td><td>faster than 5 more prompts</td><td>"Go back to my last commit and show me git status."</td></tr>
+<tr><td>One feature at a time</td><td>you know what broke</td><td>"Only build REQ-002. Do not touch other files."</td></tr>
+<tr><td>Plan before code</td><td>you approve before it exists</td><td>"Write the plan to docs/plans/REQ-002.md. Don't build yet."</td></tr>
+<tr><td>Branch for review</td><td>/review compares with main</td><td>"Make a new branch called day7-chain."</td></tr>
+<tr><td>You decide</td><td>the AI suggests</td><td>"Add my decision to docs/DECISION_LOG.md as a DEC line with the reason."</td></tr>
+<tr><td>Numbers are calculated</td><td>investors check them</td><td>"Calculate this from the mock data, don't type it."</td></tr>
+<tr><td>Mock, never real people</td><td>privacy and trust</td><td>"No real names or phone numbers. Label it MOCK."</td></tr></table>
+</div></article>
+<article class="slide" data-t="New product, or continue yours?" data-note="Default is a new product from an empty folder. Students who really want to continue their Day 6 product may, but only with a clear NEW part, written down first in NEW_SCOPE.md, and they still run all eight steps for that new part, in order. Continuing is not &quot;keep fixing bugs&quot;. Check every continuing student&#x27;s NEW_SCOPE before lunch.">
+<div class="inner">
+<div class="kicker">Two paths</div>
+<h1>Default: <em>start from zero.</em> Continue only with a clear new part.</h1>
+<div class="grid g2"><div class="card tint-g"><h3>🆕 Path A · New product (recommended)</h3><p>New empty folder. Steps 1 → 8 for a new idea, or the same idea rebuilt from zero.</p><p><b>Why:</b> you practise every step, which is what you will teach.</p><p><b>First commit:</b> "Day 7 start".</p></div>
+<div class="card tint-y"><h3>➕ Path B · Continue your product</h3><p>Allowed only with <code>docs/NEW_SCOPE.md</code> written first:</p><p>• <b>what is new</b> (a new role, a new strength chain, an impact or investor screen…)<br>• <b>what stays</b> as it is<br>• <b>done when</b>: the new chain works and ends on a number</p><p>Then run <b>Lab 1 → Lab 4 for the new part</b> on a new branch <code>day7</code>. Not allowed: only fixing old bugs.</p></div></div>
+<p class="note">Either way, keep <code>docs/PROCESS_LOG.md</code>: one short entry per step. That is your teaching material.</p>
+</div></article>
+<article class="slide" data-t="Learn it so you can teach it" data-note="Introduce the PROCESS_LOG. After each step, students write four short lines. It takes two minutes per step. In Lab 4 they will use it in the teach-back, and after the course it becomes their own lesson plan. Show the sample on the right.">
+<div class="inner">
+<div class="kicker">Teaching</div>
+<h1>After every step, <em>four lines in PROCESS_LOG.md</em></h1>
+<div class="grid g2"><div class="card"><h3>The four lines</h3><p><b>What I did</b>: the step, in one sentence<br><b>Why this step</b>: what goes wrong if you skip it<br><b>Prompt / tool</b>: the exact prompt or gstack command<br><b>Mistake to warn about</b>: what went wrong, or what a beginner would do wrong</p>
+<h3 style="margin-top:10px">How you will teach a step</h3><p>1 · say what and why · 2 · show your example · 3 · let them try · 4 · warn about the common mistake</p></div>
+<div class="sample">## Lab 1 · Think + plan (roles)
+What I did: listed 4 roles (buyer, seller,
+  rider, admin), 2 ★ scenarios each, 2 chains.
+Why: without the admin and seller roles,
+  the investor can't see how it runs.
+Prompt: "List every user role of my product,
+  including me as the admin..."
+Mistake: I first wrote only buyer scenarios.
+  Ask "who runs this? who gets paid?"</div></div>
+</div></article>
+<article class="slide" data-t="What &quot;done&quot; looks like by Thursday" data-note="Make the target concrete. By Thursday each student shows a POC with a strength demo scenario and explains it so the audience is persuaded. The checklist is the same for both paths. There is no deadline for each lab, only this target for Thursday. Notice that the three boxes are the same things the upgrade lenses check.">
+<div class="inner">
+<div class="kicker">Goal</div>
+<h1>A POC, a strength demo, <em>and an explanation that persuades</em></h1>
+<div class="grid g3"><div class="card tint-b"><h3>The POC</h3><div class="chks" style="grid-template-columns:1fr"><button type="button" class="chk"><i></i><span>every role can do its ★ scenario</span></button><button type="button" class="chk"><i></i><span>data made by a script that looks real</span></button><button type="button" class="chk"><i></i><span>an admin page to run the platform</span></button></div></div>
+<div class="card tint-y"><h3>The strength demo</h3><div class="chks" style="grid-template-columns:1fr"><button type="button" class="chk"><i></i><span>1–2 chains across roles, under 3 min</span></button><button type="button" class="chk"><i></i><span>the wow step vs a competitor</span></button><button type="button" class="chk"><i></i><span>ends on a proof number</span></button></div></div>
+<div class="card tint-g"><h3>The explanation</h3><div class="chks" style="grid-template-columns:1fr"><button type="button" class="chk"><i></i><span>investor: who pays + one trend</span></button><button type="button" class="chk"><i></i><span>or official: who benefits, how many</span></button><button type="button" class="chk"><i></i><span>can explain how it was built (PROCESS_LOG)</span></button></div></div></div>
+<p class="note">Today and Wednesday: Lab 0 → Lab 4 at your own pace, with as many upgrade rounds as you can. Thursday: demo. Friday: final pitch.</p>
+</div></article>
+<article class="slide" data-t="How today&#x27;s labs work" data-note="Explain the rules. No timers: each student finishes a lab, ticks every Done-when box, and moves on. No ready-made prompts: each lab explains what to do, why, and what a good result looks like; only the key gstack skills are named. Students write their own prompts with the five-part recipe. When they teach others, they will not have our prompts either. Lab 3 is a loop that they repeat. Trainer checkpoints: NEW_SCOPE after Lab 0 (Path B), the brief and plan after Lab 1, the first version after Lab 2.">
+<div class="inner">
+<div class="kicker">Lab rules</div>
+<h1>No timer, no ready-made prompts. <em>You write them.</em></h1>
+<div class="grid g2"><div class="card"><h3>How each lab works</h3><p>Every lab has 3–4 tabs:</p><p><b>① What &amp; why</b>: why the lab exists, what you produce, which tool, what your prompt needs<br><b>② Do it</b>: what to do, in order, and what a good result looks like<br><b>③ Done when</b>: tick every box, then <b>go on</b></p>
+<p style="margin-top:8px"><b>Lab 3 is a loop:</b> score your POC with the 7 lenses, upgrade the weakest, repeat.<br><b>Show the trainer</b> after Lab 0 (Path B), Lab 1 and Lab 2.<br><b>Stuck?</b> Re-read ① → ask a neighbour → ask the trainer. Broken build: go back to your last commit.<br><b>Path B:</b> do every lab for your new part.</p></div>
+<div class="card tint-y"><h3>Write your own prompt: 5 parts</h3><table class="recipe">
+<tr><td>1 Goal</td><td>what you want, in one sentence</td></tr>
+<tr><td>2 Context</td><td>which files to read first (<code>docs/…</code>)</td></tr>
+<tr><td>3 Output</td><td>the file name, the headings, the length</td></tr>
+<tr><td>4 Limits</td><td>"don't build yet", "only this step", "no real people", "label MOCK"</td></tr>
+<tr><td>5 Check</td><td>"ask me 3 questions first", "stop and wait", "show me the diff"</td></tr></table>
+<p style="margin-top:8px">gstack skills are named in the labs like <span class="skill">/office-hours</span>. In Codex type <code>$office-hours</code>.</p></div></div>
+</div></article>
+<article class="slide" data-t="Lab 0: Start" data-note="LAB 0. Most Path A students finish this quickly. Spend your time on Path B students: read every NEW_SCOPE.md before they move on. The new part must be a new role, a new strength chain, or a new investor or impact screen. &quot;Fix bugs&quot; or &quot;make it nicer&quot; is not a new part; send them to Path A.">
+<div class="inner">
+<div class="pills"><span class="pill dark">LAB 0</span><span class="pill">Self-paced · no timer</span><span class="pill">Solo · desktop app</span></div><div class="prog"><span class="on">0 Start</span><span class="">1 Think + plan</span><span class="">2 First full version</span><span class="">3 Upgrade rounds 🔁</span><span class="">4 Show + teach</span></div><h1>Start clean, <em>on purpose</em></h1><div class="goal"><b class="tag">Goal</b><span>Path A: a new empty folder with a first commit. Path B: a branch and a NEW_SCOPE.md the trainer has checked. Everyone: an empty PROCESS_LOG.md.</span></div><div class="tabs"><button type="button" class="tb on" data-tab="0"><b>1</b>What & why</button><button type="button" class="tb" data-tab="1"><b>2</b>Do it</button><button type="button" class="tb" data-tab="2"><b>3</b>Done when</button></div><div class="tps"><div class="tp on" data-panel="0"><div class="grid g2 why4"><div class="card tint-b"><h3>Why this lab</h3><p>A clean start gives you save points from the first minute, and you know every file in the folder was made today, on purpose. For Path B, NEW_SCOPE is a fence: without it you drift back into fixing old bugs and learn nothing new.</p></div><div class="card tint-g"><h3>What you produce</h3><p><b>A:</b> new folder · git · <code>docs/</code> · first commit "Day 7 start"<br><b>B:</b> branch <code>day7</code> · <code>docs/NEW_SCOPE.md</code> (what is new · what stays · done when)<br><b>Both:</b> <code>docs/PROCESS_LOG.md</code> from the template</p></div><div class="card tint-y"><h3>Tools</h3><p>Your desktop app (Codex or Claude) and git. No gstack skill yet.</p></div><div class="card"><h3>Your prompts should include</h3><ul><li>the folder or branch name</li><li>"set up only, do not build anything"</li><li>the exact commit message</li><li>Path B: "ask me questions first; I decide what is new"</li></ul></div></div></div><div class="tp" data-panel="1"><div class="howto w"><div class="hd"><span></span><b>What to do</b><b>Good result</b></div>
+<div class="r"><span class="n">1</span><div class="do"><b>Choose your path.</b> Path A (new product, or the same idea rebuilt) is the default. Choose Path B only if you can say the new part in one sentence: a new role, a new strength chain, or a new investor / impact screen.</div><div class="see">one sentence: "I take Path A / B because…"</div></div>
+<div class="r"><span class="n">2</span><div class="do"><b>Path A:</b> make a new empty folder, open it in the desktop app, and ask the AI to set up git and a <code>docs/</code> folder and make the first commit. Then ask it to show you the git log.</div><div class="see">git log shows one commit: "Day 7 start"</div></div>
+<div class="r"><span class="n">3</span><div class="do"><b>Path B:</b> open your product, ask the AI to make a branch <code>day7</code>. Then write <code>NEW_SCOPE.md</code> together: let the AI ask you questions about what is new, what stays as it is, and when it is done. <b>You</b> give the answers.</div><div class="see"><code>NEW_SCOPE.md</code> with 3 parts, each 1–3 lines</div></div>
+<div class="r"><span class="n">4</span><div class="do">Copy <code>PROCESS_LOG_template.md</code> and <code>UPGRADE_LOG_template.md</code> into <code>docs/</code>. After every lab you add four lines to the process log: what you did, why, the prompt or tool, and the mistake to warn others about.</div><div class="see">two empty logs</div></div>
+<div class="r"><span class="n">5</span><div class="do">Write the Lab 0 entry in the log and commit. Path B: show NEW_SCOPE to the trainer.</div><div class="see">commit · trainer OK (B)</div></div></div></div><div class="tp" data-panel="2"><div class="grid g2 why4" style="align-items:start"><div class="card"><h3>Done when (tick all)</h3><div class="chks" style="grid-template-columns:1fr"><button type="button" class="chk"><i></i><span>A: empty folder + commit "Day 7 start"</span></button><button type="button" class="chk"><i></i><span>B: branch <code>day7</code> + <code>NEW_SCOPE.md</code> checked by the trainer</span></button><button type="button" class="chk"><i></i><span><code>PROCESS_LOG.md</code> and <code>UPGRADE_LOG.md</code> in <code>docs/</code></span></button><button type="button" class="chk"><i></i><span><code>PROCESS_LOG.md</code>: 4 lines for this lab (what · why · prompt/tool · mistake)</span></button></div><div class="nextbox">All ticked? → Lab 1: Think + plan</div></div><div class="card tint-r"><h3>Watch out: common mistakes</h3><ul><li>opening an old folder by accident (check the path at the top of the app)</li><li>Path B where the "new part" is only fixing bugs or changing colours</li><li>asking the AI to start building already</li><li>forgetting the first commit, so there is no save point</li></ul></div></div></div></div><p class="note">Example <span class="fileref">12p_NEW_SCOPE_sample.md</span> <span class="fileref">9p_PROCESS_LOG_sample.md</span> · Blank: <span class="fileref">NEW_SCOPE_template.md</span> <span class="fileref">PROCESS_LOG_template.md</span> <span class="fileref">UPGRADE_LOG_template.md</span></p>
+</div></article>
+<article class="slide" data-t="Lab 1: Think + plan" data-note="LAB 1 (Day 2, 3, 4 skills). Two checks matter. First, students really open the competitor service on their phone; the AI must not invent observations. Second, they answer the office-hours questions themselves. Checkpoint: before Lab 2, read the brief and the plan. Ask the student to say the product in one sentence without reading, and ask which review finding they rejected and why. The plan must be for a rough first version of the whole product, not a perfect one.">
+<div class="inner">
+<div class="pills"><span class="pill dark">LAB 1</span><span class="pill">Self-paced · no timer</span><span class="pill">Solo · desktop app</span></div><div class="prog"><span class="done">0 Start</span><span class="on">1 Think + plan</span><span class="">2 First full version</span><span class="">3 Upgrade rounds 🔁</span><span class="">4 Show + teach</span></div><h1>Think before you build, <em>then plan the first version</em></h1><div class="goal"><b class="tag">Goal</b><span>Observe 1–2 real services, sharpen the idea with /office-hours, write a brief that names every role and your strength, then AGENTS.md and a plan for a rough first version, reviewed by /plan-eng-review.</span></div><div class="tabs"><button type="button" class="tb on" data-tab="0"><b>1</b>What & why</button><button type="button" class="tb" data-tab="1"><b>2</b>1a Think</button><button type="button" class="tb" data-tab="2"><b>3</b>1b Plan</button><button type="button" class="tb" data-tab="3"><b>4</b>Done when</button></div><div class="tps"><div class="tp on" data-panel="0"><div class="grid g2 why4"><div class="card tint-b"><h3>Why this lab</h3><p>The AI builds whatever you ask, so the thinking is your job. Observing shows you where you can win. <span class="skill">/office-hours</span> asks hard questions before any code exists. The plan tells the AI exactly what the first version is, approved by you <b>before</b> it exists. Ten minutes here saves hours later.</p></div><div class="card tint-g"><h3>What you produce</h3><p><code>OBS_LOG.md</code> (5 cards + the gap) · <code>PRODUCT_BRIEF.md</code> (what · every role incl. admin · ★ scenario per role · the strength chain idea + proof number · who pays or benefits) · <code>AGENTS.md</code> · <code>docs/plans/REQ-001.md</code></p></div><div class="card tint-y"><h3>Tools</h3><p>Your phone and your eyes for observing. <span class="skill">/office-hours</span> to think. <span class="skill">/plan-eng-review</span> to check the plan (optional: <span class="skill">/plan-ceo-review</span>). Codex: <code>$office-hours</code>, <code>$plan-eng-review</code>.</p></div><div class="card"><h3>Your prompts should include</h3><ul><li>your raw notes, never invented ones</li><li>which docs to read first</li><li>the headings you want in the brief, "under 25 lines"</li><li>"a rough first version of every role, not perfect"</li><li>"do not build yet"</li></ul></div></div></div><div class="tp" data-panel="1"><div class="howto w"><div class="hd"><span></span><b>What to do</b><b>Good result</b></div>
+<div class="r"><span class="n">1</span><div class="do">Write <b>who your user is</b>. Use 1–2 real services they use today, <b>yourself</b>, on your phone. Write raw notes with numbers (steps, time, price, fee). Turn them into 5 cards with an AARRR stage each, and choose <b>the gap you can win on</b>.</div><div class="see"><code>OBS_LOG.md</code> · 5 cards · the gap in your words</div></div>
+<div class="r"><span class="n">2</span><div class="do">Run <span class="skill">/office-hours</span> with your idea and <code>OBS_LOG.md</code>. <b>Answer every question yourself.</b> "I don't know yet" is fine. Make the idea narrower: one user group, one place, one key action.</div><div class="see">a smaller, sharper idea</div></div>
+<div class="r"><span class="n">3</span><div class="do">Write <code>PRODUCT_BRIEF.md</code> from the discussion. It must name <b>every role</b> (who uses, serves, pays, controls = admin), one ★ scenario per role, the <b>strength chain idea</b> (where you beat the competitor) and its <b>proof number</b>, and your audience. Read every line; change what you would not say yourself.</div><div class="see">brief you can say in one sentence</div></div></div></div><div class="tp" data-panel="2"><div class="howto w"><div class="hd"><span></span><b>What to do</b><b>Good result</b></div>
+<div class="r"><span class="n">1</span><div class="do">Write your <b>rules for the AI</b> as a list, then let the AI format them into <code>AGENTS.md</code>: technology, data from a mock data script, one shared store so all roles see the same data, a role switcher, MOCK label, small changes only, plan file first.</div><div class="see"><code>AGENTS.md</code>, 8–12 rules</div></div>
+<div class="r"><span class="n">2</span><div class="do">Ask for <code>docs/plans/REQ-001.md</code>: a <b>rough first version of the whole product</b>. Every role can do its ★ scenario, a mock data script, a simple admin page with 3 numbers. Steps in order, files, how to test each step. Not built yet.</div><div class="see">a plan you can read in 2 minutes</div></div>
+<div class="r"><span class="n">3</span><div class="do">Run <span class="skill">/plan-eng-review</span>. For each finding decide: accept or not, and why. Edit the plan yourself. Write important decisions as DEC lines in <code>DECISION_LOG.md</code>.</div><div class="see">edited plan · DEC lines</div></div>
+<div class="r"><span class="n">4</span><div class="do">Log, commit, show the trainer the brief and the plan.</div><div class="see">commit · trainer OK</div></div></div></div><div class="tp" data-panel="3"><div class="grid g2 why4" style="align-items:start"><div class="card"><h3>Done when (tick all)</h3><div class="chks" style="grid-template-columns:1fr"><button type="button" class="chk"><i></i><span>I used the competitor myself; 5 cards + the gap</span></button><button type="button" class="chk"><i></i><span>/office-hours ran and I answered</span></button><button type="button" class="chk"><i></i><span>brief: every role, ★ scenarios, strength idea, proof number</span></button><button type="button" class="chk"><i></i><span>AGENTS.md from my rules</span></button><button type="button" class="chk"><i></i><span>REQ-001 for a rough full version, reviewed</span></button><button type="button" class="chk"><i></i><span>trainer saw brief + plan · committed</span></button><button type="button" class="chk"><i></i><span><code>PROCESS_LOG.md</code>: 4 lines for this lab (what · why · prompt/tool · mistake)</span></button></div><div class="nextbox">All ticked? → Lab 2: First full version</div></div><div class="card tint-r"><h3>Watch out: common mistakes</h3><ul><li>the AI writing about a service you never opened</li><li>skipping the questions ("just build it")</li><li>a brief with only the customer role</li><li>a plan for a perfect product instead of a rough first version</li><li>accepting every review finding without understanding it</li></ul></div></div></div></div><p class="note">Reference: Day 2 OBS cards · Day 3 /office-hours · Day 4 AGENTS.md + plan files · Day 5 PRODUCT_BRIEF</p>
+</div></article>
+<article class="slide" data-t="Lab 2: First full version" data-note="LAB 2 (Day 4 + Day 5 skills). The goal is breadth, not beauty: every role works roughly from start to end. Watch for students who polish one screen for an hour, ask for &quot;everything at once&quot;, or ask the AI to &quot;fix it&quot; again and again. Send them back to the last commit and a smaller step. Checkpoint: before Lab 3, ask the student to switch roles and show one action travel from one role to another.">
+<div class="inner">
+<div class="pills"><span class="pill dark">LAB 2</span><span class="pill">Self-paced · no timer</span><span class="pill">Solo · desktop app</span></div><div class="prog"><span class="done">0 Start</span><span class="done">1 Think + plan</span><span class="on">2 First full version</span><span class="">3 Upgrade rounds 🔁</span><span class="">4 Show + teach</span></div><h1>Make <em>every role</em> work, roughly</h1><div class="goal"><b class="tag">Goal</b><span>Build REQ-001 in small steps: every role can do its ★ scenario, data comes from a script, and a simple admin page shows 3 numbers. Check it once with /review and /qa. Rough is fine.</span></div><div class="tabs"><button type="button" class="tb on" data-tab="0"><b>1</b>What & why</button><button type="button" class="tb" data-tab="1"><b>2</b>Do it</button><button type="button" class="tb" data-tab="2"><b>3</b>If stuck</button><button type="button" class="tb" data-tab="3"><b>4</b>Done when</button></div><div class="tps"><div class="tp on" data-panel="0"><div class="grid g2 why4"><div class="card tint-b"><h3>Why this lab</h3><p>You cannot see what is weak until the whole product exists. A rough version of <b>every role</b> shows the gaps that Lab 3 will fill. Small steps mean you know what broke, you can read each diff, and every commit is a save point.</p></div><div class="card tint-g"><h3>What you produce</h3><p>A working POC on a branch: role switcher · each role's ★ scenario · a mock data script (20+ records is fine for now) · admin page with 3 calculated numbers · one commit per step · merged to main.</p></div><div class="card tint-y"><h3>Tools</h3><p>Desktop app, diff view and git. <span class="skill">/review</span> and <span class="skill">/qa</span> (or <span class="skill">/qa-only</span> to report only) at the end.</p></div><div class="card"><h3>Your prompts should include</h3><ul><li>"follow AGENTS.md"</li><li>"only step N of the plan, then stop and wait"</li><li>"numbers calculated from the data"</li><li>for /qa: how to start the app, which roles to try</li></ul></div></div></div><div class="tp" data-panel="1"><div class="howto w"><div class="hd"><span></span><b>What to do</b><b>Good result</b></div>
+<div class="r"><span class="n">1</span><div class="do">Make a branch. Ask the AI to build <b>only step 1</b> of the plan and stop.</div><div class="see">one small change</div></div>
+<div class="r"><span class="n">2</span><div class="do"><b>Read the diff</b>: which files changed, anything outside the plan? Accept or reject. Open the app and click it as that role. Works → commit. Broken → go back to the last commit and ask for a smaller step.</div><div class="see">one commit per step</div></div>
+<div class="r"><span class="n">3</span><div class="do">Repeat for each step. After each role, <b>switch role</b>: does the next role see the action? Make the mock data with a script, not by hand.</div><div class="see">every role works roughly</div></div>
+<div class="r"><span class="n">4</span><div class="do">Add the simple admin page with 3 numbers calculated from the data.</div><div class="see">numbers change when data changes</div></div>
+<div class="r"><span class="n">5</span><div class="do">Run <span class="skill">/review</span> and <span class="skill">/qa</span>. Fix only what stops a role from finishing its ★ scenario. Merge to main. Log and commit.</div><div class="see">main = first full version</div></div></div></div><div class="tp" data-panel="2"><div class="grid g2"><div class="card tint-r"><h3>The build went wrong</h3><p>Go back to your last commit. Ask for a smaller step.</p></div><div class="card tint-r"><h3>The AI built everything at once</h3><p>Reject or undo. Ask again for only one step, and tell it to stop and wait.</p></div><div class="card tint-y"><h3>The next role does not see the action</h3><p>Check AGENTS.md: one shared store for all roles, re-read when the role changes.</p></div><div class="card tint-b"><h3>I want to make it beautiful</h3><p>Not yet. Rough first; beauty and detail come in Lab 3 upgrade rounds.</p></div></div></div><div class="tp" data-panel="3"><div class="grid g2 why4" style="align-items:start"><div class="card"><h3>Done when (tick all)</h3><div class="chks" style="grid-template-columns:1fr"><button type="button" class="chk"><i></i><span>every role can finish its ★ scenario, roughly</span></button><button type="button" class="chk"><i></i><span>mock data made by a script</span></button><button type="button" class="chk"><i></i><span>admin page with 3 calculated numbers</span></button><button type="button" class="chk"><i></i><span>each step committed after I read the diff</span></button><button type="button" class="chk"><i></i><span>/review + /qa ran · merged to main</span></button><button type="button" class="chk"><i></i><span>trainer saw a role switch · <code>PROCESS_LOG.md</code>: 4 lines for this lab (what · why · prompt/tool · mistake)</span></button></div><div class="nextbox">All ticked? → Lab 3: Upgrade rounds</div></div><div class="card tint-r"><h3>Watch out: common mistakes</h3><ul><li>polishing one screen while other roles do not exist</li><li>"build the whole app" in one prompt</li><li>"fix it" loops instead of going back</li><li>numbers typed into the page</li></ul></div></div></div></div><p class="note">Reference: Day 4 diff + commit habits · Day 5 mock data script</p>
+</div></article>
+<article class="slide" data-t="Making a product = filling gaps, again and again" data-note="This slide is the message of Lab 3. Say it in your own words: &quot;Making a product is a process of finding what is missing and filling it, again and again. These seven lenses are examples. You do not have to do them one by one, in order. You can work on several at the same time. Use them when you want to know what is weak in your product: look at your POC through each lens, find the gap, and upgrade it.&quot; The next slides explain the round, the score sheet, and each lens with examples.">
+<div class="inner">
+<div class="kicker">Upgrade lenses</div><h1>Making a product is <em>filling what is missing, again and again</em></h1><div class="grid g2 ov"><div class="card tint-y"><h3>How to use the lenses</h3><p>They are <b>examples, not an order</b>. You don't have to do them one at a time; you can work on several together.</p><p style="margin-top:6px">Use them when you ask yourself: <b>"What is weak in my product?"</b> Look at your POC through each lens, find the gap, upgrade it, check it, and look again.</p><h3 style="margin-top:12px">One round</h3><svg viewBox="0 0 480 395" style="width:100%%;max-width:560px;display:block;margin:4px auto 0" role="img" aria-label="One upgrade round: score, pick, plan and build, check, log, repeat"><circle cx="240" cy="195" r="150" fill="none" stroke="#1d6b49" stroke-width="4" stroke-dasharray="10 8"/><polygon points="-9,-8 9,0 -9,8" fill="#1d6b49" transform="translate(328.2,73.6) rotate(36.0)"/><polygon points="-9,-8 9,0 -9,8" fill="#1d6b49" transform="translate(382.7,241.4) rotate(108.0)"/><polygon points="-9,-8 9,0 -9,8" fill="#1d6b49" transform="translate(240.0,345.0) rotate(180.0)"/><polygon points="-9,-8 9,0 -9,8" fill="#1d6b49" transform="translate(97.3,241.4) rotate(252.0)"/><polygon points="-9,-8 9,0 -9,8" fill="#1d6b49" transform="translate(151.8,73.6) rotate(324.0)"/><rect x="167.0" y="16.0" width="146" height="58" rx="12" fill="#ffffff" stroke="#1d6b49" stroke-width="2.5"/><text x="240.0" y="42.0" text-anchor="middle" font-size="18" font-weight="800" fill="#1d2a24">1 Score</text><text x="240.0" y="62.0" text-anchor="middle" font-size="14" fill="#5b6b63">each lens 0–3</text><rect x="309.7" y="119.6" width="146" height="58" rx="12" fill="#ffffff" stroke="#1d6b49" stroke-width="2.5"/><text x="382.7" y="145.6" text-anchor="middle" font-size="18" font-weight="800" fill="#1d2a24">2 Pick</text><text x="382.7" y="165.6" text-anchor="middle" font-size="14" fill="#5b6b63">the weakest</text><rect x="255.2" y="287.4" width="146" height="58" rx="12" fill="#ffffff" stroke="#1d6b49" stroke-width="2.5"/><text x="328.2" y="313.4" text-anchor="middle" font-size="18" font-weight="800" fill="#1d2a24">3 Plan + build</text><text x="328.2" y="333.4" text-anchor="middle" font-size="14" fill="#5b6b63">small steps</text><rect x="78.8" y="287.4" width="146" height="58" rx="12" fill="#ffffff" stroke="#1d6b49" stroke-width="2.5"/><text x="151.8" y="313.4" text-anchor="middle" font-size="18" font-weight="800" fill="#1d2a24">4 Check</text><text x="151.8" y="333.4" text-anchor="middle" font-size="14" fill="#5b6b63">/review · /qa</text><rect x="24.3" y="119.6" width="146" height="58" rx="12" fill="#ffffff" stroke="#1d6b49" stroke-width="2.5"/><text x="97.3" y="145.6" text-anchor="middle" font-size="18" font-weight="800" fill="#1d2a24">5 Log</text><text x="97.3" y="165.6" text-anchor="middle" font-size="14" fill="#5b6b63">scores · DEC</text><text x="240" y="199" text-anchor="middle" font-size="44" font-weight="800" fill="#1d6b49">↻</text><text x="240" y="223" text-anchor="middle" font-size="15" font-weight="700" fill="#1d6b49">one round</text></svg></div><div class="big7" style="grid-template-columns:1fr;gap:6px"><div class="card" style="padding:7px 14px"><h3 style="font-size:20px">① Roles + scenarios</h3><p style="font-size:16px">Does every role really work, and do roles connect?</p></div><div class="card" style="padding:7px 14px"><h3 style="font-size:20px">② Living data</h3><p style="font-size:16px">Does it look like a platform already running?</p></div><div class="card tint-g" style="padding:7px 14px"><h3 style="font-size:20px">③ Strength chain</h3><p style="font-size:16px">Can a visitor see and click your strength?</p></div><div class="card" style="padding:7px 14px"><h3 style="font-size:20px">④ Admin + operations</h3><p style="font-size:16px">Could you run the platform from the admin screen?</p></div><div class="card" style="padding:7px 14px"><h3 style="font-size:20px">⑤ Growth (AARRR)</h3><p style="font-size:16px">Can you point to each AARRR stage inside the POC?</p></div><div class="card" style="padding:7px 14px"><h3 style="font-size:20px">⑥ Value for audience</h3><p style="font-size:16px">Can an investor or official see why it matters?</p></div><div class="card" style="padding:7px 14px"><h3 style="font-size:20px">⑦ Demo-ready + trust</h3><p style="font-size:16px">Will it survive a live demo with a stranger?</p></div></div></div><p class="note">Stop and go to Lab 4 when every lens is 2 or more and ③ is 3, or on Wednesday afternoon.</p>
+</div></article>
+<article class="slide" data-t="Lab 3: Upgrade rounds" data-note="LAB 3 is a loop. Each round: score, pick, small plan, build, check, log. Students choose what to upgrade, so ask every student &quot;Why did you pick this lens?&quot; and expect an answer based on their score. Fast students keep doing rounds; nobody is ever finished early. Make sure every round ends with /review or /qa and a commit, so the habits of the week stay alive. Push students toward lens 3 (strength) early: it is what Thursday is about.">
+<div class="inner">
+<div class="pills"><span class="pill dark">LAB 3</span><span class="pill">Self-paced · no timer</span><span class="pill">Solo · desktop app</span></div><div class="prog"><span class="done">0 Start</span><span class="done">1 Think + plan</span><span class="done">2 First full version</span><span class="on">3 Upgrade rounds 🔁</span><span class="">4 Show + teach</span></div><h1>Score it, <em>upgrade the weakest</em>, repeat</h1><div class="goal"><b class="tag">Goal</b><span>Look at your POC through the 7 lenses, score each 0–3, upgrade the weakest one or two, check, and log the round. Repeat as many rounds as you can.</span></div><div class="tabs"><button type="button" class="tb on" data-tab="0"><b>1</b>What & why</button><button type="button" class="tb" data-tab="1"><b>2</b>Do one round</button><button type="button" class="tb" data-tab="2"><b>3</b>Done when</button></div><div class="tps"><div class="tp on" data-panel="0"><div class="grid g2 why4"><div class="card tint-b"><h3>Why this lab</h3><p>Your first version has gaps; every product does. The lenses help you <b>see</b> them. Scoring makes you choose for a reason, not by feeling, and the reason becomes a DEC line you can explain on Thursday. Small rounds keep the build safe and keep the gstack habits alive.</p></div><div class="card tint-g"><h3>What you produce</h3><p>Each round: one row in <code>UPGRADE_LOG.md</code> (scores before · lens chosen · why · what changed · scores after) · a small plan · commits · DEC line · PROCESS_LOG lines.</p></div><div class="card tint-y"><h3>Tools</h3><p><span class="skill">/qa-only</span> as a <b>gap finder</b> before you choose. <span class="skill">/plan-eng-review</span> for a big upgrade. <span class="skill">/review</span> and <span class="skill">/qa</span> after every round.</p></div><div class="card"><h3>Your prompts should include</h3><ul><li>the lens and the gap you found</li><li>read the brief, plan and UPGRADE_LOG</li><li>"small plan in docs/plans/ first, don't build yet"</li><li>"only this upgrade, don't touch other features"</li></ul></div></div></div><div class="tp" data-panel="1"><div class="howto w"><div class="hd"><span></span><b>What to do</b><b>Good result</b></div>
+<div class="r"><span class="n">1</span><div class="do"><b>Score</b> your POC 0–3 on every lens (slide "Score sheet"). Click through it yourself as each role; optionally run <span class="skill">/qa-only</span> to find gaps. Write the scores in <code>UPGRADE_LOG.md</code>.</div><div class="see">7 scores, honest</div></div>
+<div class="r"><span class="n">2</span><div class="do"><b>Pick</b> the weakest one or two lenses (several together is fine). Use the lens slides to decide exactly what to add. Write <b>why</b> as a DEC line.</div><div class="see">"I upgrade ② because it is 1"</div></div>
+<div class="r"><span class="n">3</span><div class="do"><b>Plan small</b>: a short plan file for this upgrade. For a big change, run <span class="skill">/plan-eng-review</span>.</div><div class="see"><code>docs/plans/UP-01.md</code></div></div>
+<div class="r"><span class="n">4</span><div class="do"><b>Build</b> in small steps on a branch: one step, read the diff, click, commit.</div><div class="see">commits</div></div>
+<div class="r"><span class="n">5</span><div class="do"><b>Check</b>: <span class="skill">/review</span> and <span class="skill">/qa</span>, then walk the changed part as every role. Merge.</div><div class="see">nothing else broke</div></div>
+<div class="r"><span class="n">6</span><div class="do"><b>Log</b>: new scores in <code>UPGRADE_LOG.md</code>, 4 lines in PROCESS_LOG. Then start the next round.</div><div class="see">scores went up</div></div></div></div><div class="tp" data-panel="2"><div class="grid g2 why4" style="align-items:start"><div class="card"><h3>Done when (tick all)</h3><div class="chks" style="grid-template-columns:1fr"><button type="button" class="chk"><i></i><span>each round: scores before + after in UPGRADE_LOG</span></button><button type="button" class="chk"><i></i><span>each round: a DEC line saying why this lens</span></button><button type="button" class="chk"><i></i><span>each round: /review or /qa + commit</span></button><button type="button" class="chk"><i></i><span><b>to leave Lab 3:</b> every lens ≥ 2 and ③ strength = 3 (or Wednesday afternoon)</span></button><button type="button" class="chk"><i></i><span><code>PROCESS_LOG.md</code>: 4 lines for this lab (what · why · prompt/tool · mistake)</span></button></div><div class="nextbox">Next round, or all ≥ 2 and ③ = 3? → Lab 4</div></div><div class="card tint-r"><h3>Watch out: common mistakes</h3><ul><li>upgrading what is fun instead of what is weakest</li><li>one giant round that changes everything at once</li><li>skipping /review and /qa because "it is a small change"</li><li>never touching ③, the lens Thursday is about</li></ul></div></div></div></div><p class="note">Blank: <span class="fileref">UPGRADE_LOG_template.md</span> · Example: <span class="fileref">16p_UPGRADE_LOG_sample.md</span></p>
+</div></article>
+<article class="slide" data-t="Score sheet: where is my POC weak?" data-note="Students use this at the start and end of every round. 0 means the lens is missing. Be strict: a 3 means a stranger would be convinced, not that the student is proud of it. Students who score 3 everywhere after one round should be asked to show it; usually lens 2, 5 or 7 is lower than they think.">
+<div class="inner">
+<div class="kicker">Lab 3 · score sheet</div><h1>Score each lens 0–3, <em>upgrade the lowest</em></h1><table class="proc"><tr><th>Lens</th><th class="sc1">1 · exists but weak</th><th class="sc2">2 · works</th><th class="sc3">3 · convincing to a stranger</th></tr><tr><td>① Roles + scenarios</td><td>some roles work; actions don't reach other roles</td><td>every role finishes its ★; one chain crosses roles</td><td>every role, unhappy cases too (rejected, out of stock); feels like one system</td></tr><tr><td>② Living data</td><td>a few records, "Test User 1", all today</td><td>50+ per main thing, 90 days, by script, MOCK</td><td>local names, naira prices, busy/quiet days, mixed statuses, a visible trend</td></tr><tr><td>③ Strength chain</td><td>strength only in your speech</td><td>chain clickable across 2+ roles, ends on a number</td><td>wow step clearly beats the competitor; visitor clicks it in < 3 min</td></tr><tr><td>④ Admin + operations</td><td>a table of raw data</td><td>approve/block, handle reports, today's numbers</td><td>settings change numbers live; alerts, filters, day/week/month</td></tr><tr><td>⑤ Growth (AARRR)</td><td>AARRR only on a slide</td><td>2–3 stages visible on screen with numbers</td><td>every stage for both sides, with a funnel or return rate</td></tr><tr><td>⑥ Value for audience</td><td>numbers typed on a slide</td><td>one investor or impact page computed from data</td><td>one clear sentence + one trend the audience cares about</td></tr><tr><td>⑦ Demo-ready + trust</td><td>dead buttons, errors in the demo</td><td>chain works on a phone; MOCK labels; README</td><td>reset-demo button, one style, DEMO_SCRIPT, no real personal data</td></tr></table><p class="note">0 = missing. Write the scores in <code>UPGRADE_LOG.md</code> before and after each round.</p>
+</div></article>
+<article class="slide" data-t="Lens ①: Roles + scenarios" data-note="Ask students to switch roles in front of you. The test of this lens is whether an action travels: one role does something, the next role sees it, the admin counts it. Unhappy cases (rejected, cancelled, out of stock) make a POC feel real.">
+<div class="inner">
+<div class="lstrip"><span class="on">① Roles</span><span class="">② Data</span><span class="">③ Strength</span><span class="">④ Admin</span><span class="">⑤ AARRR</span><span class="">⑥ Value</span><span class="">⑦ Demo-ready</span></div><div class="kicker">Upgrade lens ①</div><h1>Does every role <em>really work</em>, and do roles connect?</h1><div class="grid g2 why4"><div class="grid" style="gap:10px"><div class="card"><h3>👀 Look at</h3><ul><li>each role can finish its ★ scenario from start to end</li><li>one role's action appears on the next role's screen</li><li>the admin sees and counts it</li><li>unhappy cases: rejected, cancelled, out of stock, payment failed</li><li>each role has a reason to use it (what is in it for them)</li></ul></div><div class="card tint-b"><h3>🔎 How to check</h3><p>Switch roles and follow <b>one</b> action through every screen. Ask a neighbour to do a ★ scenario without your help. <span class="skill">/qa</span> can follow the chain as each role.</p></div></div><div class="grid" style="gap:10px"><div class="card tint-g"><h3>💡 Example · marketplace</h3><p>Buyer orders a bag of rice → seller sees "new order" and accepts → delivery status changes to "on the way" → buyer sees "delivered" and leaves a review → admin's "orders today" goes from 12 to 13.</p></div><div class="grid g2" style="gap:10px"><div class="card tint-r"><h3>Weak sign</h3><ul><li>the seller page exists, but the buyer's order never shows up there</li><li>every scenario is a "happy path"</li></ul></div><div class="card tint-y"><h3>Strong sign</h3><ul><li>you can switch roles and follow one order through all of them</li><li>a rejected order shows a clear message</li></ul></div></div></div></div>
+</div></article>
+<article class="slide" data-t="Lens ②: Living data" data-note="Investors judge a POC in the first ten seconds by whether it looks alive. Data must be made by a script, so it can be made again, and labelled MOCK. Check variety, rhythm and history, not only the number of rows.">
+<div class="inner">
+<div class="lstrip"><span class="">① Roles</span><span class="on">② Data</span><span class="">③ Strength</span><span class="">④ Admin</span><span class="">⑤ AARRR</span><span class="">⑥ Value</span><span class="">⑦ Demo-ready</span></div><div class="kicker">Upgrade lens ②</div><h1>Does it look like a platform <em>already running</em>?</h1><div class="grid g2 why4"><div class="grid" style="gap:10px"><div class="card"><h3>👀 Look at</h3><ul><li>volume: 50+ records per main thing over ~90 days</li><li>local variety: real-sounding names, areas, naira prices</li><li>rhythm: busy market days, quiet Sundays, month-end peaks</li><li>history: a mix of completed, cancelled, late, refunded</li><li>a trend you can see in a chart</li><li>made by a script, labelled MOCK, no real people</li></ul></div><div class="card tint-b"><h3>🔎 How to check</h3><p>Open the admin page: would a stranger believe it has been running for 3 months? Run the script again: does the data still look right? Look at 10 random rows.</p></div></div><div class="grid" style="gap:10px"><div class="card tint-g"><h3>💡 Example · Ajo savings app</h3><p>12 savings circles, 140 members in Kano, Ibadan and Enugu, 6 months of weekly contributions, a few late payments, 2 circles finished and paid out, new members growing month by month.</p></div><div class="grid g2" style="gap:10px"><div class="card tint-r"><h3>Weak sign</h3><ul><li>"Test User 1, 2, 3"</li><li>every record dated today</li><li>every status "completed"</li><li>numbers typed by hand</li></ul></div><div class="card tint-y"><h3>Strong sign</h3><ul><li>charts that rise and fall like a real week</li><li>the admin can filter by city and month</li></ul></div></div></div></div>
+</div></article>
+<article class="slide" data-t="Lens ③: Strength chain" data-note="This is the lens Thursday is about. Push students to reach 3 here first. The wow step must be on screen and must be better than the competitor in OBS_LOG; the proof number must be calculated from the data.">
+<div class="inner">
+<div class="lstrip"><span class="">① Roles</span><span class="">② Data</span><span class="on">③ Strength</span><span class="">④ Admin</span><span class="">⑤ AARRR</span><span class="">⑥ Value</span><span class="">⑦ Demo-ready</span></div><div class="kicker">Upgrade lens ③</div><h1>Can a visitor <em>see and click</em> your strength?</h1><div class="grid g2 why4"><div class="grid" style="gap:10px"><div class="card"><h3>👀 Look at</h3><ul><li>one chain of 3–5 steps across 2+ roles</li><li>the wow step is on screen, not only in your speech</li><li>it beats the competitor you observed (the gap in OBS_LOG)</li><li>it ends on a proof number calculated from the data</li><li>a visitor can click it in under 3 minutes</li></ul></div><div class="card tint-b"><h3>🔎 How to check</h3><p>Give your phone to a neighbour with one sentence of instructions. Do they reach the proof number, and can they say why it is better? Time it.</p></div></div><div class="grid" style="gap:10px"><div class="card tint-g"><h3>💡 Example · Ajo savings app</h3><p>Member misses a weekly payment → an automatic reminder is sent (mock WhatsApp) → the organiser sees a red "risk" flag → the member pays → the proof screen shows <b>on-time payments 94%</b> (paper circles: about 70%).</p></div><div class="grid g2" style="gap:10px"><div class="card tint-r"><h3>Weak sign</h3><ul><li>you say "we are faster", but nothing on screen shows it</li><li>the chain stays inside one role</li></ul></div><div class="card tint-y"><h3>Strong sign</h3><ul><li>the visitor feels the wow step with their own click</li><li>the last screen is one big number</li></ul></div></div></div></div>
+</div></article>
+<article class="slide" data-t="Lens ④: Admin + operations" data-note="An investor asks: how will you run this every day? The admin page answers. It should let the owner act (approve, block, refund, change settings), not only look at a table.">
+<div class="inner">
+<div class="lstrip"><span class="">① Roles</span><span class="">② Data</span><span class="">③ Strength</span><span class="on">④ Admin</span><span class="">⑤ AARRR</span><span class="">⑥ Value</span><span class="">⑦ Demo-ready</span></div><div class="kicker">Upgrade lens ④</div><h1>Could you <em>run the platform</em> from the admin screen?</h1><div class="grid g2 why4"><div class="grid" style="gap:10px"><div class="card"><h3>👀 Look at</h3><ul><li>approve or block users and listings</li><li>handle reports, disputes, refunds</li><li>settings, e.g. commission %, and numbers that recalculate</li><li>today's key numbers: orders, sales, active users, revenue</li><li>alerts (e.g. 3 complaints about one seller)</li><li>search, filters, day / week / month view</li></ul></div><div class="card tint-b"><h3>🔎 How to check</h3><p>Pretend you own the business for one day: list 5 things you must do. Can you do all 5 from the admin page?</p></div></div><div class="grid" style="gap:10px"><div class="card tint-g"><h3>💡 Example · marketplace</h3><p>The admin approves a new seller, resolves a complaint about a late delivery with a refund, changes commission from 8% to 7%, and the monthly revenue card updates at once.</p></div><div class="grid g2" style="gap:10px"><div class="card tint-r"><h3>Weak sign</h3><ul><li>the "admin page" is one big table of raw data</li><li>numbers that never change</li></ul></div><div class="card tint-y"><h3>Strong sign</h3><ul><li>every admin action leaves a trace other roles see</li><li>one screen shows today at a glance</li></ul></div></div></div></div>
+</div></article>
+<article class="slide" data-t="Lens ⑤: Growth (AARRR) inside the POC" data-note="Day 2 comes back here. Students should be able to point at the screen for each AARRR stage, for both sides of a two-sided platform. Source fields in the data make Acquisition visible; a funnel makes Activation visible; a return rate makes Retention visible.">
+<div class="inner">
+<div class="lstrip"><span class="">① Roles</span><span class="">② Data</span><span class="">③ Strength</span><span class="">④ Admin</span><span class="on">⑤ AARRR</span><span class="">⑥ Value</span><span class="">⑦ Demo-ready</span></div><div class="kicker">Upgrade lens ⑤</div><h1>Can you point to each <em>AARRR stage</em> on screen?</h1><div class="grid g2 why4"><div class="grid" style="gap:10px"><div class="card"><h3>👀 Look at</h3><ul><li><b>Acquisition</b>: where users come from (WhatsApp share, referral link, field agent), stored as "source" and shown in a chart</li><li><b>Activation</b>: the first moment of value, e.g. first sale within 24 h, onboarding checklist</li><li><b>Retention</b>: a reason to come back (reminders, saved items, points) and a return rate</li><li><b>Referral</b>: invite with a reward</li><li><b>Revenue</b>: who pays, when</li><li>for <b>both sides</b>: buyers and sellers, members and organisers</li></ul></div><div class="card tint-b"><h3>🔎 How to check</h3><p>Point at the screen for each of the 5 stages, for each side. Any stage you can't point at is your next upgrade.</p></div></div><div class="grid" style="gap:10px"><div class="card tint-g"><h3>💡 Example · marketplace</h3><p>The admin shows the seller funnel: signed up 200 → first listing 120 → first sale 64. Buyers by source: WhatsApp 46%, agents 31%, search 23%. Returning buyers in 30 days: 38%.</p></div><div class="grid g2" style="gap:10px"><div class="card tint-r"><h3>Weak sign</h3><ul><li>AARRR only on a slide</li><li>only the buyer side is explained</li></ul></div><div class="card tint-y"><h3>Strong sign</h3><ul><li>each stage has a screen and a number</li><li>you can say which stage your strength improves</li></ul></div></div></div></div>
+</div></article>
+<article class="slide" data-t="Lens ⑥: Value for your audience" data-note="Keep money light. Investor: who pays, one revenue line, one trend. Official: who benefits directly and indirectly, and how many. Everything is computed from the mock data, never typed on a slide.">
+<div class="inner">
+<div class="lstrip"><span class="">① Roles</span><span class="">② Data</span><span class="">③ Strength</span><span class="">④ Admin</span><span class="">⑤ AARRR</span><span class="on">⑥ Value</span><span class="">⑦ Demo-ready</span></div><div class="kicker">Upgrade lens ⑥</div><h1>Can an investor or official <em>see why it matters</em>?</h1><div class="grid g2 why4"><div class="grid" style="gap:10px"><div class="card"><h3>👀 Look at</h3><ul><li><b>investor</b>: who pays, one revenue line, one trend (growing orders, repeat buyers)</li><li><b>official</b>: who benefits directly (traders, members) and indirectly (families, riders), and how many</li><li>one page, computed from the data</li><li>one sentence that says the value</li></ul></div><div class="card tint-b"><h3>🔎 How to check</h3><p>Ask a neighbour to play the investor or official. After 1 minute on this page, can they say who benefits or who pays?</p></div></div><div class="grid" style="gap:10px"><div class="card tint-g"><h3>💡 Example · official view</h3><p>An impact page: "1,240 women traders reached in 3 states · ₦3.1M savings protected from loss · 410 riders earning weekly". Each number is clickable to the data behind it.</p></div><div class="grid g2" style="gap:10px"><div class="card tint-r"><h3>Weak sign</h3><ul><li>numbers typed on a slide</li><li>ten numbers and no story</li></ul></div><div class="card tint-y"><h3>Strong sign</h3><ul><li>one sentence + one trend the audience cares about</li><li>the same number appears in the demo chain</li></ul></div></div></div></div>
+</div></article>
+<article class="slide" data-t="Lens ⑦: Demo-ready + trust" data-note="A demo breaks at the worst moment. This lens is about quality and trust: nothing dead, works on a phone, clear MOCK labels, no real personal data, and a way to reset the demo data before Thursday.">
+<div class="inner">
+<div class="lstrip"><span class="">① Roles</span><span class="">② Data</span><span class="">③ Strength</span><span class="">④ Admin</span><span class="">⑤ AARRR</span><span class="">⑥ Value</span><span class="on">⑦ Demo-ready</span></div><div class="kicker">Upgrade lens ⑦</div><h1>Will it survive a <em>live demo</em> with a stranger?</h1><div class="grid g2 why4"><div class="grid" style="gap:10px"><div class="card"><h3>👀 Look at</h3><ul><li>no dead buttons or error messages on the demo path</li><li>works on a phone screen</li><li>one language, one style, clear labels</li><li>MOCK labels; no real names or phone numbers</li><li>a "reset demo data" button</li><li>README: how to run it · DEMO_SCRIPT</li></ul></div><div class="card tint-b"><h3>🔎 How to check</h3><p>Run <span class="skill">/qa</span> on the demo path, then do it yourself 3 times after a reset, once on a phone.</p></div></div><div class="grid" style="gap:10px"><div class="card tint-g"><h3>💡 Example · before Thursday</h3><p>The student runs the demo path three times in a row after pressing "reset demo data", once on a phone. A neighbour follows the README on their own laptop and it starts first time.</p></div><div class="grid g2" style="gap:10px"><div class="card tint-r"><h3>Weak sign</h3><ul><li>the demo starts with "wait, let me fix something…"</li><li>the data is different every time you show it</li></ul></div><div class="card tint-y"><h3>Strong sign</h3><ul><li>the same smooth demo, every time</li><li>a stranger can start it from the README</li></ul></div></div></div></div>
+</div></article>
+<article class="slide" data-t="Lab 4: Show + teach" data-note="LAB 4 (Day 6 skills + ToT). Students pair up with anyone who has also reached Lab 4. Listen for students who can say WHY a step exists and WHY they chose each upgrade, not only what they clicked. Ask one strong student to repeat their teach-back for the class at the end of Wednesday.">
+<div class="inner">
+<div class="pills"><span class="pill dark">LAB 4</span><span class="pill">Self-paced · no timer</span><span class="pill">Solo · desktop app</span></div><div class="prog"><span class="done">0 Start</span><span class="done">1 Think + plan</span><span class="done">2 First full version</span><span class="done">3 Upgrade rounds 🔁</span><span class="on">4 Show + teach</span></div><h1>Persuade a stranger, <em>teach a step</em></h1><div class="goal"><b class="tag">Goal</b><span>4a: DEMO_SCRIPT.md under 3 minutes, where the visitor clicks, rehearsed once. 4b: a complete PROCESS_LOG and one step taught to a partner.</span></div><div class="tabs"><button type="button" class="tb on" data-tab="0"><b>1</b>What & why</button><button type="button" class="tb" data-tab="1"><b>2</b>4a Show</button><button type="button" class="tb" data-tab="2"><b>3</b>4b Teach</button><button type="button" class="tb" data-tab="3"><b>4</b>Done when</button></div><div class="tps"><div class="tp on" data-panel="0"><div class="grid g2 why4"><div class="card tint-b"><h3>Why this lab</h3><p>A POC persuades only if a stranger can follow it in 3 minutes and you can answer "why". This is a Training of Trainers: if you can teach a step, you own it. Your PROCESS_LOG and UPGRADE_LOG become your lesson plan after the course.</p></div><div class="card tint-g"><h3>What you produce</h3><p><code>docs/DEMO_SCRIPT.md</code> · 3 likely questions with answers · a full <code>PROCESS_LOG.md</code> · one teach-back done.</p></div><div class="card tint-y"><h3>Tools</h3><p>Your desktop app for the script. A partner for rehearsal and teach-back.</p></div><div class="card"><h3>Your prompts should include</h3><ul><li>read the brief, UPGRADE_LOG, DECISION_LOG</li><li>your audience</li><li>"under 3 minutes, what I say and what I click"</li><li>"where the visitor takes over"</li></ul></div></div></div><div class="tp" data-panel="1"><div class="howto w"><div class="hd"><span></span><b>What to do</b><b>Good result</b></div>
+<div class="r"><span class="n">1</span><div class="do">Write <code>DEMO_SCRIPT.md</code>: the problem and who (20 s) · the strength chain: what you say, what you click · the wow step · the proof number · the close (what you ask for).</div><div class="see">a script under 3 min</div></div>
+<div class="r"><span class="n">2</span><div class="do">Plan the moment the <b>visitor clicks</b>: where you hand over the phone or mouse.</div><div class="see">one hand-over point</div></div>
+<div class="r"><span class="n">3</span><div class="do">Write 3 questions your audience will ask, with short answers from your DEC lines. Investor: who pays, how it grows. Official: who benefits, how many.</div><div class="see">3 Q&amp;A</div></div>
+<div class="r"><span class="n">4</span><div class="do">Rehearse with a partner and time it. Fix the script, not the code.</div><div class="see">under 3 min, smooth</div></div></div></div><div class="tp" data-panel="2"><div class="howto w"><div class="hd"><span></span><b>What to do</b><b>Good result</b></div>
+<div class="r"><span class="n">1</span><div class="do">Read your <code>PROCESS_LOG.md</code> and <code>UPGRADE_LOG.md</code>. Does every lab and round have what · why · prompt/tool · mistake? Fill the gaps.</div><div class="see">logs complete</div></div>
+<div class="r"><span class="n">2</span><div class="do">Choose the part you know best (a lab, or one upgrade round). <b>Teach it</b> to a partner in 4 minutes: what · why · your example · the common mistake. Don't read.</div><div class="see">partner can repeat it</div></div>
+<div class="r"><span class="n">3</span><div class="do">Partner asks: "Why this step? What if I skip it?" and "Why did you upgrade this lens first?" Answer from your scores and DEC lines. Swap.</div><div class="see">two clear answers</div></div>
+<div class="r"><span class="n">4</span><div class="do">Add to the log what you would teach differently. Commit.</div><div class="see">commit</div></div></div></div><div class="tp" data-panel="3"><div class="grid g2 why4" style="align-items:start"><div class="card"><h3>Done when (tick all)</h3><div class="chks" style="grid-template-columns:1fr"><button type="button" class="chk"><i></i><span>DEMO_SCRIPT under 3 min, with the visitor click</span></button><button type="button" class="chk"><i></i><span>3 questions + answers</span></button><button type="button" class="chk"><i></i><span>rehearsed once with a partner</span></button><button type="button" class="chk"><i></i><span>PROCESS_LOG + UPGRADE_LOG complete</span></button><button type="button" class="chk"><i></i><span>I taught one part without reading</span></button><button type="button" class="chk"><i></i><span>committed</span></button></div><div class="nextbox">All ticked? → more upgrade rounds, or polish for Thursday</div></div><div class="card tint-r"><h3>Watch out: common mistakes</h3><ul><li>a feature tour instead of one chain</li><li>no proof number at the end</li><li>only you click; the visitor just watches</li><li>teaching what you clicked, not why</li></ul></div></div></div></div><p class="note">Example <span class="fileref">9p_PROCESS_LOG_sample.md</span> <span class="fileref">16p_UPGRADE_LOG_sample.md</span> · Blank: <span class="fileref">DEMO_SCRIPT_template.md</span></p>
+</div></article>
+<article class="slide" data-t="Wrap-up and the rest of the week" data-note="At the end of Tuesday, ask each student which lab they reached, how many upgrade rounds they did, and which lens is still weakest. There is no &quot;behind&quot;: Wednesday continues from wherever each student stopped. Thursday is the investor or official demo with Q&amp;A; Friday the final pitch, where students also explain in one minute how they built it.">
+<div class="inner">
+<div class="kicker g">Wrap-up</div>
+<h1>You built it <em>once</em>. Now make it better, and persuade.</h1>
+<div class="grid g2"><div class="card"><h3>End of today: tell your neighbour</h3><div class="chks" style="grid-template-columns:1fr">
+<button type="button" class="chk"><i></i><span>Which lab I reached, how many upgrade rounds</span></button>
+<button type="button" class="chk"><i></i><span>My weakest lens now, and my plan for it</span></button>
+<button type="button" class="chk"><i></i><span>My best PROCESS_LOG line so far</span></button>
+<button type="button" class="chk"><i></i><span>Where I start on Wednesday</span></button></div></div>
+<div><table><tr><th>Day</th><th>Plan</th></tr>
+<tr><td>Wed</td><td>more upgrade rounds (③ strength to 3) · Lab 4 · rehearse</td></tr>
+<tr><td>Thu</td><td><b>Demo round</b> to investors / officials · Q&amp;A · fix</td></tr>
+<tr><td>Fri</td><td><b>Final pitch</b>: the strength demo + 1 minute on <b>how you built it</b> · graduation</td></tr></table></div></div>
+</div></article>
+<article class="slide" data-t="Cheat sheet: the labs" data-note="Leave this open during the labs.">
+<div class="inner">
+<div class="kicker">Cheat sheet</div>
+<h1>Think, plan, build once, <em>then upgrade</em></h1>
+<table class="proc"><tr><th>Lab</th><th>Do</th><th>gstack</th><th>File</th></tr>
+<tr><td>0 Start</td><td>empty folder + commit (or branch + NEW_SCOPE)</td><td>—</td><td>PROCESS_LOG · UPGRADE_LOG</td></tr>
+<tr><td>1 Think + plan</td><td>use 1–2 competitors · 5 cards + gap · brief with every role + strength · rules · plan</td><td>/office-hours · /plan-eng-review</td><td>OBS_LOG · PRODUCT_BRIEF · AGENTS.md · REQ-001</td></tr>
+<tr><td>2 First version</td><td>every role roughly · data by script · 3 admin numbers · small steps</td><td>/review · /qa</td><td>commits · main</td></tr>
+<tr><td>3 Upgrade 🔁</td><td>score 7 lenses · pick weakest · small plan · build · check · log</td><td>/qa-only · /review · /qa</td><td>UPGRADE_LOG · DEC lines</td></tr>
+<tr><td>4 Show + teach</td><td>3-min script, visitor clicks · 3 Q&amp;A · teach one part</td><td>—</td><td>DEMO_SCRIPT · PROCESS_LOG</td></tr></table>
+<p class="note">Lenses: ① roles · ② data · ③ strength · ④ admin · ⑤ AARRR · ⑥ value · ⑦ demo-ready. Prompt = Goal · Context · Output · Limits · Check. Stuck? Go back to your last commit.</p>
+</div></article>
           </div>
           <div class="slide-controls">
             <button class="slide-nav-btn" id="prevSlide" type="button" aria-label="Previous slide"><i class="fa-solid fa-chevron-left"></i></button>
-            <div class="slide-progress-wrap"><span class="slide-counter" id="slideCounter">1 / 7</span><div class="slide-progress"><span id="slideProgress"></span></div></div>
+            <div class="slide-progress-wrap"><span class="slide-counter" id="slideCounter">1 / 27</span><div class="slide-progress"><span id="slideProgress"></span></div></div>
             <div class="slide-tools"><button class="slide-nav-btn" id="notesToggle" type="button" aria-label="View lecture notes" aria-pressed="false" title="Lecture notes (N)"><i class="fa-regular fa-comment-dots"></i></button><button class="slide-nav-btn fullscreen-btn" id="fullscreenSlide" type="button" aria-label="Full-screen slides"><i class="fa-solid fa-expand"></i></button><button class="slide-nav-btn" id="nextSlide" type="button" aria-label="Next slide"><i class="fa-solid fa-chevron-right"></i></button></div>
           </div>
           <div class="slide-notes" id="slideNotes"><strong>LECTURE NOTE</strong><span id="slideNoteText"></span></div>
+        </div>
+        <!-- Slide Deck Action / Download Bar -->
+        <div class="slide-download-bar" style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px;">
+          <!-- Card 1: Day7 Student Samples and Templates Kit -->
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow);">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(39,118,91,0.12); color: #27765B; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;">
+                <i class="fa-solid fa-file-zipper"></i>
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 1.02rem; color: var(--ink); margin-bottom: 2px;">Day 7 Training Materials · Student Samples &amp; Templates Kit</div>
+                <div style="font-size: 0.88rem; color: var(--muted);"><span class="desc">Day7_Student_Samples_Templates (NEW_SCOPE, UPGRADE_LOG, PROCESS_LOG 3 samples &amp; 6 templates) · ZIP 8 KB</span></div>
+              </div>
+            </div>
+            <div>
+              <a href="day7/Day7_Student_Samples_Templates.zip" download="Day7_Student_Samples_Templates.zip" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px; font-weight: 700; text-decoration: none;">
+                <i class="fa-solid fa-download"></i> Download Training Kit (.zip)
+              </a>
+            </div>
+          </div>
+          <!-- Card 2: Day7 Slides PDF -->
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow);">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(197,34,31,0.12); color: #C5221F; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;">
+                <i class="fa-solid fa-file-pdf"></i>
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 1.02rem; color: var(--ink); margin-bottom: 2px;">Day 7 Presentation Slides (PDF)</div>
+                <div style="font-size: 0.88rem; color: var(--muted);"><span class="desc">Day7_Slides.pdf (Start again, on purpose · 27 Slides) · PDF 1.9 MB</span></div>
+              </div>
+            </div>
+            <div>
+              <a href="day7/Day7_Slides.pdf" download="Day7_Slides.pdf" target="_blank" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px; font-weight: 700; text-decoration: none; background: #C5221F; border-color: #C5221F;">
+                <i class="fa-solid fa-download"></i> Download Slides (.pdf)
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -821,11 +1307,80 @@ Team 5 | Project name</textarea>
       try { var session=JSON.parse(store("currentUserSession")||"null"); if(session&&Number(session.expiresAt||0)>Date.now()){ var user=JSON.parse(session.value||"{}"); if(user.name)document.getElementById("profileName").textContent=user.name; if(user.studentId||user.id)document.getElementById("profileId").textContent=user.studentId||user.id; if(user.avatar)document.getElementById("profileAvatar").textContent=user.avatar; } } catch(error) {}
 
       // Slides
-      var slides=Array.from(document.querySelectorAll(".slide")); var idx=0; var counter=document.getElementById("slideCounter"); var progress=document.getElementById("slideProgress"); var prev=document.getElementById("prevSlide"); var next=document.getElementById("nextSlide"); var notes=document.getElementById("slideNotes"); var noteText=document.getElementById("slideNoteText"); var notesBtn=document.getElementById("notesToggle");
-      function showSlide(v){ idx=Math.max(0,Math.min(slides.length-1,v)); slides.forEach(function(s,i){s.classList.toggle("active",i===idx);}); counter.textContent=(idx+1)+" / "+slides.length; progress.style.width=((idx+1)/slides.length*100)+"%"; prev.disabled=idx===0; next.disabled=idx===slides.length-1; noteText.textContent=slides[idx].dataset.note||""; }
-      function toggleNotes(){ var o=notes.classList.toggle("open"); notesBtn.classList.toggle("on",o); notesBtn.setAttribute("aria-pressed",String(o)); }
-      prev.addEventListener("click",function(){showSlide(idx-1);}); next.addEventListener("click",function(){showSlide(idx+1);}); notesBtn.addEventListener("click",toggleNotes);
-      document.getElementById("fullscreenSlide").addEventListener("click",function(){ var deck=document.getElementById("slideDeck"); if(!document.fullscreenElement&&deck.requestFullscreen)deck.requestFullscreen(); else if(document.exitFullscreen)document.exitFullscreen(); });
+      var slides = Array.from(document.querySelectorAll("#slideDeck .slide"));
+      var idx = 0;
+      var counter = document.getElementById("slideCounter");
+      var progress = document.getElementById("slideProgress");
+      var prev = document.getElementById("prevSlide");
+      var next = document.getElementById("nextSlide");
+      var notes = document.getElementById("slideNotes");
+      var noteText = document.getElementById("slideNoteText");
+      var notesBtn = document.getElementById("notesToggle");
+      window.fitOne = fitOne;
+      function fitOne(sl){
+        return fitRaw(sl);
+      }
+      function fitRaw(targetSl){
+        var inn = targetSl.querySelector('.inner');
+        if(!inn) return;
+        var lo = 0.4, hi = Math.max(0.6, Math.min(targetSl.clientWidth / 1000, 2.2));
+        inn.style.zoom = hi;
+        if(targetSl.scrollHeight <= targetSl.clientHeight + 2) return;
+        for(var k = 0; k < 14; k++){
+          var mid = (lo + hi) / 2;
+          inn.style.zoom = mid;
+          if(targetSl.scrollHeight <= targetSl.clientHeight + 2) lo = mid; else hi = mid;
+        }
+        inn.style.zoom = lo;
+      }
+      function showSlide(v){
+        idx = Math.max(0, Math.min(slides.length - 1, v));
+        slides.forEach(function(s, i){
+          s.classList.toggle("active", i === idx);
+          if(i === idx) s.scrollTop = 0;
+        });
+        counter.textContent = (idx + 1) + " / " + slides.length;
+        progress.style.width = ((idx + 1) / slides.length * 100) + "%";
+        prev.disabled = (idx === 0);
+        next.disabled = (idx === slides.length - 1);
+        noteText.textContent = slides[idx].dataset.note || "There are no notes for this slide.";
+        fitOne(slides[idx]);
+      }
+      function toggleNotes(){
+        var o = notes.classList.toggle("open");
+        notesBtn.classList.toggle("on", o);
+        notesBtn.setAttribute("aria-pressed", String(o));
+      }
+      prev.addEventListener("click", function(){ showSlide(idx - 1); });
+      next.addEventListener("click", function(){ showSlide(idx + 1); });
+      notesBtn.addEventListener("click", toggleNotes);
+      document.getElementById("fullscreenSlide").addEventListener("click", function(){
+        var deck = document.getElementById("slideDeck");
+        if(!document.fullscreenElement && deck.requestFullscreen) deck.requestFullscreen();
+        else if(document.exitFullscreen) document.exitFullscreen();
+      });
+      addEventListener("resize", function(){ if(slides[idx]) fitOne(slides[idx]); });
+      document.addEventListener("fullscreenchange", function(){ setTimeout(function(){ if(slides[idx]) fitOne(slides[idx]); }, 60); });
+      if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if(slides[idx]) fitOne(slides[idx]); });
+      // Timer buttons inside slides
+      document.querySelectorAll("#slideDeck .timer").forEach(function(t){
+        var total = (+t.dataset.min) * 60, left = total, h = null, out = t.querySelector("span");
+        function fmt(s){ return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+        t.title = "Click: start / pause · Double-click: reset";
+        t.addEventListener("click", function(){
+          if(h){ clearInterval(h); h = null; t.classList.remove("run"); t.firstChild.textContent = "▶ "; return; }
+          if(left <= 0) return;
+          t.classList.add("run"); t.firstChild.textContent = "❚❚ ";
+          h = setInterval(function(){
+            left--; if(out) out.textContent = fmt(left);
+            if(left <= 0){ clearInterval(h); h = null; t.classList.remove("run"); t.classList.add("done"); }
+          }, 1000);
+        });
+        t.addEventListener("dblclick", function(){
+          clearInterval(h); h = null; left = total; if(out) out.textContent = fmt(left);
+          t.classList.remove("run", "done"); t.firstChild.textContent = "▶ ";
+        });
+      });
       showSlide(0);
 
       // Checklist
@@ -834,7 +1389,7 @@ Team 5 | Project name</textarea>
       checks.forEach(function(c){ c.checked=store("lmsCheck-"+c.dataset.check)==="1"; c.addEventListener("change",function(){ store("lmsCheck-"+c.dataset.check,c.checked?"1":"0"); syncChecks(); }); }); syncChecks();
 
       // Copy
-      document.querySelectorAll("[data-copy]").forEach(function(btn){ btn.addEventListener("click",function(){ var text=document.getElementById(btn.dataset.copy).textContent; var done=function(){ btn.textContent="Copied"; setTimeout(function(){btn.textContent="Copy";},1400); }; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,function(){}); } }); });
+      document.querySelectorAll("[data-copy]:not(.copy)").forEach(function(btn){ btn.addEventListener("click",function(){ var text=document.getElementById(btn.dataset.copy).textContent; var done=function(){ btn.textContent="Copied"; setTimeout(function(){btn.textContent="Copy";},1400); }; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,function(){}); } }); });
 
       // Videos
       var video=document.getElementById("videoPlayer"); var items=Array.from(document.querySelectorAll(".playlist-item"));
@@ -905,5 +1460,20 @@ Team 5 | Project name</textarea>
     })();
   </script>
   <script src="shared/header-auth.js?v=20261118-project-logout"></script>
+<script id="day7-slides-interactive">
+(function(){
+document.querySelectorAll('#slideDeck .slide').forEach(function(sl){
+  sl.querySelectorAll('.tabs .tb').forEach(function(b){b.addEventListener('click',function(){
+    var k=b.dataset.tab;sl.querySelectorAll('.tabs .tb').forEach(function(x){x.classList.toggle('on',x===b);});
+    sl.querySelectorAll('.tp').forEach(function(p){p.classList.toggle('on',p.dataset.panel===k);});
+    if(window.fitOne)window.fitOne(sl);});});});
+document.querySelectorAll('#slideDeck .copy').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();
+  var t=document.getElementById(b.dataset.copy).textContent;
+  var done=function(){b.textContent='Copied';b.classList.add('ok');setTimeout(function(){b.textContent='Copy';b.classList.remove('ok');},1500);};
+  var fb=function(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='0';a.style.opacity='0';document.body.appendChild(a);a.focus();a.select();var ok=false;try{ok=document.execCommand('copy');}catch(x){}document.body.removeChild(a);if(ok){done();}else{var el=document.getElementById(b.dataset.copy),r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Ctrl+C';setTimeout(function(){b.textContent='Copy';},2500);}};try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fb);}else{fb();}}catch(err){fb();}
+});});
+document.querySelectorAll('#slideDeck .chk').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('on');});});
+})();
+</script>
 </body>
 </html>
