@@ -554,7 +554,7 @@ document.addEventListener('click',later,true);document.addEventListener('keyup',
     .prog-row strong { display:block; font-size:.9rem; }
     .prog-row span { color:var(--muted); font-size:.78rem; }
     .prog-row em { color:var(--faint); font-style:normal; font-size:.74rem; font-weight:700; }
-    .survey-grid { display:grid; grid-template-columns:1fr 1fr; gap:16px; margin-top:24px; }
+    .survey-grid { display:grid; grid-template-columns:1fr; gap:16px; margin-top:24px; }
     .survey-card { position:relative; overflow:hidden; padding:28px; border:1px solid var(--line); border-radius:22px; background:var(--surface); box-shadow:var(--shadow); }
     .survey-card::after { content:""; position:absolute; right:-40px; top:-40px; width:160px; height:160px; border-radius:50%; background:radial-gradient(circle,rgba(43,92,166,0.198),transparent 70%); }
     .survey-card.post::after { background:radial-gradient(circle,rgba(93,74,168,0.22),transparent 70%); }
@@ -610,7 +610,7 @@ document.addEventListener('click',later,true);document.addEventListener('keyup',
           <span class="day-chip">DAY 10 · FRIDAY · FINAL PRESENTATION &amp; GRADUATION</span>
           <h1>수료를<br />축하합니다 🎓</h1>
           <p>10일 동안 그로스해킹으로 서비스를 해체하고, gstack과 문서로 설계하고, AI와 함께 직접 만들었습니다. 오늘은 <strong>각자의 프로젝트를 발표</strong>하고, <strong>수료식</strong>으로 그 여정을 함께 축하합니다.</p>
-          <div class="hero-quote"><i class="fa-solid fa-heart"></i> 수료식이 끝나면 아래 <b>만족도 조사</b>와 <b>사후 설문</b>에 꼭 참여해 주세요. 여러분의 의견이 다음 과정을 만듭니다.</div>
+          <div class="hero-quote"><i class="fa-solid fa-heart"></i> 수료식이 끝나면 아래 <b>사후 설문</b>에 꼭 참여해 주세요. 여러분의 의견이 다음 과정을 만듭니다.</div>
           <div class="hero-actions">
             <a class="btn btn-primary" href="#survey"><i class="fa-solid fa-square-poll-vertical"></i> 설문 참여하기</a>
             <button class="btn btn-primary" type="button" data-open-stage style="border:0;cursor:pointer"><i class="fa-solid fa-person-chalkboard"></i> 발표 모드 · 타이머</button>
@@ -622,7 +622,7 @@ document.addEventListener('click',later,true);document.addEventListener('keyup',
           <li><i class="fa-solid fa-check"></i><span>오후: 1인 7분 최종 발표 + 3분 질의응답</span></li>
           <li><i class="fa-solid fa-check"></i><span>전체 회고: 10일 동안 가장 크게 배운 것</span></li>
           <li><i class="fa-solid fa-check"></i><span>수료식: 수료증 수여 · 소감 · 단체 사진</span></li>
-          <li><i class="fa-solid fa-check"></i><span>만족도 조사 · 사후 설문 참여</span></li>
+          <li><i class="fa-solid fa-check"></i><span>사후 설문 참여</span></li>
         </ul><div class="deliverable"><strong>최종 제출</strong><span>발표 자료 · 동작하는 프로젝트 · README(실행 방법) · 데모 영상(백업) · 회고 한 문단</span></div></aside>
       </div>
     </section>
@@ -722,16 +722,6 @@ document.addEventListener('click',later,true);document.addEventListener('keyup',
       </div>
     </section>
 
-    <section class="page-section" id="survey">
-      <div class="shell">
-        <div class="section-head"><div><p class="eyebrow">Survey</p><h2 class="section-title">만족도 조사 · 사후 설문</h2></div><p class="section-lead">설문은 교육 품질 개선과 성과 측정에 사용됩니다. 수료식 중 안내 시간에 참여해 주세요.</p></div>
-        <div class="survey-grid">
-          <div class="survey-card"><div class="ic"><i class="fa-solid fa-face-smile"></i></div><h3>교육 만족도 조사</h3><p>강의 내용, 실습, 강사, 운영 전반에 대한 만족도를 알려 주세요.</p><ul><li>소요 시간: 약 5분</li><li>응답은 교육 개선 목적으로만 사용됩니다</li></ul><span class="when">수료식 당일 참여</span><br /><a class="go" href="https://docs.google.com/forms/d/e/1FAIpQLSdQtyqj6xdRtEPD631uO1hN-B8dl93VJ5EMPjdxfK-FHGkTiw/viewform" target="_blank" rel="noopener">만족도 조사 바로가기 <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
-          <div class="survey-card post"><div class="ic"><i class="fa-solid fa-chart-line"></i></div><h3>사후 설문 (역량 변화)</h3><p>과정을 마친 뒤 AI 활용 · 설계 · 개발 역량이 얼마나 달라졌는지 스스로 평가합니다.</p><ul><li>소요 시간: 약 5–10분</li><li>사전 설문과 비교해 성과를 측정합니다</li></ul><span class="when">수료식 당일 참여</span><br /><a class="go" id="postSurveyLink" href="#" target="_blank" rel="noopener">사후 설문 바로가기 <i class="fa-solid fa-arrow-up-right-from-square"></i></a></div>
-        </div>
-      </div>
-    </section>
-
     <section class="page-section" id="journey">
       <div class="shell">
         <div class="section-head"><div><p class="eyebrow">10-Day Journey</p><h2 class="section-title">우리가 걸어온 10일</h2></div><p class="section-lead">카드를 누르면 각 날의 학습 페이지로 이동합니다. 수료 후에도 언제든 다시 볼 수 있습니다.</p></div>
@@ -762,7 +752,7 @@ document.addEventListener('click',later,true);document.addEventListener('keyup',
     </section>
   </main>
 
-  <section class="daily-feedback-section" aria-labelledby="dailyFeedbackTitle"><div class="shell"><div class="daily-feedback-card"><div class="daily-feedback-copy"><p class="daily-feedback-kicker"><i class="fa-regular fa-message"></i> Day 10 · Daily Feedback</p><h2 id="dailyFeedbackTitle">오늘의 교육 만족도 조사</h2><p>Day 10 수업을 마친 후 간단한 설문에 참여해 주세요. 응답은 향후 교육 과정과 운영을 개선하는 데 활용됩니다.</p><div class="daily-feedback-actions"><a class="daily-feedback-button" href="https://docs.google.com/forms/d/1YsTb73S5h6sYpIqm6mznz8F9IXsw-hHHmQ_bCHyfkVM/viewform" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Day 10 Survey</a><span class="daily-feedback-note">버튼 또는 QR 코드로 참여</span></div></div><div class="daily-feedback-qr"><a href="https://docs.google.com/forms/d/1YsTb73S5h6sYpIqm6mznz8F9IXsw-hHHmQ_bCHyfkVM/viewform" target="_blank" rel="noopener noreferrer" aria-label="Day 10 만족도 조사 열기"><img src="https://api.qrserver.com/v1/create-qr-code/?size=312x312&amp;data=https%3A%2F%2Fdocs.google.com%2Fforms%2Fd%2F1YsTb73S5h6sYpIqm6mznz8F9IXsw-hHHmQ_bCHyfkVM%2Fviewform" alt="Day 10 Daily Feedback Survey QR code" loading="lazy" /></a><strong>SCAN TO OPEN</strong><span>Nigeria AI Training · Day 10</span></div></div></div></section>
+  <section class="daily-feedback-section" aria-labelledby="dailyFeedbackTitle"><div class="shell"><div class="daily-feedback-card"><div class="daily-feedback-copy"><p class="daily-feedback-kicker"><i class="fa-regular fa-message"></i> Day 10 · Daily Feedback</p><h2 id="dailyFeedbackTitle">오늘의 교육 만족도 조사</h2><p>Day 10 수업을 마친 후 간단한 설문에 참여해 주세요. 응답은 향후 교육 과정과 운영을 개선하는 데 활용됩니다.</p><div class="daily-feedback-actions"><a class="daily-feedback-button" href="https://docs.google.com/forms/d/1YsTb73S5h6sYpIqm6mznz8F9IXsw-hHHmQ_bCHyfkVM/viewform" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> Open Day 10 Survey</a><span class="daily-feedback-note">버튼 또는 QR 코드로 참여</span></div></div><div class="daily-feedback-qr"><a href="https://docs.google.com/forms/d/1YsTb73S5h6sYpIqm6mznz8F9IXsw-hHHmQ_bCHyfkVM/viewform" target="_blank" rel="noopener noreferrer" aria-label="Day 10 만족도 조사 열기"><img src="https://api.qrserver.com/v1/create-qr-code/?size=312x312&amp;data=https%3A%2F%2Fdocs.google.com%2Fforms%2Fd%2F1YsTb73S5h6sYpIqm6mznz8F9IXsw-hHHmQ_bCHyfkVM%2Fviewform" alt="Day 10 Daily Feedback Survey QR code" loading="lazy" /></a><strong>SCAN TO OPEN</strong><span>Nigeria AI Training · Day 10</span></div></div><div class="daily-feedback-card" id="survey"><div class="daily-feedback-copy"><p class="daily-feedback-kicker"><i class="fa-solid fa-chart-line"></i> Day 10 · Post-Course Survey</p><h2 id="postSurveyTitle">사후 설문 조사 (역량 변화)</h2><p>과정을 마친 뒤 AI 활용 · 설계 · 개발 역량이 얼마나 달라졌는지 스스로 평가합니다. 응답은 사전 설문과 비교해 교육 성과를 측정하는 데 활용됩니다. (소요 시간: 약 5–10분)</p><div class="daily-feedback-actions"><a class="daily-feedback-button" id="postSurveyLink" href="https://docs.google.com/forms/d/e/1FAIpQLSebfMm8lrKz8HHRq16C8XIFj35o0tiVofGlpVgPqQhOW9Ld9g/viewform?usp=header" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-arrow-up-right-from-square"></i> 사후 설문 참여하기</a><span class="daily-feedback-note">버튼 또는 QR 코드로 참여</span></div></div><div class="daily-feedback-qr"><a href="https://docs.google.com/forms/d/e/1FAIpQLSebfMm8lrKz8HHRq16C8XIFj35o0tiVofGlpVgPqQhOW9Ld9g/viewform?usp=header" target="_blank" rel="noopener noreferrer" aria-label="사후 설문 조사 열기"><img src="img/qr/day10-post-survey-qr.png?v=2" alt="사후 설문 조사 QR 코드" loading="lazy" /></a><strong>SCAN TO OPEN</strong><span>AI TOT · Post-Course Survey</span></div></div></div></section>
   <footer><div class="shell footer-inner"><strong>ACE AI SW Startup Training</strong><span>AI 실전 프로젝트 · Day 10 최종 발표와 수료식</span></div></footer>
 
   <div class="stage" id="stage" data-phase="break" role="dialog" aria-label="발표 모드" tabindex="-1">
@@ -790,7 +780,7 @@ document.addEventListener('click',later,true);document.addEventListener('keyup',
       "use strict";
       var CFG = {"day": 10, "event": "최종 발표 · Final Presentation", "l1": "최종 발표", "l2": "질의응답", "qa": ["인상 깊었던 장면", "궁금한 점 1가지", "응원 한마디"], "discuss": ["10일 동안 가장 크게 배운 것은?", "AI와 함께 일하며 달라진 나의 습관은?", "다음에 만들고 싶은 서비스는?", "Day 2의 나에게 해 주고 싶은 말은?"]};
       /* 사후 설문 링크: 준비되면 아래 따옴표 안에 URL을 넣으세요 */
-      var POST_SURVEY_URL = "https://docs.google.com/forms/d/e/1FAIpQLSdJ0quslSzp6tcVJzUh3kyHUY5yl9PVSx4lNgaQ4ws6uwuQ5Q/viewform?usp=header";
+      var POST_SURVEY_URL = "https://docs.google.com/forms/d/e/1FAIpQLSebfMm8lrKz8HHRq16C8XIFj35o0tiVofGlpVgPqQhOW9Ld9g/viewform?usp=header";
       function store(k,v){ try { if(v===undefined) return localStorage.getItem(k); localStorage.setItem(k,v); } catch(e) { return null; } }
       var toggle=document.getElementById("themeToggle");
       function syncTheme(){ var dark=document.documentElement.dataset.theme==="dark"; toggle.setAttribute("aria-pressed",String(dark)); toggle.innerHTML=dark?'<i class="fa-regular fa-sun"></i>':'<i class="fa-regular fa-moon"></i>'; }
