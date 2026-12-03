@@ -609,6 +609,440 @@ document.addEventListener('click',later,true);document.addEventListener('keyup',
   </style>
   <link rel="stylesheet" href="daily-feedback.css" />
   <script src="./shared/lms-header.js?v=20261118-unified"></script>
+<style id="day9-slides">
+#slideDeck {
+  --bg:#f4f7f3;--card:#fff;--ink:#1d2a24;--muted:#5b6b63;--line:#dbe4de;--green:#1f7a52;--green-soft:#dcefe4;--blue:#2c5ea8;--blue-soft:#e3ecf8;--gold:#8a6400;--gold-soft:#f6edd2;--red:#b0383b;--red-soft:#f8e4e3;--purple:#6a4bb0;--purple-soft:#ece6f8;--code:#f1f4f0;
+}
+#slideDeck img { max-width:100%; }
+#slideDeck .slide-stage { min-height:600px; aspect-ratio:auto; position:relative; overflow:hidden; }
+#slideDeck .slide-stage .slide {
+  position:absolute;inset:0;padding:28px 40px;overflow-y:auto;display:none;
+  background-image:linear-gradient(#e6ece8 1px,transparent 1px),linear-gradient(90deg,#e6ece8 1px,transparent 1px);
+  background-size:44px 44px;background-color:var(--bg);color:var(--ink);
+  font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+}
+#slideDeck .slide-stage .slide.active { display:flex; flex-direction:column; justify-content:safe center; }
+#slideDeck .slide-stage .slide.active > .inner { width:100%; flex:0 0 auto; }
+#slideDeck .slide-stage .slide .inner { margin:0 auto; position:relative; max-width:1200px; }
+#slideDeck * { box-sizing:border-box }
+#slideDeck .kicker { font-size:15px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--blue);margin-bottom:10px }
+#slideDeck .kicker.g { color:var(--green) }
+#slideDeck h1 { font-size:46px;line-height:1.1;margin:0 0 14px;letter-spacing:-.02em;font-weight:800 }
+#slideDeck h1 em { font-style:normal;color:var(--green) }
+#slideDeck h1 .b { color:var(--blue) }
+#slideDeck h2 { font-size:24px;margin:18px 0 10px }
+#slideDeck h3 { font-size:19px;margin:0 0 8px }
+#slideDeck p, #slideDeck li { font-size:18px;line-height:1.5;margin:0 0 8px }
+#slideDeck .lead { font-size:21px;color:var(--muted);margin:0 0 20px;max-width:1150px }
+#slideDeck .grid { display:grid;gap:16px }
+#slideDeck .g2 { grid-template-columns:1fr 1fr }
+#slideDeck .g3 { grid-template-columns:repeat(3,1fr) }
+#slideDeck .g4 { grid-template-columns:repeat(4,1fr) }
+#slideDeck .g5 { grid-template-columns:repeat(5,1fr) }
+#slideDeck .card { background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px 20px }
+#slideDeck .card p, #slideDeck .card li { font-size:16.5px }
+#slideDeck .card h3 small { font-weight:500;color:var(--muted);font-size:14px }
+#slideDeck .tint-g { background:var(--green-soft);border-color:#b9dcc8 }
+#slideDeck .tint-b { background:var(--blue-soft);border-color:#c3d4ee }
+#slideDeck .tint-y { background:var(--gold-soft);border-color:#e6d7a8 }
+#slideDeck .tint-r { background:var(--red-soft);border-color:#ecc3c1 }
+#slideDeck .tint-p { background:var(--purple-soft);border-color:#d5caef }
+#slideDeck code { font-family:"JetBrains Mono",ui-monospace,monospace;font-size:15px;background:var(--code);padding:1px 6px;border-radius:6px }
+#slideDeck pre { font-family:"JetBrains Mono",ui-monospace,monospace;font-size:14.5px;line-height:1.55;background:#fbfcfa;border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin:0;white-space:pre-wrap }
+#slideDeck pre.term { background:#1f2a25;color:#e6f2ea;border-color:#1f2a25 }
+#slideDeck table { width:100%;border-collapse:collapse;background:var(--card);border-radius:12px;overflow:hidden;border:1px solid var(--line) }
+#slideDeck th, #slideDeck td { text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);font-size:15.5px;vertical-align:top }
+#slideDeck th { background:#eef3ef;font-weight:700 }
+#slideDeck tr:last-child td { border-bottom:none }
+#slideDeck .goal { display:flex;gap:14px;align-items:center;background:var(--gold-soft);border-left:6px solid #b08a2a;border-radius:12px;padding:12px 18px;margin:0 0 18px }
+#slideDeck .goal b.tag { background:#fbf3d9;border-radius:8px;padding:4px 10px;font-size:15px }
+#slideDeck .goal span { font-size:19px;color:var(--gold);font-weight:600 }
+#slideDeck .pills { display:flex;gap:10px;align-items:center;margin-bottom:12px;flex-wrap:wrap }
+#slideDeck .pill { border:1.5px solid #9ccab2;border-radius:999px;padding:6px 14px;font-weight:600;color:var(--green);font-size:15px;background:#fff }
+#slideDeck .pill.dark { background:var(--green-soft);border-color:var(--green-soft);color:#174c35;letter-spacing:.08em }
+#slideDeck .timer { position:absolute;right:0;top:0;border:2px solid #79b394;background:var(--green-soft);border-radius:16px;padding:12px 22px;font-family:"JetBrains Mono",monospace;font-size:34px;color:#174c35;cursor:pointer;user-select:none }
+#slideDeck .timer.run { background:#fff7da;border-color:#c9a33b }
+#slideDeck .timer.done { background:var(--red-soft);border-color:var(--red);color:var(--red) }
+#slideDeck .timer ~ h1 { padding-right:230px }
+#slideDeck .steps { display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-top:14px }
+#slideDeck .step { background:#fff;border:1px solid var(--line);border-radius:16px;padding:14px 16px }
+#slideDeck .step .n { font-weight:800;color:var(--green);font-size:18px }
+#slideDeck .step b { display:block;font-size:17px;margin:4px 0 }
+#slideDeck .step p { font-size:15.5px;margin:0;color:var(--muted) }
+#slideDeck .say { border-left:5px solid var(--green);background:#fff;border-radius:0 12px 12px 0;padding:10px 16px;font-size:17.5px;font-style:italic;margin:12px 0 }
+#slideDeck .note { font-size:14.5px;color:var(--muted) }
+#slideDeck .fileref { display:inline-block;font-family:"JetBrains Mono",monospace;font-size:13.5px;background:var(--gold-soft);color:var(--gold);border-radius:6px;padding:2px 8px;margin:2px 4px 2px 0 }
+#slideDeck .x { color:var(--red);font-weight:700 }
+#slideDeck .v { color:var(--green);font-weight:700 }
+#slideDeck .big-q { font-size:28px;font-weight:700;text-align:center;background:linear-gradient(90deg,#e3ecf8,#e4f1ea);border:1.5px solid #b9cbe6;border-radius:16px;padding:18px;margin:6px 0 18px }
+#slideDeck .flow { display:flex;gap:8px;align-items:stretch;flex-wrap:wrap;margin:10px 0 }
+#slideDeck .flow .f { flex:1;min-width:120px;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:10px 12px;text-align:center }
+#slideDeck .flow .f b { display:block;font-size:17px }
+#slideDeck .flow .f span { font-size:13.5px;color:var(--muted) }
+#slideDeck .flow .f.on { border-color:var(--green);background:var(--green-soft) }
+#slideDeck .flow .a { align-self:center;color:var(--muted);font-size:20px }
+#slideDeck .video { display:flex;gap:18px;align-items:center;background:#fff;border:1.5px solid #e3b5b5;border-radius:16px;padding:16px 20px;text-decoration:none;color:inherit }
+#slideDeck .video .play { width:64px;height:46px;border-radius:12px;background:#d33;color:#fff;font-size:24px;display:flex;align-items:center;justify-content:center;flex:none }
+@media (max-width:900px) {
+#slideDeck .g2, #slideDeck .g3, #slideDeck .g4, #slideDeck .g5, #slideDeck .steps { grid-template-columns:1fr }
+#slideDeck h1 { font-size:32px }
+#slideDeck .timer { position:static;display:inline-block;margin-bottom:10px }
+#slideDeck .timer ~ h1 { padding-right:0 }
+}
+#slideDeck .vsplit { display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,440px);gap:26px;align-items:center }
+#slideDeck .vsplit.wide { grid-template-columns:minmax(0,1fr) minmax(320px,420px) }
+#slideDeck .vsplit.fl { grid-template-columns:minmax(300px,440px) minmax(0,1fr) }
+#slideDeck .g3x { display:grid;grid-template-columns:1fr minmax(260px,400px) 1fr;gap:16px;align-items:center }
+#slideDeck .fig { margin:0 }
+#slideDeck .fig .viz { display:block;width:100%;height:auto;overflow:visible }
+#slideDeck .fig figcaption { text-align:center;font-size:14px;color:var(--muted);margin-top:6px }
+#slideDeck .ico { margin-bottom:6px }
+#slideDeck .osh { display:flex;align-items:center;gap:10px }
+#slideDeck .emo { font-size:24px }
+#slideDeck .video .thumb { position:relative;flex:none;width:200px;border-radius:12px;overflow:hidden;background:#222;min-height:60px }
+#slideDeck .video .thumb img { display:block;width:100% }
+#slideDeck .video .thumb .play { position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) }
+@media (max-width:900px) {
+#slideDeck .vsplit, #slideDeck .vsplit.wide, #slideDeck .vsplit.fl, #slideDeck .g3x { grid-template-columns:1fr }
+}
+#slideDeck .steps.s5 { grid-template-columns:repeat(5,1fr) }
+#slideDeck .abc { display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:4px 0 10px;font-size:14px }
+#slideDeck .abc span { background:#fff;border:1px solid #e6d7a8;border-radius:999px;padding:3px 10px }
+#slideDeck .abc b { color:var(--green) }
+#slideDeck .abc i { color:var(--muted);font-size:13px }
+#slideDeck .roles .role { padding:14px 14px 12px }
+#slideDeck .roles .ico { margin-bottom:2px }
+#slideDeck .roles h3 { margin:2px 0 4px;font-size:17px }
+#slideDeck .roles .q { font-size:14px;font-weight:700;margin:0 0 6px;min-height:40px }
+#slideDeck .roles .two { display:grid;grid-template-columns:1fr;gap:4px;font-size:12.5px;line-height:1.6 }
+#slideDeck .roles .two code { font-size:11.5px;word-break:break-all }
+#slideDeck .roles .lab { display:block;font-size:11px;font-weight:800;color:var(--muted);text-transform:uppercase;letter-spacing:.04em }
+#slideDeck .roles .out { font-size:13px;font-weight:700;margin:8px 0 0;color:var(--ink) }
+#slideDeck .diffs .card { padding:10px 14px;font-size:14px }
+#slideDeck .diffs b { display:block;margin-bottom:2px }
+#slideDeck .howto { display:grid;gap:7px }
+#slideDeck .howto .hd { display:grid;grid-template-columns:38px 1.25fr 1fr;gap:12px;font-size:12px;text-transform:uppercase;letter-spacing:.06em;color:var(--muted);padding:0 12px }
+#slideDeck .howto .r { display:grid;grid-template-columns:38px 1.25fr 1fr;gap:12px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:12px;padding:8px 12px }
+#slideDeck .howto .n { width:32px;height:32px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;display:grid;place-items:center;font-size:15px }
+#slideDeck .howto .do { font-size:15.5px;line-height:1.45 }
+#slideDeck .howto .do code { white-space:normal;word-break:break-word }
+#slideDeck .howto .see { font-size:14.5px;color:var(--muted);border-left:3px solid var(--green-soft);padding-left:10px }
+#slideDeck .hsplit { display:grid;grid-template-columns:minmax(0,1.6fr) minmax(280px,1fr);gap:18px;align-items:start }
+@media (max-width:900px) {
+#slideDeck .hsplit, #slideDeck .howto .r, #slideDeck .howto .hd { grid-template-columns:1fr }
+}
+#slideDeck .tabs { display:flex;gap:8px;margin:12px 0 10px;flex-wrap:wrap }
+#slideDeck .tabs .tb { border:1.5px solid var(--line);background:#fff;border-radius:999px;padding:7px 16px;font:700 15px Inter,system-ui,sans-serif;color:var(--muted);cursor:pointer }
+#slideDeck .tabs .tb b { display:inline-grid;place-items:center;width:22px;height:22px;border-radius:50%;background:var(--line);color:var(--ink);margin-right:8px;font-size:13px }
+#slideDeck .tabs .tb.on { border-color:var(--green);color:var(--green);background:var(--green-soft) }
+#slideDeck .tabs .tb.on b { background:var(--green);color:#fff }
+#slideDeck .tp { display:none }
+#slideDeck .tp.on { display:block }
+#slideDeck .mflow { display:grid;grid-template-columns:repeat(4,1fr);gap:10px }
+#slideDeck .mflow .ms { background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:12px 14px;position:relative }
+#slideDeck .mflow .ms .no { display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--green);color:#fff;font-weight:800;margin-bottom:6px }
+#slideDeck .mflow .ms b { display:block;font-size:17px }
+#slideDeck .mflow .ms span:last-child { font-size:14px;color:var(--muted) }
+#slideDeck .pbox { display:flex;align-items:flex-start;gap:8px;background:#1e2a25;border-radius:10px;padding:8px 10px;margin:6px 0 2px }
+#slideDeck .pbox code { background:none;color:#e8f3ec;font-size:13.5px;white-space:pre-wrap;flex:1;padding:0 }
+#slideDeck .pbox .copy { border:0;background:#2f4a3f;color:#fff;border-radius:7px;padding:4px 10px;font:700 12px Inter,system-ui,sans-serif;cursor:pointer }
+#slideDeck .pbox .copy.ok { background:var(--green) }
+#slideDeck .chks { display:grid;grid-template-columns:1fr 1fr;gap:8px }
+#slideDeck .chk { display:flex;align-items:center;gap:10px;text-align:left;background:#fff;border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;font:600 15px Inter,system-ui,sans-serif;color:var(--ink);cursor:pointer }
+#slideDeck .chk i { width:22px;height:22px;border-radius:6px;border:2px solid var(--line);flex:none;display:grid;place-items:center;font-style:normal }
+#slideDeck .chk.on { border-color:var(--green);background:var(--green-soft) }
+#slideDeck .chk.on i { background:var(--green);border-color:var(--green);color:#fff }
+#slideDeck .chk.on i::after { content:"✓";font-weight:800 }
+@media (max-width:900px) {
+#slideDeck .mflow, #slideDeck .chks { grid-template-columns:1fr 1fr }
+}
+#slideDeck .cs td, #slideDeck .cs th { padding:6px 10px }
+#slideDeck .cs td:first-child { white-space:nowrap }
+#slideDeck .cs code { white-space:nowrap }
+#slideDeck .ide { display:grid;grid-template-columns:120px 1fr 200px;grid-template-rows:1fr 70px;gap:6px;background:#2a3530;border-radius:14px;padding:8px;min-height:300px }
+#slideDeck .ide>div { border-radius:8px;padding:8px 10px;font-size:13.5px;color:#e8f3ec }
+#slideDeck .ide .ex { background:#34423b;grid-row:1/3 }
+#slideDeck .ide .ed { background:#fbfcfa;color:#1d2a24;font-family:"JetBrains Mono",monospace;font-size:12.5px }
+#slideDeck .ide .ag { background:#e3ecf8;color:#1d2a24;grid-row:1/3 }
+#slideDeck .ide .te { background:#1b2420;font-family:"JetBrains Mono",monospace;font-size:12.5px }
+#slideDeck .ide b.l { display:inline-block;background:#f6edd2;color:#8a6400;border-radius:6px;padding:1px 7px;font:700 12px Inter,sans-serif;margin-bottom:6px }
+#slideDeck .ide .del { background:#f8e4e3 }
+#slideDeck .ide .add { background:#dcefe4 }
+#slideDeck .status { display:inline-block;border-radius:999px;padding:2px 10px;font-size:13px;font-weight:700 }
+#slideDeck .ok { background:#dcefe4;color:#174c35 }
+#slideDeck .warn { background:#f6edd2;color:#8a6400 }
+#slideDeck .bad { background:#f8e4e3;color:#b0383b }
+#slideDeck .tree { font-family:"JetBrains Mono",monospace;font-size:14px;line-height:1.6;background:#fff;border:1px solid var(--line);border-radius:12px;padding:12px 16px;white-space:pre }
+#slideDeck .tree i { font-style:normal;color:var(--muted) }
+#slideDeck .phone { border:8px solid #1d2a24;border-radius:26px;overflow:hidden;max-width:260px;margin:0 auto;background:#fff }
+#slideDeck .phone img { display:block;width:100% }
+#slideDeck .ck { display:inline-grid;place-items:center;width:26px;height:26px;border-radius:50%;background:#b08a2a;color:#fff;font-weight:800;font-size:14px;margin-right:6px }
+#slideDeck .fbcard { background:#fffdf3;border:2px dashed #e6d7a8;border-radius:14px;padding:12px 16px }
+#slideDeck .fbcard p { margin:4px 0;font-size:16px }
+#slideDeck .dmap { display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:10px }
+#slideDeck .dmap .st { border-radius:16px;padding:14px 16px;border:2px solid var(--line);background:#fff;position:relative }
+#slideDeck .dmap .st h3 { margin:0 0 4px;font-size:22px }
+#slideDeck .dmap .st .q { font-size:16px;font-weight:700;margin:4px 0 8px }
+#slideDeck .dmap .st p { margin:4px 0;font-size:14.5px }
+#slideDeck .dmap .st .k { display:inline-block;font:700 13px "JetBrains Mono",monospace;background:#1d2a24;color:#f6edd2;border-radius:6px;padding:2px 8px;margin:2px 0 }
+#slideDeck .dmap .s1 { border-color:#4a7fc1;background:#eef4fb }
+#slideDeck .dmap .s2 { border-color:#1f7a52;background:#eaf5ee }
+#slideDeck .dmap .s3 { border-color:#b08a2a;background:#fbf5e3 }
+#slideDeck .dmap .s4 { border-style:dashed;background:#f6f6f3;color:#5b6b63 }
+#slideDeck .dmap .num { position:absolute;top:-12px;left:14px;background:#1d2a24;color:#fff;border-radius:999px;padding:1px 10px;font-weight:800;font-size:13px }
+#slideDeck .trend { display:grid;grid-template-columns:repeat(5,1fr);gap:10px }
+#slideDeck .trend .card { padding:14px }
+#slideDeck .trend .ico { font-size:30px;display:block;margin-bottom:4px }
+#slideDeck .trend h3 { font-size:17px;margin:2px 0 6px }
+#slideDeck .trend p { font-size:14.5px;margin:0 }
+#slideDeck .ladder { display:grid;grid-template-columns:repeat(3,1fr);gap:10px;align-items:end }
+#slideDeck .ladder .card { border-width:2px }
+#slideDeck .ladder .l1 { min-height:150px }
+#slideDeck .ladder .l2 { min-height:180px }
+#slideDeck .ladder .l3 { min-height:210px }
+#slideDeck .sample { background:#fbfcfa;border:1px solid var(--line);border-radius:12px;padding:10px 14px;font:13px/1.5 "JetBrains Mono",monospace;white-space:pre;overflow:hidden }
+#slideDeck .qcard { background:#fffdf3;border:2px solid #e6d7a8;border-radius:14px;padding:12px 16px }
+#slideDeck .qcard b { color:#8a6400 }
+#slideDeck .roles { display:grid;grid-template-columns:repeat(4,1fr);gap:10px }
+#slideDeck .roles .card { border-width:2px }
+#slideDeck .roles .ico { font-size:34px;display:block }
+#slideDeck .roles h3 { margin:2px 0 6px;font-size:21px }
+#slideDeck .roles p { font-size:15px;margin:3px 0 }
+#slideDeck .scn { display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin:8px 0 }
+#slideDeck .scn div { border:2px solid #4a7fc1;background:#eef4fb;border-radius:12px;padding:8px 10px;font-size:15px }
+#slideDeck .scn b { display:block;font-size:12px;color:#5b6b63;font-family:"JetBrains Mono",monospace }
+#slideDeck .demo li { margin:5px 0;font-size:18px }
+#slideDeck .chain { display:flex;flex-wrap:wrap;gap:6px;align-items:stretch;margin:8px 0 }
+#slideDeck .chain div { flex:1 1 120px;border:2px solid #4a7fc1;background:#eef4fb;border-radius:12px;padding:8px 10px;font-size:14.5px;position:relative }
+#slideDeck .chain div>b:first-child { display:block;font-size:11.5px;color:#5b6b63;font-family:"JetBrains Mono",monospace;text-transform:uppercase }
+#slideDeck .chain div.wow { border-color:#c98a00;background:#fff6dc }
+#slideDeck .chain div.proof { border-color:#2f8a57;background:#e9f6ee }
+#slideDeck .plat td { font-size:13.6px;vertical-align:top }
+#slideDeck .plat th { font-size:13px }
+#slideDeck .plat td:first-child { font-weight:700;white-space:nowrap }
+#slideDeck .nest { border:2px solid;border-radius:16px;padding:10px 14px 14px;text-align:center }
+#slideDeck .nest>b { display:block;font-size:17px }
+#slideDeck .nest>span { display:block;font-size:14px;color:#3d4a44;margin-bottom:10px }
+#slideDeck .nest.n1 { background:#eef4fb;border-color:#4a7fc1 }
+#slideDeck .nest.n2 { background:#e9f6ee;border-color:#2f8a57 }
+#slideDeck .nest.n3 { background:#fff6dc;border-color:#c98a00;margin-bottom:0 }
+#slideDeck .nest.n3>span { margin-bottom:0 }
+#slideDeck .howto .r, #slideDeck .howto .hd { grid-template-columns:38px 2.4fr .7fr }
+@media (max-width:900px) {
+#slideDeck .howto .r, #slideDeck .howto .hd { grid-template-columns:1fr }
+}
+#slideDeck .lane { border:2px dashed #9aa9a1;border-radius:14px;padding:10px 14px }
+#slideDeck .big7 { display:grid;grid-template-columns:repeat(5,1fr);gap:8px }
+#slideDeck .big7 .card { padding:10px 12px }
+#slideDeck .big7 h3 { font-size:16px;margin:0 0 4px }
+#slideDeck .big7 p { font-size:13.5px;margin:0 }
+#slideDeck .big7 .n { display:inline-block;background:#1d2a24;color:#fff;border-radius:999px;font-weight:800;font-size:12px;padding:1px 8px;margin-bottom:4px }
+#slideDeck .proc td { font-size:14px;vertical-align:top }
+#slideDeck .proc td:first-child { font-weight:800;white-space:nowrap }
+#slideDeck .prog { display:flex;gap:4px;margin:0 0 10px;flex-wrap:wrap }
+#slideDeck .prog span { border:1.5px solid var(--line);border-radius:8px;padding:3px 9px;font-size:13px;font-weight:700;color:var(--muted);background:#fff }
+#slideDeck .prog span.done { background:#eef3f0;color:#7d8c84 }
+#slideDeck .prog span.on { background:var(--green);border-color:var(--green);color:#fff }
+#slideDeck .howto.w .r, #slideDeck .howto.w .hd { grid-template-columns:38px 2.1fr 1fr }
+#slideDeck .howto.w .do { font-size:15px }
+#slideDeck .skill { display:inline-block;background:#1d2a24;color:#fff;border-radius:7px;padding:1px 8px;font:700 14px ui-monospace,Menlo,monospace }
+#slideDeck .why4 .card h3 { font-size:19px;margin:0 0 6px }
+#slideDeck .why4 .card p, #slideDeck .why4 .card li { font-size:17px;line-height:1.5;margin:0 }
+#slideDeck .flow { display:flex;align-items:stretch;gap:8px;margin:18px 0 8px }
+#slideDeck .flow .fs { flex:1;background:#fff;border:2px solid var(--line);border-radius:14px;padding:12px 14px;display:flex;flex-direction:column;gap:3px;position:relative }
+#slideDeck .flow .fs b { font-size:20px;color:var(--ink) }
+#slideDeck .flow .fs small { font-size:14.5px;color:var(--muted);line-height:1.4 }
+#slideDeck .flow .fn { font-size:12.5px;font-weight:800;color:var(--green);letter-spacing:.08em;text-transform:uppercase }
+#slideDeck .flow>i { align-self:center;font-style:normal;font-size:28px;color:#9aa9a1;font-weight:800 }
+#slideDeck .flow .fs.up { flex:1.35;background:var(--green-soft);border:2.5px dashed var(--green) }
+#slideDeck .flow .loopi { position:absolute;right:12px;top:6px;font-style:normal;font-size:30px;color:var(--green);font-weight:800 }
+#slideDeck .lstrip { display:flex;gap:5px;flex-wrap:wrap;margin:0 0 8px }
+#slideDeck .lstrip span { border:1.5px solid var(--line);border-radius:8px;padding:3px 10px;font-size:13.5px;font-weight:700;color:var(--muted);background:#fff }
+#slideDeck .lstrip span.on { background:var(--green);border-color:var(--green);color:#fff }
+#slideDeck .sc1 { background:var(--red-soft)!important }
+#slideDeck .sc2 { background:var(--gold-soft)!important }
+#slideDeck .sc3 { background:var(--green-soft)!important }
+#slideDeck .why4 ul { margin:0;padding-left:18px }
+#slideDeck .recipe td { font-size:15px;vertical-align:top }
+#slideDeck .recipe td:first-child { font-weight:800;white-space:nowrap }
+#slideDeck .ov>.card p { font-size:19px;line-height:1.5 }
+#slideDeck .ov>.card h3 { font-size:22px }
+#slideDeck .nextbox { background:var(--green);color:#fff;border-radius:12px;padding:10px 14px;font-weight:700;font-size:15px;margin-top:10px }
+@media (max-width:900px) {
+#slideDeck .howto.w .r, #slideDeck .howto.w .hd { grid-template-columns:1fr }
+}
+#slideDeck .shot { display:block;max-width:100%;height:auto;border:1px solid #d5ddd8;border-radius:12px;box-shadow:0 4px 18px rgba(20,40,30,.10);background:#fff }
+#slideDeck .cap { font-size:13px;color:#56635c;margin:6px 2px 0 }
+#slideDeck .tag8 { display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;margin-left:4px;vertical-align:middle;letter-spacing:.02em }
+#slideDeck .tD { background:#d9efe2;color:#1d6b49 }
+#slideDeck .tA { background:#fff0c2;color:#7a5800 }
+#slideDeck .tS { background:#e3ecf8;color:#2b5a96 }
+#slideDeck .anno { position:relative }
+#slideDeck .dot { position:absolute;width:34px;height:34px;border-radius:50%;background:#e8590c;color:#fff;font-weight:800;font-size:18px;display:flex;align-items:center;justify-content:center;box-shadow:0 0 0 4px rgba(232,89,12,.25);transform:translate(-50%,-50%) }
+#slideDeck .steps8 { display:flex;flex-direction:column;gap:10px }
+#slideDeck .steps8>div { display:grid;grid-template-columns:34px 1fr;gap:10px;align-items:start }
+#slideDeck .steps8 i { width:30px;height:30px;border-radius:50%;background:#e8590c;color:#fff;font-style:normal;font-weight:800;display:flex;align-items:center;justify-content:center }
+#slideDeck .steps8 b { display:block;font-size:17px }
+#slideDeck .steps8 span { font-size:14.5px;color:#3d4a44;line-height:1.4 }
+#slideDeck .eq { display:flex;align-items:stretch;gap:8px;flex-wrap:wrap;margin:6px 0 }
+#slideDeck .eq .t { border-radius:12px;padding:8px 12px;background:#fff;border:2px solid #cfd8d3;text-align:center;min-width:92px }
+#slideDeck .eq .t small { display:block;font-size:12px;color:#56635c }
+#slideDeck .eq .t b { display:block;font-size:20px }
+#slideDeck .eq .t.g { border-color:#2f8a57;background:#e9f6ee }
+#slideDeck .eq .t.b { border-color:#4a7fc1;background:#eef4fb }
+#slideDeck .eq .t.r { border-color:#c0392b;background:#fdecea }
+#slideDeck .eq .t.y { border-color:#c98a00;background:#fff6dc }
+#slideDeck .eq .op { align-self:center;font-size:26px;font-weight:800;color:#1d2a24 }
+#slideDeck .chip { display:inline-block;font-family:"JetBrains Mono",monospace;font-size:12.5px;background:#f1f4f2;border:1px solid #d5ddd8;border-radius:7px;padding:2px 7px;margin:2px 3px 2px 0 }
+#slideDeck .tab5 { display:grid;grid-template-columns:repeat(5,1fr);gap:10px }
+#slideDeck .tab5>div { border:1px solid #d5ddd8;border-radius:14px;background:#fff;overflow:hidden;display:flex;flex-direction:column }
+#slideDeck .tab5 img { width:100%;height:118px;object-fit:cover;object-position:top left;border-bottom:1px solid #e3e8e5 }
+#slideDeck .tab5 .c { padding:8px 10px 10px }
+#slideDeck .tab5 h3 { font-size:16px;margin:0 0 4px }
+#slideDeck .tab5 .q { font-size:14px;font-weight:700;color:#1d6b49;margin:0 0 6px;line-height:1.3 }
+#slideDeck .tab5 .from { font-size:12px;color:#56635c;margin-top:auto }
+#slideDeck .ch8 { display:grid;grid-template-columns:repeat(5,1fr);gap:22px;margin-top:8px }
+#slideDeck .ch8>div { border-radius:16px;padding:10px 12px;background:#fff;border:2px solid #cfd8d3;position:relative;display:flex;flex-direction:column }
+#slideDeck .ch8>div:not(:last-child)::after { content:"";position:absolute;right:-19px;top:50%;border:9px solid transparent;border-left:13px solid #1d2a24;transform:translateY(-50%) }
+#slideDeck .ch8 .k { font-size:11.5px;font-weight:800;letter-spacing:.06em;color:#56635c;font-family:"JetBrains Mono",monospace }
+#slideDeck .ch8 h3 { font-size:18px;margin:2px 0 8px }
+#slideDeck .ch8 .s1 { border-color:#8a6fc1;background:#f4f0fb }
+#slideDeck .ch8 .s2 { border-color:#4a7fc1;background:#eef4fb }
+#slideDeck .ch8 .s3 { border-color:#c98a00;background:#fff6dc }
+#slideDeck .ch8 .s4 { border-color:#e8590c;background:#fff1e8 }
+#slideDeck .ch8 .s5 { border-color:#2f8a57;background:#e9f6ee }
+#slideDeck .rec { font-family:"JetBrains Mono",monospace;font-size:12px;background:#fff;border:1px solid #cfd8d3;border-radius:8px;padding:6px 8px;line-height:1.55 }
+#slideDeck .rec b { color:#2b5a96;font-weight:700 }
+#slideDeck .mini { width:100%;border-collapse:collapse;font-size:12.5px;background:#fff;border-radius:8px }
+#slideDeck .mini td { padding:3px 6px;border-bottom:1px solid #eef1ef }
+#slideDeck .mini td:last-child { text-align:right;font-weight:700 }
+#slideDeck .sbar { display:flex;height:26px;border-radius:7px;overflow:hidden;margin:4px 0 }
+#slideDeck .sbar span { display:block }
+#slideDeck .mbar { display:flex;align-items:flex-end;gap:8px;height:84px;border-bottom:2px solid #1d2a24 }
+#slideDeck .mbar span { flex:1;border-radius:5px 5px 0 0;background:#2f8a57 }
+#slideDeck .mf { display:grid;grid-template-columns:1.1fr 46px 1fr;gap:6px 0;align-items:center }
+#slideDeck .mf .f { font-family:"JetBrains Mono",monospace;font-size:15px;background:#fff;border:2px solid #2f8a57;border-radius:10px;padding:7px 12px }
+#slideDeck .mf .f.x { border:2px dashed #c0392b;background:#fdecea;color:#8b2a20 }
+#slideDeck .mf .a { text-align:center;font-size:22px;font-weight:800;color:#2f8a57 }
+#slideDeck .mf .a.x { color:#c0392b }
+#slideDeck .mf .n { font-size:16px;font-weight:700;padding:7px 12px;border-radius:10px;background:#e9f6ee }
+#slideDeck .mf .n.x { background:#fdecea;color:#8b2a20;text-decoration:line-through;text-decoration-thickness:2px }
+#slideDeck .mf .hd { font-size:12px;font-weight:800;letter-spacing:.08em;color:#56635c;text-transform:uppercase }
+#slideDeck .qs { display:grid;grid-template-columns:1fr 1.1fr 1fr;gap:18px;align-items:center;margin-top:12px }
+#slideDeck .bub { background:#fff;border:2px solid #cfd8d3;border-radius:18px;padding:12px 16px;font-size:17px;margin:10px 0;position:relative }
+#slideDeck .bub b { display:block;font-size:13px;color:#56635c;letter-spacing:.05em }
+#slideDeck .bigk { background:#fff;border:3px solid #1d2a24;border-radius:22px;padding:20px 24px;text-align:center;box-shadow:0 8px 28px rgba(20,40,30,.14) }
+#slideDeck .bigk small { display:block;font-size:15px;color:#56635c }
+#slideDeck .bigk b { display:block;font-size:56px;line-height:1.1 }
+#slideDeck .bigk .qm { font-size:15px;color:#e8590c;font-weight:800;margin-top:4px }
+#slideDeck .vs { display:grid;grid-template-columns:1fr 1fr;gap:14px }
+#slideDeck .vs .col { border-radius:16px;padding:12px 16px }
+#slideDeck .vs .col h3 { margin:0 0 8px;font-size:19px }
+#slideDeck .vrow { display:grid;grid-template-columns:96px 1fr;gap:8px;font-size:14.5px;padding:5px 0;border-bottom:1px solid rgba(0,0,0,.06) }
+#slideDeck .vrow b { font-size:12px;letter-spacing:.05em;text-transform:uppercase;color:#56635c;padding-top:2px }
+#slideDeck .shift { display:grid;grid-template-columns:120px 1fr;gap:6px 12px;align-items:center;font-size:14px }
+#slideDeck .shift .sb { display:flex;height:24px;border-radius:7px;overflow:hidden;font-size:12px;font-weight:700;color:#1d2a24 }
+#slideDeck .shift .sb span { display:flex;align-items:center;justify-content:center }
+#slideDeck .po { display:flex;height:58px;border-radius:12px;overflow:hidden;border:2px solid #1d2a24 }
+#slideDeck .po span { display:flex;align-items:center;justify-content:center;font-weight:800;color:#fff;font-size:16px }
+#slideDeck .pol { display:flex;justify-content:space-between;font-size:13px;margin-top:6px;color:#3d4a44 }
+#slideDeck .pchart { display:grid;grid-template-columns:repeat(3,1fr);gap:18px;height:170px;align-items:center;position:relative;border-left:2px solid #1d2a24;padding:0 12px }
+#slideDeck .pchart .zero { position:absolute;left:0;right:0;top:50%;border-top:2px solid #1d2a24 }
+#slideDeck .pchart .col { position:relative;height:100% }
+#slideDeck .pchart .col span { position:absolute;left:12%;right:12%;border-radius:6px }
+#slideDeck .pchart .col em { position:absolute;left:0;right:0;text-align:center;font-style:normal;font-weight:800;font-size:13px }
+#slideDeck .plab { display:grid;grid-template-columns:repeat(3,1fr);gap:18px;padding:4px 12px 0 14px;font-size:13px;text-align:center }
+#slideDeck .dd { display:grid;grid-template-columns:1fr 1fr;gap:8px 14px }
+#slideDeck .dd>div { border-radius:12px;padding:9px 14px;font-size:15.5px;display:flex;gap:10px;align-items:flex-start }
+#slideDeck .dd .no { background:#fdecea;border:1px solid #f1c0ba }
+#slideDeck .dd .ok { background:#e9f6ee;border:1px solid #bfe2cc }
+#slideDeck .dd i { font-style:normal;font-size:20px;line-height:1.2 }
+#slideDeck .ddh { display:grid;grid-template-columns:1fr 1fr;gap:14px;font-weight:800;font-size:14px;letter-spacing:.06em;text-transform:uppercase;margin-bottom:4px }
+#slideDeck .rs { display:grid;grid-template-columns:repeat(6,1fr);gap:16px;margin:8px 0 12px }
+#slideDeck .rs>div { background:#fff;border:2px solid #cfd8d3;border-radius:16px;padding:10px;text-align:center;position:relative }
+#slideDeck .rs>div:not(:last-child)::after { content:"→";position:absolute;right:-15px;top:34%;font-weight:800;font-size:18px }
+#slideDeck .rs .ic { font-size:30px }
+#slideDeck .rs b { display:block;font-size:17px;margin:2px 0 }
+#slideDeck .rs span { display:block;font-size:13px;color:#3d4a44;line-height:1.35 }
+#slideDeck .rs .file { display:block;margin-top:6px;font-family:"JetBrains Mono",monospace;font-size:11px;color:#2b5a96 }
+#slideDeck .sc7 { display:grid;grid-template-columns:150px 1fr 1fr 1fr;gap:4px 10px;align-items:center;font-size:13.5px }
+#slideDeck .sc7 .h { font-size:12px;font-weight:800;color:#56635c }
+#slideDeck .pips { display:flex;gap:3px }
+#slideDeck .pips i { width:22px;height:12px;border-radius:3px;background:#e3e8e5 }
+#slideDeck .pips i.on { background:#2f8a57 }
+#slideDeck .pips i.up { background:#e8590c }
+#slideDeck .demo8 { display:flex;gap:10px;align-items:stretch;margin:6px 0 12px }
+#slideDeck .demo8>div { flex:1;border-radius:14px;padding:10px 12px;background:#fff;border:2px solid #cfd8d3;font-size:14.5px;position:relative }
+#slideDeck .demo8>div b { display:block;font-size:12px;color:#56635c;letter-spacing:.05em }
+#slideDeck .demo8 .last { border-color:#e8590c;background:#fff1e8 }
+#slideDeck .demo8>div:not(:last-child)::after { content:"→";position:absolute;right:-12px;top:40%;font-weight:800 }
+#slideDeck .kpi8 { display:grid;grid-template-columns:repeat(4,1fr);gap:8px }
+#slideDeck .kpi8 div { border:1px solid #d5ddd8;border-radius:12px;padding:8px 12px;background:#fff }
+#slideDeck .kpi8 small { display:block;font-size:12.5px;color:#56635c }
+#slideDeck .kpi8 b { font-size:24px }
+#slideDeck .bars8 { display:flex;align-items:flex-end;gap:16px;height:150px;border-bottom:2px solid #1d2a24;position:relative;padding:0 10px }
+#slideDeck .bars8 .b { flex:1;background:#4a7fc1;border-radius:6px 6px 0 0;position:relative }
+#slideDeck .bars8 .b em { position:absolute;top:-20px;left:0;right:0;text-align:center;font-style:normal;font-weight:800;font-size:13px }
+#slideDeck .bars8 .be { position:absolute;left:0;right:0;border-top:2px dashed #c0392b }
+#slideDeck .bars8 .be span { position:absolute;left:4px;top:-19px;font-size:12px;color:#c0392b;font-weight:700 }
+#slideDeck .bl8 { display:flex;gap:16px;padding:4px 10px 0;font-size:13px }
+#slideDeck .bl8 span { flex:1;text-align:center }
+#slideDeck .big1 { font-size:22px;font-weight:800;text-align:center;margin:14px 0 0;padding:12px;border-radius:14px;background:#1d2a24;color:#fff }
+#slideDeck .big1 em { color:#8fe3b0;font-style:normal }
+#slideDeck .fl9 { display:flex;gap:26px;align-items:stretch;margin:8px 0 }
+#slideDeck .fl9>div { flex:1;border-radius:14px;padding:10px 12px;background:#fff;border:2px solid #cfd8d3;position:relative }
+#slideDeck .fl9>div:not(:last-child)::after { content:"";position:absolute;right:-22px;top:50%;border:8px solid transparent;border-left:12px solid #1d2a24;transform:translateY(-50%) }
+#slideDeck .fl9 b { display:block;font-size:16px }
+#slideDeck .fl9 span { font-size:13.5px;color:#3d4a44;line-height:1.35;display:block }
+#slideDeck .fl9 .k { font-size:11px;font-weight:800;letter-spacing:.06em;color:#56635c;font-family:"JetBrains Mono",monospace }
+#slideDeck .c1 { border-color:#8a6fc1!important;background:#f4f0fb!important }
+#slideDeck .c2 { border-color:#4a7fc1!important;background:#eef4fb!important }
+#slideDeck .c3 { border-color:#c98a00!important;background:#fff6dc!important }
+#slideDeck .c4 { border-color:#e8590c!important;background:#fff1e8!important }
+#slideDeck .c5 { border-color:#2f8a57!important;background:#e9f6ee!important }
+#slideDeck .c6 { border-color:#c0392b!important;background:#fdecea!important }
+#slideDeck pre.j { white-space:pre;overflow-x:auto;font-size:12.5px;line-height:1.5;padding:10px 12px }
+#slideDeck pre.jw { white-space:pre-wrap;font-size:12.5px;line-height:1.5;padding:10px 12px }
+#slideDeck .grid>* { min-width:0 }
+#slideDeck pre.j b { color:#2b5a96 }
+#slideDeck pre.j i { color:#8a6400;font-style:normal }
+#slideDeck pre.j u { color:#1d6b49;text-decoration:none;font-weight:700 }
+#slideDeck pre.term { font-size:12.5px;line-height:1.5 }
+#slideDeck .t9 th, #slideDeck .t9 td { font-size:13.6px;padding:6px 9px }
+#slideDeck .t9 td:first-child { font-weight:700 }
+#slideDeck .t9s th, #slideDeck .t9s td { font-size:12.6px;padding:5px 8px }
+#slideDeck .req { display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;background:#d9efe2;color:#1d6b49 }
+#slideDeck .opt { display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;background:#e3ecf8;color:#2b5a96 }
+#slideDeck .no { display:inline-block;font-size:11px;font-weight:800;border-radius:6px;padding:1px 6px;background:#fdecea;color:#8b2a20 }
+#slideDeck .big9 { font-size:40px;font-weight:800;line-height:1.05 }
+#slideDeck .clock { display:flex;height:44px;border-radius:12px;overflow:hidden;margin:8px 0;font-weight:700;font-size:14px;color:#fff }
+#slideDeck .clock span { display:flex;align-items:center;justify-content:center }
+#slideDeck .phone { width:270px;border:10px solid #1d2a24;border-radius:30px;background:#fff;padding:16px 14px;font-size:13px;margin:0 auto }
+#slideDeck .phone h4 { margin:0 0 8px;font-size:16px }
+#slideDeck .phone .in { border:1px solid #cfd8d3;border-radius:8px;padding:6px 8px;margin:5px 0;color:#56635c }
+#slideDeck .phone .cb { display:flex;gap:7px;align-items:flex-start;margin:7px 0;line-height:1.3 }
+#slideDeck .phone .cb i { flex:none;width:15px;height:15px;border:2px solid #1d2a24;border-radius:4px;margin-top:1px }
+#slideDeck .phone .cb i.on { background:#2f8a57;border-color:#2f8a57 }
+#slideDeck .phone .btn { background:#2f8a57;color:#fff;text-align:center;border-radius:9px;padding:8px;font-weight:800;margin-top:10px }
+#slideDeck .mdef { border:1px solid #d5ddd8;border-radius:12px;background:#fff;padding:8px 11px }
+#slideDeck .mdef h4 { margin:0 0 3px;font-size:15.5px }
+#slideDeck .mdef .f { font-family:"JetBrains Mono",monospace;font-size:11.8px;background:#f1f4f2;border-radius:6px;padding:2px 6px;display:inline-block;margin:2px 0 4px }
+#slideDeck .mdef p { font-size:13px;margin:0 0 3px;line-height:1.35 }
+#slideDeck .mdef p.u { color:#1d6b49 }
+#slideDeck .mdef.g { border-top:5px solid #2f8a57 }
+#slideDeck .mdef.b { border-top:5px solid #4a7fc1 }
+#slideDeck .mdef.y { border-top:5px solid #c98a00 }
+#slideDeck .mdef.r { border-top:5px solid #c0392b }
+#slideDeck .mdef.p { border-top:5px solid #8a6fc1 }
+#slideDeck .qa { display:grid;grid-template-columns:1fr 1fr 1fr;gap:26px }
+#slideDeck .qa>div { position:relative }
+#slideDeck .qa>div:not(:last-child)::after { content:"→";position:absolute;right:-22px;top:40%;font-size:24px;font-weight:800 }
+@media (max-width:900px) {
+#slideDeck .fl9 { flex-direction:column;gap:14px }
+#slideDeck .fl9>div::after { display:none }
+#slideDeck .qa { grid-template-columns:1fr }
+}
+</style>
 </head>
 <body>
   <header class="topbar">
@@ -657,60 +1091,350 @@ document.addEventListener('click',later,true);document.addEventListener('keyup',
         <div class="section-head"><div><p class="eyebrow">Briefing · 10 min</p><h2 class="section-title">오늘의 짧은 안내 슬라이드</h2></div><p class="section-lead">설명은 10분 이내로 하고 바로 팀 작업으로 넘어갑니다. ←/→ 이동, N 키로 강의 노트.</p></div>
         <div class="slide-deck" id="slideDeck">
           <div class="slide-stage" aria-live="polite">
-            <article class="slide dense active" data-note="오늘 오전은 새 기능 추가 금지. 데모 안정화와 결함 수정에만 집중합니다."><div class="slide-inner">
-              <div class="viz-split"><div>
-              <span class="slide-kicker">Day 9 mission</span>
-              <h2 class="sm"><span class="hl">보여 주고, 듣고, 고친다</span></h2>
-              <p>POC(Proof of Concept)는 '이 아이디어가 실제로 동작한다'는 증거입니다.</p>
-              </div><figure class="viz-fig"><svg class="viz" viewBox="0 -30 440 330" role="img" aria-label="Show, Listen, Fix를 반복하는 POC 순환" font-family="Pretendard,DM Sans,sans-serif" style="" xmlns="http://www.w3.org/2000/svg"><defs><marker id="s1" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D2E0FB"/></marker></defs><circle cx="220" cy="140" r="100" fill="none" stroke="rgba(36,59,53,0.12)" stroke-width="8"/><circle class="flow" cx="220" cy="140" r="100" fill="none" stroke="#2B5CA6" stroke-width="2"/><text x="220" y="138" text-anchor="middle" fill="#243B35" font-size="22" font-weight="900" >POC</text><text x="220" y="160" text-anchor="middle" fill="#4A605A" font-size="12" font-weight="700" >동작한다는 증거</text><circle cx="220.0" cy="40.0" r="28" fill="#F6F9F4" stroke="#2B5CA6" stroke-width="2.2"/><g transform="translate(207.0 27.0) scale(1.0833333333333333)" fill="none" stroke="#2B5CA6" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2c4 3 5 8 3 13H9C7 10 8 5 12 2z"/><path d="M9 15l-3 3 1 3 3-2M15 15l3 3-1 3-3-2"/><circle cx="12" cy="9" r="1.5"/></g><text x="220.0" y="-6.0" text-anchor="middle" fill="#2B5CA6" font-size="15" font-weight="900" >SHOW</text><text x="220.0" y="12.0" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="700" >라이브 데모</text><circle cx="306.6025403784439" cy="190.0" r="28" fill="#F6F9F4" stroke="#856000" stroke-width="2.2"/><g transform="translate(293.6025403784439 177.0) scale(1.0833333333333333)" fill="none" stroke="#856000" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></g><text x="344.70765814495917" y="210.0" text-anchor="start" fill="#856000" font-size="15" font-weight="900" >LISTEN</text><text x="344.70765814495917" y="228.0" text-anchor="start" fill="#243B35" font-size="12.5" font-weight="700" >피드백 기록</text><circle cx="133.39745962155612" cy="190.0" r="28" fill="#F6F9F4" stroke="#27765B" stroke-width="2.2"/><g transform="translate(120.39745962155612 177.0) scale(1.0833333333333333)" fill="none" stroke="#27765B" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2z"/></g><text x="95.29234185504083" y="210.0" text-anchor="end" fill="#27765B" font-size="15" font-weight="900" >FIX</text><text x="95.29234185504083" y="228.0" text-anchor="end" fill="#243B35" font-size="12.5" font-weight="700" >Must 개선</text></svg></figure></div>
-              <div class="slide-grid cols-3 steps"><div class="slide-card"><strong>Show</strong><span>라이브 데모로 핵심 흐름 증명</span></div><div class="slide-card"><strong>Listen</strong><span>피드백을 기록하고 분류</span></div><div class="slide-card"><strong>Fix</strong><span>Must 항목을 오늘 안에 개선</span></div></div>
-            </div></article>
-            <article class="slide dense" data-note="발표 직전 &#x27;하나만 더 고치자&#x27;가 데모를 망가뜨립니다. 리허설 이후 커밋은 Critical만."><div class="slide-inner">
-              <span class="slide-kicker">Demo-ready checklist</span>
-              <h2 class="sm">데모가 <span class="hl">무대에서 멈추지 않게</span></h2>
-              <p>라이브 데모의 실패는 대부분 준비로 막을 수 있습니다.</p>
-              <div class="viz-strip st9"><svg class="viz" viewBox="0 10 1000 280" role="img" aria-label="라이브 데모 옆에 녹화 영상과 스크린샷 백업을 준비한 무대" font-family="Pretendard,DM Sans,sans-serif" style="" xmlns="http://www.w3.org/2000/svg"><path d="M60 230 H940 L900 280 H100z" fill="#F6F9F4" stroke="#856000" stroke-opacity=".5"/><path d="M180 0 L60 230 H300z" fill="rgba(133,96,0,0.077)"/><path d="M500 0 L380 230 H620z" fill="rgba(133,96,0,0.077)"/><path d="M820 0 L700 230 H940z" fill="rgba(133,96,0,0.077)"/><rect x="380" y="90" width="240" height="140" rx="10" fill="#F6F9F4" stroke="#2B5CA6" stroke-width="2.4"/><text x="500" y="150" text-anchor="middle" fill="#2B5CA6" font-size="26" font-weight="900" >라이브 데모</text><text x="500" y="176" text-anchor="middle" fill="#4A605A" font-size="18" font-weight="700" >시크릿 창 · 150% 확대</text><rect x="120" y="120" width="160" height="80" rx="12" fill="rgba(39,118,91,0.132)" stroke="#27765B" stroke-dasharray="5 4"/><text x="200" y="152" text-anchor="middle" fill="#27765B" font-size="21" font-weight="900" >백업 ①</text><text x="200" y="174" text-anchor="middle" fill="#243B35" font-size="18" font-weight="700" >녹화 영상</text><rect x="720" y="120" width="160" height="80" rx="12" fill="rgba(39,118,91,0.132)" stroke="#27765B" stroke-dasharray="5 4"/><text x="800" y="152" text-anchor="middle" fill="#27765B" font-size="21" font-weight="900" >백업 ②</text><text x="800" y="174" text-anchor="middle" fill="#243B35" font-size="18" font-weight="700" >스크린샷 · 로컬</text><text x="500" y="262" text-anchor="middle" fill="#856000" font-size="20" font-weight="900" >NEPA 정전 · 데이터 끊김에도 무대는 계속된다</text><text x="500" y="40" text-anchor="middle" fill="#243B35" font-size="24" font-weight="900" >플랜 A가 멈추면 바로 플랜 B</text></svg></div>
-              <div class="slide-grid cols-3"><div class="slide-card"><div style="display:flex;gap:10px;align-items:center"><svg class="viz" viewBox="0 0 64 64" role="img" aria-label="db" font-family="Pretendard,DM Sans,sans-serif" style="height:44px;width:44px;display:block;margin:0;height:34px;width:34px" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#F6F9F4" stroke="#856000" stroke-width="2.2"/><g transform="translate(18.0 18.0) scale(1.1666666666666667)" fill="none" stroke="#856000" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v14c0 1.7 3.6 3 8 3s8-1.3 8-3V5M4 12c0 1.7 3.6 3 8 3s8-1.3 8-3"/></g></svg><strong>테스트 데이터 고정</strong></div><span>시연용 계정 · 메뉴 · 주문 데이터 준비</span></div><div class="slide-card"><div style="display:flex;gap:10px;align-items:center"><svg class="viz" viewBox="0 0 64 64" role="img" aria-label="globe" font-family="Pretendard,DM Sans,sans-serif" style="height:44px;width:44px;display:block;margin:0;height:34px;width:34px" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#F6F9F4" stroke="#2B5CA6" stroke-width="2.2"/><g transform="translate(18.0 18.0) scale(1.1666666666666667)" fill="none" stroke="#2B5CA6" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><path d="M3 12h18M12 3c3 3 3 15 0 18M12 3c-3 3-3 15 0 18"/></g></svg><strong>새 브라우저 실행</strong></div><span>시크릿 창에서 처음부터 동작 확인</span></div><div class="slide-card"><div style="display:flex;gap:10px;align-items:center"><svg class="viz" viewBox="0 0 64 64" role="img" aria-label="save" font-family="Pretendard,DM Sans,sans-serif" style="height:44px;width:44px;display:block;margin:0;height:34px;width:34px" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#F6F9F4" stroke="#27765B" stroke-width="2.2"/><g transform="translate(18.0 18.0) scale(1.1666666666666667)" fill="none" stroke="#27765B" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></g></svg><strong>백업 준비</strong></div><span>녹화 영상 · 스크린샷 · 로컬 실행</span></div><div class="slide-card"><div style="display:flex;gap:10px;align-items:center"><svg class="viz" viewBox="0 0 64 64" role="img" aria-label="search" font-family="Pretendard,DM Sans,sans-serif" style="height:44px;width:44px;display:block;margin:0;height:34px;width:34px" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#F6F9F4" stroke="#2B5CA6" stroke-width="2.2"/><g transform="translate(18.0 18.0) scale(1.1666666666666667)" fill="none" stroke="#2B5CA6" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="6"/><path d="M20 20l-4.5-4.5"/></g></svg><strong>화면 확대</strong></div><span>125~150% 확대, 알림 끄기</span></div><div class="slide-card"><div style="display:flex;gap:10px;align-items:center"><svg class="viz" viewBox="0 0 64 64" role="img" aria-label="plug" font-family="Pretendard,DM Sans,sans-serif" style="height:44px;width:44px;display:block;margin:0;height:34px;width:34px" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#F6F9F4" stroke="#5D4AA8" stroke-width="2.2"/><g transform="translate(18.0 18.0) scale(1.1666666666666667)" fill="none" stroke="#5D4AA8" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3v5M15 3v5M6 8h12v3a6 6 0 0 1-12 0z"/><path d="M12 17v4"/></g></svg><strong>오프라인 대안</strong></div><span>네트워크가 없어도 보여 줄 방법</span></div><div class="slide-card"><div style="display:flex;gap:10px;align-items:center"><svg class="viz" viewBox="0 0 64 64" role="img" aria-label="doc" font-family="Pretendard,DM Sans,sans-serif" style="height:44px;width:44px;display:block;margin:0;height:34px;width:34px" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#F6F9F4" stroke="#5D4AA8" stroke-width="2.2"/><g transform="translate(18.0 18.0) scale(1.1666666666666667)" fill="none" stroke="#5D4AA8" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l4 4v16H6z"/><path d="M15 2v4h4M9 11h7M9 15h7M9 19h4"/></g></svg><strong>데모 스크립트</strong></div><span>클릭 순서와 말할 문장</span></div></div>
-            </div></article>
-            <article class="slide dense" data-note="&#x27;AI가 틀렸고 우리가 이렇게 고쳤다&#x27; 사례 하나를 꼭 넣게 하세요. 이 과정의 핵심 메시지입니다."><div class="slide-inner">
-              <span class="slide-kicker">POC pitch · 7 min</span>
-              <h2 class="sm">POC 발표는 <span class="hl">7분 · 4장면</span></h2>
-              <p>데모가 중심입니다. 슬라이드는 최소로.</p>
-              <div class="viz-strip tight"><svg class="viz" viewBox="0 0 1000 80" role="img" aria-label="7분 POC 발표: 문제 1분, 데모 3분, 만든 과정 2분, 다음 단계 1분" font-family="Pretendard,DM Sans,sans-serif" style="" xmlns="http://www.w3.org/2000/svg"><rect x="2" y="6" width="139" height="44" rx="10" fill="#F6D5CF" fill-opacity=".8"/><text x="71.42857142857143" y="34" text-anchor="middle" fill="#243B35" font-size="15" font-weight="900" >문제 · 1분</text><text x="71.42857142857143" y="72" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="700" >누구의 어떤 불편</text><rect x="145" y="6" width="425" height="44" rx="10" fill="#D2E0FB" fill-opacity=".8"/><text x="357.1428571428571" y="34" text-anchor="middle" fill="#243B35" font-size="15" font-weight="900" >라이브 데모 · 3분</text><text x="357.1428571428571" y="72" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="700" >한 사용자의 이야기</text><rect x="573" y="6" width="282" height="44" rx="10" fill="#DFD8F6" fill-opacity=".8"/><text x="714.2857142857143" y="34" text-anchor="middle" fill="#243B35" font-size="15" font-weight="900" >만든 과정 · 2분</text><text x="714.2857142857143" y="72" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="700" >AI가 틀렸던 것 ★</text><rect x="859" y="6" width="139" height="44" rx="10" fill="#D7EEDD" fill-opacity=".8"/><text x="928.5714285714286" y="34" text-anchor="middle" fill="#243B35" font-size="15" font-weight="900" >다음 · 1분</text><text x="928.5714285714286" y="72" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="700" >피드백 요청</text></svg></div>
-              <div class="slide-grid"><div class="slide-card"><strong>1분 · 문제</strong><span>누구의 어떤 불편인가</span></div><div class="slide-card"><strong>3분 · 라이브 데모</strong><span>한 명의 사용자 이야기로</span></div><div class="slide-card"><strong>2분 · 만든 과정</strong><span>문서 → AI → 검증, AI가 틀렸던 것</span></div><div class="slide-card"><strong>1분 · 다음 단계</strong><span>피드백 요청 + 내일까지 개선</span></div></div>
-            </div></article>
-            <article class="slide explain dense" data-note="좋은 데모는 기능 목록이 아니라 한 사람의 이야기입니다. 아다(가상 인물)가 점심 12시에 줄이 길어 수업에 늦을 위기 → 앱으로 3클릭 주문 → 치킨이 품절이라 다른 메뉴 안내(실패도 하나 보여 주기) → 3분 걸리던 주문이 40초로(숫자 하나). 팀마다 자기 서비스의 '아다'를 정하고 5칸을 채워 보게 하세요. 수치는 팀이 직접 측정한 값을 쓰도록 안내하세요."><div class="slide-inner">
-              <span class="slide-kicker">Analogy · 날리우드 장면처럼</span>
-              <h2 class="sm">데모는 기능 목록이 아니라 <span class="hl">한 사람의 이야기</span></h2>
-              <p>청중은 버튼을 기억하지 않습니다. <b>등장인물과 장면</b>을 기억합니다. (예시 인물 · 수치는 설명용)</p>
-              <div class="viz-strip"><svg class="viz" viewBox="0 0 1000 158" role="img" aria-label="데모를 아다라는 한 사람의 이야기로: 등장인물, 상황, 해결, 실패 처리, 숫자 결과" font-family="Pretendard,DM Sans,sans-serif" style="" xmlns="http://www.w3.org/2000/svg"><defs><marker id="st" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EEF4EC"/></marker></defs><rect x="10" y="10" width="180" height="140" rx="16" fill="#F5F0BB" fill-opacity=".10" stroke="#856000"/><circle cx="100" cy="52" r="24" fill="#F6F9F4" stroke="#856000" stroke-width="2.2"/><g transform="translate(89.0 41.0) scale(0.9166666666666666)" fill="none" stroke="#856000" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></g><text x="100" y="100" text-anchor="middle" fill="#856000" font-size="15" font-weight="900" >등장인물</text><text x="100" y="124" text-anchor="middle" fill="#243B35" font-size="11.5" font-weight="700" >아다 · 대학생 · 점심 12시</text><path d="M192 80 H208" stroke="#4A605A" stroke-width="2" marker-end="url(#st)"/><rect x="210" y="10" width="180" height="140" rx="16" fill="#F6D5CF" fill-opacity=".10" stroke="#A83A45"/><circle cx="300" cy="52" r="24" fill="#F6F9F4" stroke="#A83A45" stroke-width="2.2"/><g transform="translate(289.0 41.0) scale(0.9166666666666666)" fill="none" stroke="#A83A45" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="2" width="10" height="20" rx="2"/><path d="M11 18h2"/></g><text x="300" y="100" text-anchor="middle" fill="#A83A45" font-size="15" font-weight="900" >상황</text><text x="300" y="124" text-anchor="middle" fill="#243B35" font-size="11.5" font-weight="700" >줄이 길어 수업에 늦을 위기</text><path d="M392 80 H408" stroke="#4A605A" stroke-width="2" marker-end="url(#st)"/><rect x="410" y="10" width="180" height="140" rx="16" fill="#D2E0FB" fill-opacity=".10" stroke="#2B5CA6"/><circle cx="500" cy="52" r="24" fill="#F6F9F4" stroke="#2B5CA6" stroke-width="2.2"/><g transform="translate(489.0 41.0) scale(0.9166666666666666)" fill="none" stroke="#2B5CA6" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L4 14h7l-1 8 9-12h-7z"/></g><text x="500" y="100" text-anchor="middle" fill="#2B5CA6" font-size="15" font-weight="900" >해결</text><text x="500" y="124" text-anchor="middle" fill="#243B35" font-size="11.5" font-weight="700" >앱으로 미리 주문 · 3클릭</text><path d="M592 80 H608" stroke="#4A605A" stroke-width="2" marker-end="url(#st)"/><rect x="610" y="10" width="180" height="140" rx="16" fill="#DFD8F6" fill-opacity=".10" stroke="#5D4AA8"/><circle cx="700" cy="52" r="24" fill="#F6F9F4" stroke="#5D4AA8" stroke-width="2.2"/><g transform="translate(689.0 41.0) scale(0.9166666666666666)" fill="none" stroke="#5D4AA8" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></g><text x="700" y="100" text-anchor="middle" fill="#5D4AA8" font-size="15" font-weight="900" >실패도 하나</text><text x="700" y="124" text-anchor="middle" fill="#243B35" font-size="11.5" font-weight="700" >치킨 품절 → 다른 메뉴 안내</text><path d="M792 80 H808" stroke="#4A605A" stroke-width="2" marker-end="url(#st)"/><rect x="810" y="10" width="180" height="140" rx="16" fill="#D7EEDD" fill-opacity=".10" stroke="#27765B"/><circle cx="900" cy="52" r="24" fill="#F6F9F4" stroke="#27765B" stroke-width="2.2"/><g transform="translate(889.0 41.0) scale(0.9166666666666666)" fill="none" stroke="#27765B" stroke-width="2.07" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12l5 5L20 6"/></g><text x="900" y="100" text-anchor="middle" fill="#27765B" font-size="15" font-weight="900" >결과 + 숫자</text><text x="900" y="124" text-anchor="middle" fill="#243B35" font-size="11.5" font-weight="700" >3분 → 40초 · 줄 안 섬</text></svg></div>
-            </div></article>
-            <article class="slide dense" data-note="청중이 기억하는 것은 기능이 아니라 장면입니다. 등장인물 이름과 상황을 정해 두게 하세요."><div class="slide-inner">
-              <span class="slide-kicker">Great demo</span>
-              <h2 class="sm">좋은 데모의 <span class="hl">네 가지 원칙</span></h2>
-              <p>기능 목록이 아니라 사용자의 이야기를 보여 줍니다.</p>
-              <div class="slide-grid"><div class="slide-card"><svg class="viz" viewBox="0 0 64 64" role="img" aria-label="user" font-family="Pretendard,DM Sans,sans-serif" style="height:44px;width:44px;display:block;margin-bottom:6px" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#F6F9F4" stroke="#856000" stroke-width="2.2"/><g transform="translate(18.0 18.0) scale(1.1666666666666667)" fill="none" stroke="#856000" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-5 4-7 8-7s7 2 8 7"/></g></svg><strong>한 사람의 이야기</strong><span>“아다는 점심 주문을 3분 안에…”</span></div><div class="slide-card"><svg class="viz" viewBox="0 0 64 64" role="img" aria-label="target" font-family="Pretendard,DM Sans,sans-serif" style="height:44px;width:44px;display:block;margin-bottom:6px" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#F6F9F4" stroke="#2B5CA6" stroke-width="2.2"/><g transform="translate(18.0 18.0) scale(1.1666666666666667)" fill="none" stroke="#2B5CA6" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1"/></g></svg><strong>최소 클릭</strong><span>준비된 경로만, 탐색하지 않기</span></div><div class="slide-card"><svg class="viz" viewBox="0 0 64 64" role="img" aria-label="alert" font-family="Pretendard,DM Sans,sans-serif" style="height:44px;width:44px;display:block;margin-bottom:6px" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#F6F9F4" stroke="#5D4AA8" stroke-width="2.2"/><g transform="translate(18.0 18.0) scale(1.1666666666666667)" fill="none" stroke="#5D4AA8" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l10 18H2z"/><path d="M12 10v5M12 18h.01"/></g></svg><strong>실패도 하나</strong><span>오류 · 품절 처리를 보여 주기</span></div><div class="slide-card"><svg class="viz" viewBox="0 0 64 64" role="img" aria-label="chart" font-family="Pretendard,DM Sans,sans-serif" style="height:44px;width:44px;display:block;margin-bottom:6px" xmlns="http://www.w3.org/2000/svg"><circle cx="32" cy="32" r="28" fill="#F6F9F4" stroke="#27765B" stroke-width="2.2"/><g transform="translate(18.0 18.0) scale(1.1666666666666667)" fill="none" stroke="#27765B" stroke-width="1.63" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M2 20h20"/></g></svg><strong>숫자 하나</strong><span>시간 · 단계 · 정확도 등 근거</span></div></div>
-            </div></article>
-            <article class="slide dense" data-note="Must는 팀당 최대 3개로 제한하세요. 결함(DEF)과 제안(REQ 변경)을 구분해 기록합니다."><div class="slide-inner">
-              <span class="slide-kicker">Feedback triage</span>
-              <h2 class="sm">피드백은 <span class="hl">세 칸</span>으로 나눈다</h2>
-              <p>모두 고치려 하면 아무것도 끝나지 않습니다.</p>
-              <div class="viz-strip"><svg class="viz" viewBox="0 0 1000 168" role="img" aria-label="받은 피드백 쪽지를 Must 최대 3개, Should, Later 상자로 분류" font-family="Pretendard,DM Sans,sans-serif" style="" xmlns="http://www.w3.org/2000/svg"><defs><marker id="tr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#EEF4EC"/></marker></defs><rect x="30" y="20" width="58" height="44" rx="6" fill="#F5F0BB" fill-opacity=".85" transform="rotate(-6 59 42)"/><path d="M40 36 h38 M40 48 h26" stroke="#856000" stroke-width="2"/><rect x="100" y="20" width="58" height="44" rx="6" fill="#F5F0BB" fill-opacity=".85" transform="rotate(4 129 42)"/><path d="M110 36 h38 M110 48 h26" stroke="#856000" stroke-width="2"/><rect x="170" y="20" width="58" height="44" rx="6" fill="#F5F0BB" fill-opacity=".85" transform="rotate(-3 199 42)"/><path d="M180 36 h38 M180 48 h26" stroke="#856000" stroke-width="2"/><rect x="240" y="20" width="58" height="44" rx="6" fill="#F5F0BB" fill-opacity=".85" transform="rotate(7 269 42)"/><path d="M250 36 h38 M250 48 h26" stroke="#856000" stroke-width="2"/><rect x="30" y="80" width="58" height="44" rx="6" fill="#F5F0BB" fill-opacity=".85" transform="rotate(-5 59 102)"/><path d="M40 96 h38 M40 108 h26" stroke="#856000" stroke-width="2"/><rect x="100" y="80" width="58" height="44" rx="6" fill="#F5F0BB" fill-opacity=".85" transform="rotate(3 129 102)"/><path d="M110 96 h38 M110 108 h26" stroke="#856000" stroke-width="2"/><rect x="170" y="80" width="58" height="44" rx="6" fill="#F5F0BB" fill-opacity=".85" transform="rotate(-2 199 102)"/><path d="M180 96 h38 M180 108 h26" stroke="#856000" stroke-width="2"/><text x="160" y="160" text-anchor="middle" fill="#4A605A" font-size="13" font-weight="800" >받은 피드백 쪽지</text><path class="flow" d="M320 80 H380" stroke="#4A605A" stroke-width="2.4" marker-end="url(#tr)"/><path d="M400 20 h180 l-14 140 h-152z" fill="#F6D5CF" fill-opacity=".12" stroke="#A83A45" stroke-width="2"/><text x="490" y="48" text-anchor="middle" fill="#A83A45" font-size="18" font-weight="900" >MUST</text><text x="490" y="70" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="800" >최대 3개</text><text x="490" y="90" text-anchor="middle" fill="#4A605A" font-size="12" font-weight="700" >핵심 흐름 · 신뢰</text><rect x="440" y="108" width="28" height="22" rx="4" fill="#F5F0BB" fill-opacity=".85"/><rect x="476" y="108" width="28" height="22" rx="4" fill="#F5F0BB" fill-opacity=".85"/><rect x="512" y="108" width="28" height="22" rx="4" fill="#F5F0BB" fill-opacity=".85"/><path d="M600 20 h180 l-14 140 h-152z" fill="#F5F0BB" fill-opacity=".12" stroke="#856000" stroke-width="2"/><text x="690" y="48" text-anchor="middle" fill="#856000" font-size="18" font-weight="900" >SHOULD</text><text x="690" y="70" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="800" >시간 되면</text><text x="690" y="90" text-anchor="middle" fill="#4A605A" font-size="12" font-weight="700" >사용성</text><rect x="640" y="108" width="28" height="22" rx="4" fill="#F5F0BB" fill-opacity=".85"/><rect x="676" y="108" width="28" height="22" rx="4" fill="#F5F0BB" fill-opacity=".85"/><path d="M800 20 h180 l-14 140 h-152z" fill="#DFD8F6" fill-opacity=".12" stroke="#5D4AA8" stroke-width="2"/><text x="890" y="48" text-anchor="middle" fill="#5D4AA8" font-size="18" font-weight="900" >LATER</text><text x="890" y="70" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="800" >MVP 이후</text><text x="890" y="90" text-anchor="middle" fill="#4A605A" font-size="12" font-weight="700" >새 기능 아이디어</text><rect x="840" y="108" width="28" height="22" rx="4" fill="#F5F0BB" fill-opacity=".85"/><rect x="876" y="108" width="28" height="22" rx="4" fill="#F5F0BB" fill-opacity=".85"/></svg></div>
-              <div class="slide-grid cols-3"><div class="slide-card"><strong>Must</strong><span>최종 발표 전 반드시 — 핵심 흐름 · 신뢰 문제</span></div><div class="slide-card"><strong>Should</strong><span>시간이 되면 — 사용성 개선</span></div><div class="slide-card"><strong>Later</strong><span>MVP 이후 — 새 기능 아이디어</span></div></div>
-            </div></article>
-            <article class="slide dense" data-note="Day 10 최종 발표에서는 &#x27;피드백 → 개선&#x27; 전후 비교를 보여 주면 좋습니다. 오늘 전/후 스크린샷을 남기게 하세요."><div class="slide-inner">
-              <span class="slide-kicker">Improve cycle</span>
-              <h2 class="sm">개선 사이클 → <span class="hl">내일 최종 발표</span>로</h2>
-              <p>고친 것은 반드시 다시 검증하고 기록합니다.</p>
-              <div class="viz-strip"><svg class="viz" viewBox="0 8 1000 200" role="img" aria-label="피드백 기록부터 리허설까지 개선 사이클과 전후 스크린샷" font-family="Pretendard,DM Sans,sans-serif" style="" xmlns="http://www.w3.org/2000/svg"><defs><marker id="ba" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#D7EEDD"/></marker></defs><circle cx="80" cy="40" r="22" fill="#F6F9F4" stroke="#2B5CA6" stroke-width="2.2"/><g transform="translate(70.0 30.0) scale(0.8333333333333334)" fill="none" stroke="#2B5CA6" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M4 4h7a3 3 0 0 1 3 3v14a2 2 0 0 0-2-2H4z"/><path d="M20 4h-4a3 3 0 0 0-3 3"/><path d="M20 4v15h-6"/></g><text x="80" y="82" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="800" >피드백 기록</text><path class="flow" d="M106 40 H220" stroke="#27765B" stroke-width="2" marker-end="url(#ba)"/><circle cx="248" cy="40" r="22" fill="#F6F9F4" stroke="#2B5CA6" stroke-width="2.2"/><g transform="translate(238.0 30.0) scale(0.8333333333333334)" fill="none" stroke="#2B5CA6" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M6 2h9l4 4v16H6z"/><path d="M15 2v4h4M9 11h7M9 15h7M9 19h4"/></g><text x="248" y="82" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="800" >DEF / REQ 갱신</text><path class="flow" d="M274 40 H388" stroke="#27765B" stroke-width="2" marker-end="url(#ba)"/><circle cx="416" cy="40" r="22" fill="#F6F9F4" stroke="#2B5CA6" stroke-width="2.2"/><g transform="translate(406.0 30.0) scale(0.8333333333333334)" fill="none" stroke="#2B5CA6" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M14 6a4 4 0 0 0 5 5l-9 9a2 2 0 0 1-3-3l9-9a4 4 0 0 0-2-2z"/></g><text x="416" y="82" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="800" >수정</text><path class="flow" d="M442 40 H556" stroke="#27765B" stroke-width="2" marker-end="url(#ba)"/><circle cx="584" cy="40" r="22" fill="#F6F9F4" stroke="#2B5CA6" stroke-width="2.2"/><g transform="translate(574.0 30.0) scale(0.8333333333333334)" fill="none" stroke="#2B5CA6" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M9 3h6M10 3v6L4 19a1.5 1.5 0 0 0 1.3 2h13.4A1.5 1.5 0 0 0 20 19l-6-10V3"/><path d="M7 15h10"/></g><text x="584" y="82" text-anchor="middle" fill="#856000" font-size="12.5" font-weight="800" >/qa-only 재검증</text><path class="flow" d="M610 40 H724" stroke="#27765B" stroke-width="2" marker-end="url(#ba)"/><circle cx="752" cy="40" r="22" fill="#F6F9F4" stroke="#2B5CA6" stroke-width="2.2"/><g transform="translate(742.0 30.0) scale(0.8333333333333334)" fill="none" stroke="#2B5CA6" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><path d="M5 3h11l3 3v15H5z"/><path d="M8 3v5h7V3M8 21v-7h8v7"/></g><text x="752" y="82" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="800" >커밋</text><path class="flow" d="M778 40 H892" stroke="#27765B" stroke-width="2" marker-end="url(#ba)"/><circle cx="920" cy="40" r="22" fill="#F6F9F4" stroke="#856000" stroke-width="2.2"/><g transform="translate(910.0 30.0) scale(0.8333333333333334)" fill="none" stroke="#856000" stroke-width="2.28" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></g><text x="920" y="82" text-anchor="middle" fill="#243B35" font-size="12.5" font-weight="800" >리허설</text><rect x="250" y="110" width="140" height="90" rx="10" fill="#F6F9F4" stroke="#A83A45" stroke-width="2"/><text x="320" y="102" text-anchor="middle" fill="#A83A45" font-size="13" font-weight="900" >BEFORE</text><rect x="264" y="124" width="70" height="10" rx="4" fill="#F6D5CF" fill-opacity=".4"/><rect x="264" y="146" width="60" height="10" rx="4" fill="#F6D5CF" fill-opacity=".4"/><rect x="264" y="168" width="50" height="10" rx="4" fill="#F6D5CF" fill-opacity=".4"/><rect x="610" y="110" width="140" height="90" rx="10" fill="#F6F9F4" stroke="#27765B" stroke-width="2"/><text x="680" y="102" text-anchor="middle" fill="#27765B" font-size="13" font-weight="900" >AFTER</text><rect x="624" y="124" width="112" height="10" rx="4" fill="#D7EEDD" fill-opacity=".4"/><rect x="624" y="146" width="102" height="10" rx="4" fill="#D7EEDD" fill-opacity=".4"/><rect x="624" y="168" width="92" height="10" rx="4" fill="#D7EEDD" fill-opacity=".4"/><path d="M400 155 H600" stroke="#27765B" stroke-width="3" marker-end="url(#ba)"/><text x="500" y="145" text-anchor="middle" fill="#27765B" font-size="13" font-weight="900" >전 · 후 스크린샷 남기기</text><text x="500" y="176" text-anchor="middle" fill="#4A605A" font-size="12.5" font-weight="700" >→ 내일 최종 발표의 증거</text></svg></div>
-            </div></article>
+<article class="slide active" data-t="Day 9 · Demo day and data you can trust" data-note="Open the day. Today is not a normal teaching day. First the notice: how today&#x27;s presentations work, tomorrow&#x27;s final presentations and graduation, and the reimbursement. Then three short extra talks that answer questions from yesterday. One: what &quot;save every moment&quot; really looks like, with real event rows. Two: if you ran this for real, what personal data you collect, what you tell users, and how deletion works as a system. Three: the metrics from yesterday, explained one by one, grouped by purpose. Keep the talks short so there is enough time for the presentations.">
+<div class="inner">
+<div class="kicker">ACE AI ToT · Day 9 · Week 2</div>
+<h1>Demo day, and <em>data you can trust</em></h1>
+<div class="grid g4" style="margin-top:16px">
+<div class="card tint-y"><h3>📢 Notice</h3><p>Today's POC presentations, Friday's final pitch, graduation, reimbursement.</p></div>
+<div class="card tint-b"><h3>🧾 Event data</h3><p>"Save every moment": <b>when</b>, <b>how</b>, and <b>what a saved row looks like</b>.</p></div>
+<div class="card tint-r"><h3>🔐 Personal data</h3><p>Required vs optional, what to tell users, <b>deletion as a nightly batch</b>.</p></div>
+<div class="card tint-g"><h3>📊 Metrics, explained</h3><p>What each number means, which ones each service needs, and how to use them.</p></div></div>
+<p class="note" style="margin-top:14px">Sample files: <span class="fileref">PRIVACY_NOTICE_template.md</span><span class="fileref">METRICS_DICTIONARY.md</span></p>
+</div></article>
+<article class="slide" data-t="Notice: today" data-note="Read this slide slowly. Today every trainee presents the POC they built. Each person has 15 minutes in total, presentation plus questions. How you use the time inside the 15 minutes is up to you. Each listener may ask only one question to each presenter, so choose your best question. Also today: the reimbursement for the AI subscription receipts. Stay available when your name is called, and if you did not submit a receipt yet, tell the trainer today.">
+<div class="inner">
+<div class="kicker">Notice · Thursday 3 December</div>
+<h1>Today: <em>POC presentations</em></h1>
+<div class="grid g2" style="align-items:stretch">
+<div class="card tint-b"><h3>⏱️ 15 minutes per person</h3><div class="big9" style="margin:8px 0">Presentation + Q&amp;A</div><p>15 minutes <b>in total</b>, questions included. How you use the time is <b>your choice</b>.</p></div>
+<div class="card tint-y"><h3>🙋 One question per person</h3><div class="big9" style="margin:8px 0">1 question</div><p>Each listener may ask <b>one</b> question to each presenter. Pick your best one.</p></div></div>
+<div class="card tint-g" style="margin-top:14px"><h3>💳 Also today: AI subscription reimbursement</h3><p>We process the receipts you submitted for your AI subscription. Stay available when your name is called and check the amount. <b>No receipt yet? Tell the trainer today.</b></p></div>
+</div></article>
+<article class="slide" data-t="Notice: Friday" data-note="Tomorrow is the last day. In the morning everyone makes a short PowerPoint file about their work. Then we present in attendance number order. There are no questions tomorrow, only presentations. After the presentations we have the graduation ceremony. One note: the slides and the video of each presentation will be shared with KOICA, so make them clean and complete. Show the suggested slide list so nobody starts from a blank page.">
+<div class="inner">
+<div class="kicker">Notice · Friday 4 December</div>
+<h1>Friday: <em>final presentations</em> and graduation 🎓</h1>
+<div class="fl9"><div class="c2"><span class="k">MORNING</span><b>📝 Make a short PPT</b><span>Everyone, about your own work. 5–7 slides.</span></div><div class="c3"><span class="k">PRESENT</span><b>🎤 Attendance order</b><span>By attendance number. <b>No questions.</b></span></div><div class="c5"><span class="k">CLOSE</span><b>🎓 Graduation ceremony</b><span>After all presentations.</span></div></div>
+<div class="grid g2" style="margin-top:12px;align-items:start">
+<div class="card"><h3>Suggested slides</h3><ol style="margin:0;padding-left:22px">
+<li style="font-size:15.5px">Name, product name, one-line description</li>
+<li style="font-size:15.5px">The problem and who has it (one real user)</li>
+<li style="font-size:15.5px">Your solution: 2–3 screenshots of the main flow</li>
+<li style="font-size:15.5px">Admin + numbers: dashboard and 3 key metrics</li>
+<li style="font-size:15.5px">Business model: who pays, how much, why</li>
+<li style="font-size:15.5px">What I learned, and how I will teach it</li></ol></div>
+<div class="card tint-y"><h3>Make it clean and complete</h3><p>✔ your full name on slide 1<br>✔ screenshots readable, not blurry<br>✔ no test data like "asdf" or "test123"<br>✔ no real personal data of real people</p></div></div>
+<p class="note" style="margin-top:12px">ℹ️ Note: the presentation slides and video will be shared with KOICA.</p>
+</div></article>
+<article class="slide" data-t="Part A · &quot;Save every moment&quot;, made concrete" data-note="Yesterday we said: every number on the dashboard comes from a saved record, so save every moment. Several of you asked what that looks like in practice. Here is the whole idea in one line. A person does something. At that moment the app writes one small row: who, what, when, and a few details. Rows pile up in an event table. Later we count rows to get numbers. So &quot;save every moment&quot; means: decide which moments matter, and write one row for each.">
+<div class="inner">
+<div class="kicker g">Part A · Event data</div>
+<h1>"Save every moment" = <em>one small row per moment</em></h1>
+<div class="fl9"><div class="c1"><span class="k">MOMENT</span><b>👆 Buyer taps "Pay"</b><span>Something happens in the product.</span></div><div class="c2"><span class="k">CAPTURE</span><b>📡 App or server calls track()</b><span>Code at that exact moment.</span></div><div class="c3"><span class="k">ROW</span><b>🧾 One event row</b><span>who · what · when · details</span></div><div class="c4"><span class="k">STORE</span><b>🗄️ events table</b><span>Append only. Never edited.</span></div><div class="c5"><span class="k">COUNT</span><b>📊 Numbers</b><span>COUNT, SUM, by day / user / city</span></div></div>
+<div class="grid g2" style="margin-top:12px;align-items:start">
+<div><pre class="j">{ <b>"event_name"</b>: <u>"order_paid"</u>,          <i>← what</i>
+  <b>"user_id"</b>:    "u_1042",              <i>← who</i>
+  <b>"occurred_at"</b>:"2026-12-02T08:19:12Z", <i>← when (UTC)</i>
+  <b>"props"</b>: { "order_id": "o_88",        <i>← details</i>
+             "amount_ngn": 31350,
+             "method": "bank_transfer" } }</pre></div>
+<div class="card tint-g"><h3>Why rows, not totals?</h3><p>If you only save "orders today = 41", you can never ask a new question. With rows you can later ask: <b>which city? which payment method? new or returning buyers?</b> Rows keep every future question possible.</p></div></div>
+</div></article>
+<article class="slide" data-t="When do we capture an event?" data-note="Not every pixel. Capture moments that answer a business question. Use this table as a menu. Six kinds of moments. One, screens: someone saw something. Two, intent: they tried something, like search or add to cart. Three, state changes: the important one, when an order, payment or account changes status. Four, money. Five, admin and operations actions, because investors ask who did what. Six, errors and failures, because a failed payment is as important as a paid one. Rule of thumb: for each metric on your dashboard, there must be an event that feeds it.">
+<div class="inner">
+<div class="kicker g">Part A · Event data</div>
+<h1>When: capture the moments that <em>answer a question</em></h1>
+<table class="t9"><tr><th>Kind of moment</th><th>Example events (object_action)</th><th>Question it answers</th></tr><tr><td>👀 Seen</td><td><code>app_opened</code> <code>product_viewed</code> <code>page_viewed</code></td><td>How many people come? What do they look at?</td></tr><tr><td>🖐️ Intent</td><td><code>search_submitted</code> <code>cart_item_added</code> <code>checkout_started</code></td><td>What do they want? Where do they drop off?</td></tr><tr><td>🔁 State change</td><td><code>signup_completed</code> <code>order_placed</code> <code>order_delivered</code></td><td>How far did they really go?</td></tr><tr><td>💰 Money</td><td><code>order_paid</code> <code>refund_issued</code> <code>payout_sent</code></td><td>Revenue, refunds, commission</td></tr><tr><td>🛠️ Admin / ops</td><td><code>seller_approved</code> <code>order_cancelled_by_admin</code></td><td>Who did what? How fast do we serve?</td></tr><tr><td>⚠️ Failure</td><td><code>payment_failed</code> <code>otp_failed</code> <code>app_error</code></td><td>What is broken? How much do we lose?</td></tr></table>
+<div class="big1" style="margin-top:12px">Every number on your dashboard needs <em>an event that feeds it</em>. No event → no number.</div>
+</div></article>
+<article class="slide" data-t="How: client-side vs server-side logging" data-note="There are two places where an event can be written. Client side means the phone or the browser writes it, when the user sees or taps something, like opening a product page. Good for behaviour, but the phone can be offline, can send the same thing twice, or can even be faked. Server side means your backend writes it after the real thing is confirmed, for example after the payment company says the money arrived. That is the truth. Rule: anything about money or status is written by the server. Screens and taps can come from the client.">
+<div class="inner">
+<div class="kicker g">Part A · Event data</div>
+<h1>How: <em>two places</em> to write an event</h1>
+<div class="grid g2" style="align-items:start">
+<div class="card tint-b"><h3>📱 Client side (phone / browser)</h3><p>The app writes the event <b>when the user sees or taps something</b>.</p>
+<div class="fl9"><div class="c2"><span class="k"></span><b>👆 Opens product page</b><span></span></div><div class="c2"><span class="k"></span><b>🧾 product_viewed</b><span>written by the phone</span></div></div>
+<p style="margin-top:8px"><b class="v">Good for:</b> views, taps, search, time on page.<br><b class="x">Weak:</b> offline, duplicates, can be faked.</p></div>
+<div class="card tint-g"><h3>🖥️ Server side (your backend)</h3><p>The server writes the event <b>after the real thing is confirmed</b>.</p>
+<div class="fl9"><div class="c5"><span class="k"></span><b>🏦 Payment company: "paid"</b><span></span></div><div class="c5"><span class="k"></span><b>🧾 order_paid</b><span>written by the server</span></div></div>
+<p style="margin-top:8px"><b class="v">Good for:</b> signups, orders, payments, refunds, admin actions.<br><b class="v">Why:</b> it is the truth, the phone cannot fake it.</p></div></div>
+<div class="big1" style="margin-top:12px">Money and status → <em>server</em>. Screens and taps → client.</div>
+</div></article>
+<article class="slide" data-t="One buyer&#x27;s journey as event rows" data-note="Here is one real-looking journey of one buyer on Kasuwa, our fictional marketplace, written as event rows. Read it top to bottom. Point at three things. First, before signup there is no user_id, only a device id, anon_id. After signup both are there, so we can join the early rows to the person. Second, the source column: views and taps are client, signup, order and payment are server. Third, payment_failed is saved too. Without it we would not know that one in five payments fails. The full file is events_sample.jsonl.">
+<div class="inner">
+<div class="kicker g">Part A · Event data</div>
+<h1>One buyer's journey, <em>as saved rows</em></h1>
+<table class="t9s"><tr><th>occurred_at (UTC)</th><th>event_name</th><th>user_id</th><th>anon_id</th><th>source</th><th>props</th></tr><tr><td>08:14:03</td><td><code>app_opened</code></td><td><span class="no">null</span></td><td>dev_9a3f</td><td>client</td><td>app_version 0.9.2, network 3g</td></tr><tr><td>08:14:21</td><td><code>search_submitted</code></td><td><span class="no">null</span></td><td>dev_9a3f</td><td>client</td><td>query "ankara fabric", results 24</td></tr><tr><td>08:14:40</td><td><code>product_viewed</code></td><td><span class="no">null</span></td><td>dev_9a3f</td><td>client</td><td>product p_311, ₦15,500, position 2</td></tr><tr><td>08:16:02</td><td><code>signup_completed</code></td><td>u_1042</td><td>dev_9a3f</td><td><b>server</b></td><td>method phone_otp, marketing_ok false</td></tr><tr><td>08:16:30</td><td><code>cart_item_added</code></td><td>u_1042</td><td>dev_9a3f</td><td>client</td><td>p_311 × 2</td></tr><tr><td>08:17:09</td><td><code>order_placed</code></td><td>u_1042</td><td>dev_9a3f</td><td><b>server</b></td><td>order o_88, ₦31,350</td></tr><tr><td>08:17:40</td><td><code>payment_failed</code></td><td>u_1042</td><td>dev_9a3f</td><td><b>server</b></td><td>card, insufficient_funds</td></tr><tr><td>08:19:12</td><td><code>order_paid</code></td><td>u_1042</td><td>dev_9a3f</td><td><b>server</b></td><td>bank_transfer, ₦31,350</td></tr><tr><td>+2 days 15:02</td><td><code>order_delivered</code></td><td>u_1042</td><td>—</td><td><b>server</b></td><td>hours_to_deliver 54.7, rider r_06</td></tr></table>
+<div class="grid g3" style="margin-top:10px">
+<div class="card tint-b" style="padding:10px 14px"><p><b>① anon_id → user_id</b>: early rows join to the person after signup.</p></div>
+<div class="card tint-g" style="padding:10px 14px"><p><b>② source</b>: money and status come from the server.</p></div>
+<div class="card tint-r" style="padding:10px 14px"><p><b>③ failures are rows too</b>: payment_failed tells you where money is lost.</p></div></div>
+</div></article>
+<article class="slide" data-t="Anatomy of one event row" data-note="Zoom into one row. Every event in every company has more or less these fields. event_id is a random unique id, so if the phone sends the same event twice, we keep only one. event_name says what happened, always object then action in the past tense. user_id and anon_id say who. session_id groups one visit. source and platform say where it came from. occurred_at is always UTC, convert to Lagos time only on the screen. props holds the details that differ per event. One important rule on the right: no names, phone numbers or addresses inside events. Use ids. That makes deletion much easier later.">
+<div class="inner">
+<div class="kicker g">Part A · Event data</div>
+<h1>Anatomy of <em>one event row</em></h1>
+<div class="grid" style="grid-template-columns:1.45fr 1fr;align-items:start">
+<pre class="j">{
+  <b>"event_id"</b>:    "e7f1c2a0-09",           <i>① unique → no double count</i>
+  <b>"event_name"</b>:  <u>"order_paid"</u>,          <i>② object_action, past tense</i>
+  <b>"user_id"</b>:     "u_1042",                <i>③ who (after login)</i>
+  <b>"anon_id"</b>:     "dev_9a3f",              <i>③ who (device, before login)</i>
+  <b>"session_id"</b>:  "s_501",                 <i>④ one visit</i>
+  <b>"source"</b>:      "server",                <i>⑤ client | server</i>
+  <b>"platform"</b>:    "android",               <i>⑤ android | web | admin</i>
+  <b>"occurred_at"</b>: "2026-12-02T08:19:12Z",  <i>⑥ always UTC</i>
+  <b>"props"</b>: {                              <i>⑦ details for this event</i>
+     "order_id": "o_88",
+     "method": "bank_transfer",
+     "amount_ngn": 31350
+  }
+}</pre>
+<div class="grid" style="gap:10px">
+<div class="card"><h3>Naming rules</h3><p><code>object_action</code>, past tense, lower case: <code>order_paid</code> ✔ <code>PayClick</code> ✘<br>One name = one meaning, forever. Write it in a list (tracking plan).</p></div>
+<div class="card"><h3>Money</h3><p>Whole Naira (or kobo) as numbers: <code>31350</code>, not <code>"₦31,350"</code>.</p></div>
+<div class="card tint-r"><h3>🔐 No personal data in events</h3><p>Use <code>user_id</code>, never name, phone, address or BVN in props. Then deleting a person means changing <b>one</b> table, not millions of event rows.</p></div></div></div>
+</div></article>
+<article class="slide" data-t="Where it is stored: state tables vs event table" data-note="One moment usually touches two places. The state table, for example orders, says what is true now: order o_88 is delivered. It is updated. The event table says what happened and when: placed, failed, paid, delivered. It is never updated, only appended. You need both. The admin page reads state: show me open orders. The analysis report reads events: how long from placed to paid, how many failures.">
+<div class="inner">
+<div class="kicker g">Part A · Event data</div>
+<h1>Two kinds of tables: <em>now</em> and <em>history</em></h1>
+<div class="grid g2" style="align-items:start">
+<div class="card tint-b"><h3>🗂️ State table: <code>orders</code> (what is true NOW)</h3>
+<table class="t9s"><tr><th>order_id</th><th>user_id</th><th>amount_ngn</th><th>status</th></tr><tr><td>o_88</td><td>u_1042</td><td>31,350</td><td><b>delivered</b></td></tr><tr><td>o_89</td><td>u_0977</td><td>12,000</td><td>paid</td></tr><tr><td>o_90</td><td>u_1042</td><td>8,500</td><td>placed</td></tr></table>
+<p style="margin-top:8px">Updated when status changes. Used by the <b>admin page</b>: "open orders", "orders to deliver".</p></div>
+<div class="card tint-g"><h3>🧾 Event table: <code>events</code> (what HAPPENED)</h3>
+<table class="t9s"><tr><th>occurred_at</th><th>event_name</th><th>order</th></tr><tr><td>08:17:09</td><td>order_placed</td><td>o_88</td></tr><tr><td>08:17:40</td><td>payment_failed</td><td>o_88</td></tr><tr><td>08:19:12</td><td>order_paid</td><td>o_88</td></tr><tr><td>+2d 15:02</td><td>order_delivered</td><td>o_88</td></tr></table>
+<p style="margin-top:8px">Only appended, never edited. Used by <b>reports</b>: time to pay, failure rate, funnel.</p></div></div>
+<div class="big1" style="margin-top:12px">One moment updates <em>both</em>: the order status changes, and one new history row is added.</div>
+</div></article>
+<article class="slide" data-t="From event rows to numbers" data-note="Now the link to yesterday. Every number on the dashboard is made by counting rows. Daily active users: count the different people who did anything today. Funnel: for each step, count the people who reached it. Payment failure rate: failed tries divided by all payment tries. This is why we save rows and not only totals: a new question is just a new way of counting the same rows. No new data needed.">
+<div class="inner">
+<div class="kicker g">Part A · Event data</div>
+<h1>Numbers = <em>counting the saved rows</em></h1>
+<div class="grid g3" style="align-items:start">
+<div class="card"><h3>👥 Daily active users</h3><p>Count the <b>different people</b> with any row today.</p><div class="big9" style="color:#2f8a57">412</div><p class="cap">people on 2 Dec</p></div>
+<div class="card"><h3>🔻 Checkout funnel</h3><p>For each step, count people who <b>reached it</b>.</p>
+<div style="font-size:14px;line-height:1.9">
+<div style="background:#4a7fc1;color:#fff;border-radius:6px;padding:0 8px;width:100%">product_viewed · 1,900</div>
+<div style="background:#4a7fc1;color:#fff;border-radius:6px;padding:0 8px;width:62%;margin-top:4px">cart · 520</div>
+<div style="background:#4a7fc1;color:#fff;border-radius:6px;padding:0 8px;width:46%;margin-top:4px">checkout · 260</div>
+<div style="background:#2f8a57;color:#fff;border-radius:6px;padding:0 8px;width:40%;margin-top:4px">paid · 205</div></div></div>
+<div class="card"><h3>⚠️ Payment failure rate</h3><p><b>payment_failed</b> rows ÷ all payment tries.</p><div class="big9" style="color:#c0392b">18%</div><p class="cap">of payment tries fail</p></div></div>
+<div class="card tint-y" style="margin-top:12px"><h3>So what? (Day 8 link)</h3><p>Paid 205 ÷ viewed 1,900 = <b>10.8% conversion</b>. 18% payment failure = money left on the table. A new question = <b>count the same rows in a new way</b>. That only works if you saved the rows.</p></div>
+</div></article>
+<article class="slide" data-t="In your POC: save rows at the key moments" data-note="How much of this should be in a POC? A small version. Choose the five to ten most important moments from the &quot;when&quot; table. Ask your AI to save one event row at each of those moments, in the same place your app already keeps data. Ask it to make the sample data script create event rows too, so the dashboard numbers are counted from rows, not typed by hand. When an investor asks where a number comes from, open the list of rows. That one click builds trust.">
+<div class="inner">
+<div class="kicker g">Part A · Event data</div>
+<h1>In your POC: <em>save rows at 5–10 key moments</em></h1>
+<div class="fl9"><div class="c1"><span class="k">1</span><b>🎯 Pick moments</b><span>5–10 from the "when" table: signup, order, payment, failure…</span></div><div class="c2"><span class="k">2</span><b>📝 Plan with AI</b><span><code>/plan-eng-review</code>: which events, and which dashboard number each one feeds</span></div><div class="c3"><span class="k">3</span><b>🧾 Save a row</b><span>At each moment: who · what · when · details</span></div><div class="c4"><span class="k">4</span><b>🌱 Sample data</b><span>The data script also creates realistic event rows</span></div><div class="c5"><span class="k">5</span><b>📊 Count</b><span>Dashboard numbers counted from rows · check with <code>/qa</code></span></div></div>
+<div class="grid g2" style="margin-top:14px">
+<div class="card tint-g"><h3>✅ Done when</h3><p>Every number on your admin dashboard comes from saved rows, and you can show the rows behind it.</p></div>
+<div class="card tint-y"><h3>🎤 In the demo</h3><p>"This 18% comes from these rows." Open the list of events. <b>Trust in one click.</b></p></div></div>
+</div></article>
+<article class="slide" data-t="Part B · Running it for real: personal data" data-note="Part B. Imagine your POC becomes a real service. The first legal question is personal data: any information that can point to a person, like name, phone, address, photo or location. Some data is sensitive and needs extra care: health, biometrics like a face or fingerprint, religion, and financial ids like BVN. Totals that cannot point to anyone are not personal data. For every field, ask three questions: why do I need it, is it required or optional, and until when do I keep it.">
+<div class="inner">
+<div class="kicker" style="color:#b0383b">Part B · Personal data</div>
+<h1>If it can point to a person, <em>it is personal data</em></h1>
+<div class="grid g3" style="align-items:start">
+<div class="card"><h3>Personal data</h3><p>Name · phone · email · address · photo · location · date of birth</p></div>
+<div class="card tint-r"><h3>Sensitive: extra care</h3><p>Health · face / fingerprint · religion · children's data · <b>BVN, NIN, bank account</b></p></div>
+<div class="card tint-g"><h3>Not personal</h3><p>Totals that cannot point to anyone: "412 active users on 2 Dec"</p></div></div>
+<h2>Three questions for every field</h2>
+<div class="fl9"><div class="c1"><span class="k">1</span><b>Why do I need it?</b><span>Which purpose?</span></div><div class="c2"><span class="k">2</span><b>Required or optional?</b><span>Can the service work without it?</span></div><div class="c6"><span class="k">3</span><b>Until when?</b><span>Keep period, then delete</span></div></div>
+</div></article>
+<article class="slide" data-t="Required vs optional fields" data-note="Here is the signup of Kasuwa, field by field. The rule: collect only what the service really needs. Required means the service cannot work without it: phone for login, name and address for delivery. Optional means it makes the service better, but the user can say no and still use it: email, birthday, marketing messages. And some things you should not collect at all for this service, for example BVN for a fabric shop.">
+<div class="inner">
+<div class="kicker" style="color:#b0383b">Part B · Personal data</div>
+<h1>Required vs optional: <em>collect the minimum</em></h1>
+<table class="t9"><tr><th>Field (Kasuwa buyer)</th><th>Type</th><th>Why we need it</th></tr><tr><td>Phone number</td><td><span class="req">REQUIRED</span></td><td>Login, delivery calls</td></tr><tr><td>Full name</td><td><span class="req">REQUIRED</span></td><td>Delivery, receipt</td></tr><tr><td>Delivery address</td><td><span class="req">REQUIRED</span> (when ordering)</td><td>Deliver the order</td></tr><tr><td>Email</td><td><span class="opt">OPTIONAL</span></td><td>E-receipts</td></tr><tr><td>Birthday</td><td><span class="opt">OPTIONAL</span></td><td>Birthday discount</td></tr><tr><td>Marketing SMS / WhatsApp</td><td><span class="opt">OPTIONAL</span></td><td>Promotions (separate tick box)</td></tr><tr><td>BVN / NIN</td><td><span class="no">DON'T</span></td><td>Not needed to buy fabric</td></tr></table>
+<div class="grid g2" style="margin-top:12px">
+<div class="card tint-g"><h3>Required</h3><p>The service <b>cannot work</b> without it.</p></div>
+<div class="card tint-b"><h3>Optional</h3><p>The user can say no and <b>still use the service</b>. Never block signup.</p></div></div>
+</div></article>
+<article class="slide" data-t="What platforms usually collect" data-note="Different kinds of services need different data. Use this table to check your own product. Marketplaces need delivery data. Fintech and savings apps like the Ajo examples need identity checks, KYC, because the Central Bank rules require it: BVN or NIN, and more as limits go up. Ride and logistics apps need location, but only during the trip. Health apps touch sensitive data, so they need explicit consent and the strongest security. Edtech for young people touches children&#x27;s data, which in Nigeria means under 18 and needs parent consent. Find your row and ask: what am I collecting that is not in the required column?">
+<div class="inner">
+<div class="kicker" style="color:#b0383b">Part B · Personal data</div>
+<h1>What platforms <em>usually</em> collect</h1>
+<table class="t9s"><tr><th>Platform type</th><th>Required (typical)</th><th>Optional (typical)</th><th>Watch out</th></tr><tr><td>🛒 Marketplace / e-commerce</td><td>Phone, name, delivery address, order + payment records</td><td>Email, birthday, wishlist, marketing opt-in</td><td>Seller payout bank details = financial data</td></tr><tr><td>💸 Fintech / savings (Ajo, wallet)</td><td>Phone, name, date of birth, <b>BVN or NIN</b> (KYC), bank account, transactions</td><td>Email, photo, address proof for higher limits</td><td>CBN KYC tiers · AML record keeping · sensitive</td></tr><tr><td>🛵 Ride / logistics</td><td>Phone, name, pickup + drop-off, <b>live location during the trip</b></td><td>Saved places, email</td><td>Location only while in use; rider licence + photo</td></tr><tr><td>🏥 Health / clinic booking</td><td>Phone, name, appointment, date of birth</td><td>Symptoms, history, insurance</td><td><b>Sensitive</b>: explicit consent, strict access</td></tr><tr><td>🎓 Edtech / learning</td><td>Name, email or phone, course progress</td><td>School, age group, photo</td><td>Under 18 = <b>parent consent</b></td></tr><tr><td>🌾 Agritech / farmer services</td><td>Phone, name, LGA / village, crop</td><td>Farm GPS, farm size, photos</td><td>Low literacy: explain by voice / local language</td></tr><tr><td>💬 Community / social</td><td>Phone or email, display name</td><td>Photo, bio, contacts upload</td><td>Contacts = other people's data</td></tr></table>
+</div></article>
+<article class="slide" data-t="What you must tell users" data-note="People must know what you do with their data before you collect it. That is the privacy notice: short and in plain language. It answers six simple questions on the left. On the right is how it looks at signup: agreeing to the terms is one box, marketing is a separate box, and both start unticked. Consent must be a real choice, and the user can take it back at any time.">
+<div class="inner">
+<div class="kicker" style="color:#b0383b">Part B · Personal data</div>
+<h1>What users must be told: <em>the privacy notice</em></h1>
+<div class="vsplit" style="grid-template-columns:minmax(0,1fr) 300px">
+<div class="card"><h3>A privacy notice answers, in plain language</h3><ol style="margin:0;padding-left:22px">
+<li>Who are you, and how can I contact you?</li>
+<li>What data do you collect, and why?</li>
+<li>Who do you share it with?</li>
+<li>How long do you keep it?</li>
+<li>What can I do? (see, correct, delete, stop marketing)</li>
+<li>Where can I complain?</li></ol>
+<div class="card tint-y" style="margin-top:10px;padding:10px 14px"><p><b>Consent = a real choice</b>: boxes start unticked, marketing is separate, and the user can take it back anytime.</p></div></div>
+<div class="phone"><h4>Create account</h4><div class="in">Phone number *</div><div class="in">Full name *</div><div class="in">Email (optional)</div>
+<div class="cb"><i></i><span>I agree to the <u>Terms</u> and have read the <u>Privacy Notice</u> *</span></div>
+<div class="cb"><i></i><span>Send me offers by SMS / WhatsApp (optional)</span></div>
+<div class="btn">Create account</div><p class="cap" style="text-align:center">Both boxes start <b>unticked</b></p></div></div>
+</div></article>
+<article class="slide" data-t="Laws to watch" data-note="The main law in Nigeria is the Nigeria Data Protection Act 2023, enforced by the Nigeria Data Protection Commission, the NDPC. In 2025 the NDPC published a directive, called GAID, that explains how to apply the Act. If you serve users in Europe, the GDPR applies too, and it is a good model. Fintech apps also follow Central Bank rules. The five main duties are on the slide. This is not legal advice: before a real launch, check with a lawyer.">
+<div class="inner">
+<div class="kicker" style="color:#b0383b">Part B · Personal data</div>
+<h1>Laws to watch</h1>
+<div class="grid g3" style="align-items:start">
+<div class="card tint-g"><h3>🇳🇬 NDPA 2023</h3><p><b>Nigeria Data Protection Act</b>, enforced by the <b>NDPC</b>. GAID 2025 explains how to apply it.</p></div>
+<div class="card tint-b"><h3>🇪🇺 GDPR</h3><p>If you serve people in Europe. A good model to copy.</p></div>
+<div class="card tint-y"><h3>🏦 Sector rules</h3><p>Fintech: <b>Central Bank (CBN)</b> rules for identity checks (BVN / NIN).</p></div></div>
+<h2>Five main duties</h2>
+<div class="grid g5" style="gap:10px">
+<div class="card" style="padding:12px"><h3 style="font-size:16px">🎯 Have a reason</h3><p style="font-size:14px">Each field has a clear purpose.</p></div>
+<div class="card" style="padding:12px"><h3 style="font-size:16px">✂️ Collect less</h3><p style="font-size:14px">Only what you need, only as long as needed.</p></div>
+<div class="card" style="padding:12px"><h3 style="font-size:16px">📢 Tell users</h3><p style="font-size:14px">Privacy notice, real consent.</p></div>
+<div class="card" style="padding:12px"><h3 style="font-size:16px">🔒 Keep it safe</h3><p style="font-size:14px">Report a serious leak to the NDPC within <b>72 hours</b>.</p></div>
+<div class="card" style="padding:12px"><h3 style="font-size:16px">🧹 Delete on time</h3><p style="font-size:14px">And when the user asks.</p></div></div>
+<p class="note" style="margin-top:10px">Penalties can reach 2% of yearly revenue. Not legal advice: check with a lawyer before a real launch.</p>
+</div></article>
+<article class="slide" data-t="Retention: how long do we keep what?" data-note="Before you can delete, decide how long to keep each kind of data. Read the example. Profile data: until the account is closed, plus one year, for disputes and refunds. Order records: longer, because accounting law needs them, but the name and address are removed. Usage events: about a year, then made anonymous. The numbers are examples; a lawyer decides the real ones. The point: every kind of data has an end date and an action at the end.">
+<div class="inner">
+<div class="kicker" style="color:#b0383b">Part B · Personal data</div>
+<h1>Every kind of data <em>has an end date</em></h1>
+<table class="t9"><tr><th>Data</th><th>Keep for (example)</th><th>At the end</th></tr><tr><td>Profile (phone, name, email, address)</td><td>While active + <b>1 year after closing the account</b></td><td><b>Delete</b></td></tr><tr><td>Orders + payments</td><td>Years, for accounting law</td><td>Keep the amount, <b>remove the person</b></td></tr><tr><td>Usage events</td><td>About 1 year</td><td><b>Make anonymous</b>, keep the counts</td></tr></table>
+<p class="note" style="margin-top:10px">Example numbers for teaching. Write your real periods in the privacy notice.</p>
+</div></article>
+<article class="slide" data-t="Deletion as a system" data-note="Deletion is not a person clicking delete in the database. It is a system. Step one, the user closes the account: the account is marked as closed with the date, hidden at once, and marketing stops. Step two, the data waits, one year in our example, only for disputes and refunds. Step three, every night at 2 AM an automatic job, a batch, runs. It finds people who closed their account more than one year ago. Step four, it deletes their name, phone, email and address, and replaces their id in old orders with an anonymous id, so the revenue numbers still add up. Step five, it writes a deletion log, so you can prove it happened.">
+<div class="inner">
+<div class="kicker" style="color:#b0383b">Part B · Personal data</div>
+<h1>Deletion is <em>a system</em>, not a button</h1>
+<div class="fl9"><div class="c1"><span class="k">DAY 0</span><b>🚪 User closes account</b><span>Marked "closed" with the date · hidden at once · marketing stops</span></div><div class="c3"><span class="k">DAY 1–365</span><b>⏳ Wait</b><span>Kept only for disputes and refunds</span></div><div class="c2"><span class="k">EVERY NIGHT 02:00</span><b>🤖 Batch runs</b><span>Finds accounts closed more than 1 year ago</span></div><div class="c6"><span class="k">DELETE</span><b>🧹 Delete + anonymise</b><span>Name, phone, email, address deleted · orders kept without the person</span></div><div class="c5"><span class="k">PROOF</span><b>📜 Deletion log</b><span>Who, when, how many rows · no personal data</span></div></div>
+<div class="grid g3" style="margin-top:12px">
+<div class="card tint-g"><h3>Why keep orders?</h3><p>Revenue must still add up for tax. We remove <b>who</b>, keep <b>how much</b>.</p></div>
+<div class="card tint-y"><h3>Why every night?</h3><p>Nobody is kept longer than promised. Small batches, on time.</p></div>
+<div class="card tint-r"><h3>Why a log?</h3><p>If someone asks "did you delete me?", the log is your proof.</p></div></div>
+</div></article>
+<article class="slide" data-t="The batch in action: one night" data-note="Here is one night of the batch, on a small fake example. Before: four users. Ada is active. Musa closed his account in November 2025, more than a year ago. Tunde closed in June 2026, less than a year ago. Ngozi closed exactly one year ago. The batch runs at 2 AM on 3 December 2026. After: Musa and Ngozi have no name and no phone any more, their status is purged. Ada and Tunde are untouched. Musa&#x27;s old order is still there with its amount, but now belongs to an anonymous id. The run writes a log line, and every morning the admin checks the last run said ok.">
+<div class="inner">
+<div class="kicker" style="color:#b0383b">Part B · Personal data</div>
+<h1>The batch in action: <em>one night</em></h1>
+<div class="grid g2" style="align-items:start">
+<div class="card"><h3>Before · 3 Dec 2026, 01:59</h3><table class="t9s"><tr><th>User</th><th>Name</th><th>Phone</th><th>Status</th><th>Closed on</th></tr><tr><td>u_1001</td><td>Ada Okafor</td><td>0803…001</td><td>active</td><td>—</td></tr><tr><td>u_1002</td><td>Musa Bello</td><td>0803…002</td><td>closed</td><td>20 Nov 2025</td></tr><tr><td>u_1003</td><td>Tunde Ade</td><td>0803…003</td><td>closed</td><td>1 Jun 2026</td></tr><tr><td>u_1004</td><td>Ngozi Eze</td><td>0803…004</td><td>closed</td><td>2 Dec 2025</td></tr></table></div>
+<div class="card tint-g"><h3>After · 02:00 batch</h3><table class="t9s"><tr><th>User</th><th>Name</th><th>Phone</th><th>Status</th><th>Why</th></tr><tr><td>u_1001</td><td>Ada Okafor</td><td>0803…001</td><td>active</td><td>still a user</td></tr><tr><td>u_1002</td><td><span class="no">deleted</span></td><td><span class="no">deleted</span></td><td><b>purged</b></td><td>&gt; 1 year</td></tr><tr><td>u_1003</td><td>Tunde Ade</td><td>0803…003</td><td>closed</td><td>&lt; 1 year, wait</td></tr><tr><td>u_1004</td><td><span class="no">deleted</span></td><td><span class="no">deleted</span></td><td><b>purged</b></td><td>1 year today</td></tr></table></div></div>
+<div class="grid g2" style="margin-top:12px;align-items:start">
+<div class="card tint-b"><h3>Old order of Musa</h3><p>Order o_11 · ₦31,350 · <b>still counted</b> in revenue<br>Owner: anon_2a83 · Address: <span class="no">deleted</span></p></div>
+<div><pre class="term"><b>deletion log</b> · 3 Dec 2026 02:00
+run: purge-20261203   status: <u>ok</u>
+due: 2   purged: 2   (u_1002, u_1004)</pre><p class="cap">Every morning the admin checks: last run <b>ok</b>? If not, fix it today.</p></div></div>
+</div></article>
+<article class="slide" data-t="Part C · Metrics, explained" data-note="Part C. Yesterday some of you said the numbers went too fast. So today we go slowly, one by one. First the map. Every metric answers one of five questions, and that question is its purpose. Are people coming? That is acquisition. Do they get the value? Activation. Do they come back? Retention and engagement. Do we make money, and is each customer worth more than it costs? Revenue and unit economics. Does it work well and safely? Quality, operations and risk. When you see a number, first ask: which of these five questions does it answer?">
+<div class="inner">
+<div class="kicker g">Part C · Metrics</div>
+<h1>Every metric answers <em>one question</em></h1>
+<div class="fl9"><div class="c2"><span class="k">ACQUISITION</span><b>🚪 Are people coming?</b><span>Visitors, signups, CAC</span></div><div class="c1"><span class="k">ACTIVATION</span><b>💡 Do they get the value?</b><span>First order, activation rate</span></div><div class="c5"><span class="k">RETENTION</span><b>🔁 Do they come back?</b><span>DAU/MAU, D7/D30, churn</span></div><div class="c3"><span class="k">MONEY</span><b>💰 Do we earn, per customer?</b><span>GMV, revenue, AOV, LTV</span></div><div class="c6"><span class="k">HEALTH</span><b>🩺 Does it work, safely?</b><span>Failures, delivery time, complaints, fraud</span></div></div>
+<div class="grid g3" style="margin-top:14px">
+<div class="card"><h3>Same as AARRR</h3><p>Acquisition · Activation · Retention · Referral · Revenue (Day 2). Plus <b>health</b>: what investors check before trusting the rest.</p></div>
+<div class="card tint-y"><h3>North Star metric</h3><p>The <b>one</b> number that best shows users get value and you earn. Kasuwa: <b>completed orders per week</b>.</p></div>
+<div class="card tint-g"><h3>How to read the next slides</h3><p>Each card: <b>name</b> · <b>formula</b> · what it means · <span style="color:#1d6b49">▶ how to use it</span>.</p></div></div>
+</div></article>
+<article class="slide" data-t="Metrics 1 · Acquisition and activation" data-note="Go through each card. Visitors and signups say how many arrive. Signup conversion says how good your first screen is. Activation rate is the most underrated number: what share of new signups do the key action, for Kasuwa the first paid order, within seven days. If it is low, people arrive but do not get the value. CAC, customer acquisition cost, is marketing spend divided by new paying customers, and it is the cost side of every investor conversation. Channel mix tells you where good users come from. For each card, read the arrow line: that is what you do with it.">
+<div class="inner">
+<div class="kicker g">Part C · Metrics</div>
+<h1>Acquisition + activation: <em>are they coming, do they get it?</em></h1>
+<div class="grid g3">
+<div class="mdef b"><h4>Visitors / installs</h4><span class="f">people who opened the app</span><p>How many people arrive in a period.</p><p class="u">▶ Check marketing actually brings people.</p></div><div class="mdef b"><h4>Signups</h4><span class="f">accounts created</span><p>People who created an account.</p><p class="u">▶ Base for every later rate.</p></div><div class="mdef b"><h4>Signup conversion</h4><span class="f">signups ÷ visitors</span><p>How convincing the first screens are. Kasuwa: 520 ÷ 4,100 = 12.7%.</p><p class="u">▶ Low → simplify signup, fewer required fields.</p></div><div class="mdef g"><h4>Activation rate</h4><span class="f">new users with 1st order in 7 days ÷ new users</span><p>Share of new users who reach the core value.</p><p class="u">▶ Low → fix onboarding, first-order discount, help.</p></div><div class="mdef g"><h4>Time to first value</h4><span class="f">days from signup to first paid order</span><p>How long until the user gets the value.</p><p class="u">▶ Shorter is better; find the slow step.</p></div><div class="mdef y"><h4>CAC (acquisition cost)</h4><span class="f">marketing spend ÷ new paying customers</span><p>What one new customer costs. ₦120,000 ÷ 150 = ₦800.</p><p class="u">▶ Compare with LTV; cut channels with high CAC.</p></div><div class="mdef y"><h4>Channel mix</h4><span class="f">new users split by where they came from</span><p>Where users come from: WhatsApp, Instagram, agents, referral.</p><p class="u">▶ Put money where CAC is low and retention high.</p></div><div class="mdef p"><h4>Referral rate (K)</h4><span class="f">invites sent × invite conversion</span><p>How many new users each user brings.</p><p class="u">▶ K > 0.3 means real word-of-mouth growth.</p></div><div class="mdef r"><h4>Signup drop-off step</h4><span class="f">people at each signup screen</span><p>Which screen loses people (OTP? address?).</p><p class="u">▶ Fix the single worst step first.</p></div></div>
+</div></article>
+<article class="slide" data-t="Metrics 2 · Retention and engagement" data-note="Retention is the number investors trust most, because you cannot fake it with marketing. DAU and MAU are daily and monthly active users. Divide them and you get stickiness: 20% means the average user comes six days a month. D1, D7, D30 retention: of the people who joined on a day, how many are active 1, 7 and 30 days later. Read them as a cohort table: rows are join month, columns are months later. If the curve flattens, you have a core of loyal users: that is product-market fit. Churn is the opposite: share who stop. Repeat purchase rate is retention for shops.">
+<div class="inner">
+<div class="kicker g">Part C · Metrics</div>
+<h1>Retention + engagement: <em>do they come back?</em></h1>
+<div class="grid g2" style="align-items:start">
+<div class="grid g2" style="gap:10px">
+<div class="mdef g"><h4>DAU / MAU</h4><span class="f">different active people per day / month</span><p>How many use it. "Active" = did a key action, not only opened.</p><p class="u">▶ Trend up = growing usage.</p></div><div class="mdef g"><h4>Stickiness</h4><span class="f">DAU ÷ MAU</span><p>20% ≈ the average user comes 6 days a month.</p><p class="u">▶ Daily-use apps aim higher; shops lower is normal.</p></div><div class="mdef g"><h4>D1 / D7 / D30 retention</h4><span class="f">cohort active on day N ÷ cohort size</span><p>Of people who joined on day 0, how many came back.</p><p class="u">▶ Compare cohorts after each change.</p></div><div class="mdef r"><h4>Churn rate</h4><span class="f">users lost in month ÷ users at start</span><p>Share who stop. Opposite of retention.</p><p class="u">▶ Interview churned users; fix the top reason.</p></div><div class="mdef y"><h4>Repeat purchase rate</h4><span class="f">buyers with 2+ orders ÷ all buyers</span><p>Shop version of retention.</p><p class="u">▶ Low → reminders, reorder button, loyalty.</p></div><div class="mdef p"><h4>Frequency</h4><span class="f">orders (or sessions) per active user</span><p>How often active users use it.</p><p class="u">▶ Raise with habits: weekly contribution, reminders.</p></div></div>
+<div class="card"><h3>Cohort table: read it like this</h3>
+<table class="t9s"><tr><th>Joined</th><th>Users</th><th>Month 1</th><th>Month 2</th><th>Month 3</th></tr><tr><td>Sep</td><td>300</td><td>42%</td><td>31%</td><td><b>28%</b></td></tr><tr><td>Oct</td><td>520</td><td>45%</td><td><b>34%</b></td><td></td></tr><tr><td>Nov</td><td>610</td><td><b>51%</b></td><td></td><td></td></tr></table>
+<p style="margin-top:8px;font-size:15px">Read <b>across</b>: the curve flattens at ~28% → a loyal core exists (good sign of product-market fit).<br>Read <b>down</b>: newer cohorts retain better (42% → 51%) → your upgrades worked.</p></div></div>
+</div></article>
+<article class="slide" data-t="Metrics 3 · Money and unit economics" data-note="Now money, which connects to yesterday&#x27;s chain. GMV is the total value of goods sold through the platform: it is not your revenue. Your revenue is GMV times the take rate, the commission. AOV is the average order value. ARPU is revenue per active user. Contribution margin per order is what you keep after the variable costs of that order: payment fee, SMS, delivery subsidy. LTV is how much one customer brings over their whole life, and LTV divided by CAC is the classic investor ratio: above 3 is healthy. Payback is how many months to earn back CAC. Burn and runway say how long the money lasts.">
+<div class="inner">
+<div class="kicker g">Part C · Metrics</div>
+<h1>Money + unit economics: <em>do we earn, per customer?</em></h1>
+<div class="grid g4" style="gap:10px">
+<div class="mdef y"><h4>GMV</h4><span class="f">total value of completed orders</span><p>Value of goods sold through you. Kasuwa Nov: 217 × ₦31,350 = ₦6.8M.</p><p class="u">▶ Shows market size you move. NOT your revenue.</p></div><div class="mdef y"><h4>Take rate</h4><span class="f">net revenue ÷ GMV</span><p>Your share. Kasuwa: 8% commission.</p><p class="u">▶ Too high → sellers leave; too low → no business.</p></div><div class="mdef y"><h4>Net revenue</h4><span class="f">GMV × take rate − refunds</span><p>Money that is really yours. ₦544k.</p><p class="u">▶ The top of the P&amp;L chain (Day 8).</p></div><div class="mdef y"><h4>AOV</h4><span class="f">GMV ÷ completed orders</span><p>Average order size. ₦31,350.</p><p class="u">▶ Raise with bundles, free delivery threshold.</p></div><div class="mdef b"><h4>ARPU</h4><span class="f">revenue ÷ active users</span><p>Revenue per active user per month.</p><p class="u">▶ Compare segments: city, channel.</p></div><div class="mdef g"><h4>Contribution margin / order</h4><span class="f">revenue/order − variable cost/order</span><p>What one order leaves after its own costs. Kasuwa ≈ ₦2,000.</p><p class="u">▶ Must be &gt; 0 before you scale ads.</p></div><div class="mdef g"><h4>LTV</h4><span class="f">ARPU × gross margin × avg months active</span><p>What one customer brings over their life.</p><p class="u">▶ Sets the max you can pay to get a customer.</p></div><div class="mdef g"><h4>LTV ÷ CAC</h4><span class="f">LTV ÷ CAC</span><p>Value vs cost of a customer. Healthy ≥ 3.</p><p class="u">▶ Investors' favourite single ratio.</p></div><div class="mdef p"><h4>CAC payback</h4><span class="f">CAC ÷ monthly margin per customer</span><p>Months to earn back the acquisition cost.</p><p class="u">▶ Under 12 months is good for startups.</p></div><div class="mdef r"><h4>Burn rate</h4><span class="f">monthly cash out − cash in</span><p>How fast you spend money.</p><p class="u">▶ Watch every month.</p></div><div class="mdef r"><h4>Runway</h4><span class="f">cash in bank ÷ burn</span><p>Months until money runs out.</p><p class="u">▶ Raise money with 6+ months left.</p></div><div class="mdef b"><h4>Break-even orders</h4><span class="f">fixed costs ÷ margin per order</span><p>Orders per month to stop losing money. Kasuwa ≈ 200.</p><p class="u">▶ The target line on the dashboard.</p></div></div>
+</div></article>
+<article class="slide" data-t="Essential metrics by service type" data-note="Different services need different first numbers. Find your product type in this table. The North Star is the one number that shows value. Then three to four must-haves. For a marketplace: completed orders, buyers and sellers both active, take rate. For fintech savings like Ajo: total contributions saved, on-time payment rate, default rate, because risk is the business. For subscriptions: MRR and churn. For logistics: deliveries, on-time rate and cost per delivery. In your demo, show your North Star plus your must-haves. Do not show twenty numbers.">
+<div class="inner">
+<div class="kicker g">Part C · Metrics</div>
+<h1>Essential metrics <em>by service type</em></h1>
+<table class="t9s"><tr><th>Service type</th><th>⭐ North Star</th><th>Must-have metrics</th><th>Why these</th></tr><tr><td>🛒 Marketplace (Kasuwa)</td><td>Completed orders / week</td><td>GMV · take rate · active buyers <b>and</b> sellers · repeat purchase · fulfilment time</td><td>Two sides must both grow; revenue = GMV × take</td></tr><tr><td>💸 Savings / fintech (Ajo)</td><td>Contributions saved (₦) / month</td><td>Active savers · on-time payment rate · <b>default rate</b> · avg balance · fee revenue</td><td>Trust + risk are the business</td></tr><tr><td>🔁 Subscription / SaaS</td><td>Paying accounts active weekly</td><td><b>MRR</b> · churn · ARPU · trial→paid · LTV/CAC</td><td>Revenue repeats only if they stay</td></tr><tr><td>🛵 Logistics / delivery</td><td>Successful deliveries / week</td><td>On-time % · cost per delivery · rider utilisation · failed deliveries</td><td>Margin is thin; cost and speed decide</td></tr><tr><td>🎓 Edtech</td><td>Weekly active learners</td><td>Lesson completion · D30 retention · paid conversion · outcomes (scores, jobs)</td><td>Value = learning that is finished</td></tr><tr><td>🌾 Agritech</td><td>Farmers transacting / month</td><td>Volume (kg / ₦) · repeat seasons · price gain vs market · input loan repayment</td><td>Seasons, not days; repayment = trust</td></tr><tr><td>💬 Community / content</td><td>Weekly active members</td><td>Posts/replies per member · D7 retention · creator share · reports per 1,000</td><td>Engagement first, then money</td></tr></table>
+<div class="big1" style="margin-top:10px">In a demo: <em>1 North Star + 3–4 must-haves</em>. Not twenty numbers.</div>
+</div></article>
+<article class="slide" data-t="Supplementary metrics, grouped by purpose" data-note="Beyond the must-haves, there are supplementary metrics. Do not track them all. Pick them by purpose, when you have a specific question. Diagnose a drop: funnel step conversion and segment splits. Quality and trust: refund rate, complaint rate, NPS, ratings. Operations and cost: cost per order, support tickets per 100 orders, infra cost per active user. Risk: payment failure, fraud, default. Investor story: month-over-month growth, revenue retention by cohort, gross margin. Each one comes with a question it answers; if you do not have that question, you do not need the metric yet.">
+<div class="inner">
+<div class="kicker g">Part C · Metrics</div>
+<h1>Supplementary metrics: <em>pick by purpose</em></h1>
+<div class="grid g5" style="gap:10px;align-items:start">
+<div class="card tint-b" style="padding:12px"><h3 style="font-size:16px">🔍 Diagnose a drop</h3><p style="font-size:13.5px"><b>Funnel step conversion</b>: which step lost people<br><b>Segment split</b>: by city, channel, device, new vs returning<br><b>Search with no result</b>: demand you don't serve</p><p style="font-size:13px;color:#1d6b49">▶ "Why did orders fall this week?"</p></div>
+<div class="card tint-g" style="padding:12px"><h3 style="font-size:16px">⭐ Quality + trust</h3><p style="font-size:13.5px"><b>Refund / return rate</b><br><b>Complaint rate</b> per 100 orders<br><b>Rating</b> (avg + % 1-star)<br><b>NPS</b>: % promoters − % detractors</p><p style="font-size:13px;color:#1d6b49">▶ "Are users happy enough to come back and tell friends?"</p></div>
+<div class="card tint-y" style="padding:12px"><h3 style="font-size:16px">⚙️ Operations + cost</h3><p style="font-size:13.5px"><b>Cost per order</b> (payment, SMS, delivery)<br><b>Tickets per 100 orders</b><br><b>Time to resolve</b><br><b>Infra cost per active user</b></p><p style="font-size:13px;color:#1d6b49">▶ "Does each new order cost us less as we grow?"</p></div>
+<div class="card tint-r" style="padding:12px"><h3 style="font-size:16px">🛡️ Risk</h3><p style="font-size:13.5px"><b>Payment failure rate</b><br><b>Fraud / chargeback rate</b><br><b>Default rate</b> (loans, Ajo)<br><b>Uptime + error rate</b></p><p style="font-size:13px;color:#1d6b49">▶ "Where could we suddenly lose money or trust?"</p></div>
+<div class="card tint-p" style="padding:12px"><h3 style="font-size:16px">📈 Investor story</h3><p style="font-size:13.5px"><b>MoM growth</b> of North Star<br><b>Revenue retention</b> by cohort<br><b>Gross margin %</b><br><b>Burn multiple</b>: burn ÷ new revenue</p><p style="font-size:13px;color:#1d6b49">▶ "Is this growing efficiently enough to fund?"</p></div></div>
+<div class="card" style="margin-top:12px"><p><b>Rule:</b> add a supplementary metric only when you have <b>the question it answers</b>. No question → no metric (yet). Full list with formulas: <span class="fileref">METRICS_DICTIONARY.md</span></p></div>
+</div></article>
+<article class="slide" data-t="How to use a metric: number → question → action" data-note="A number alone does nothing. Use it in three steps. Read: what changed, compared to what. Ask why: split by segment until the change is in one place. Act: one small change, then measure again. Example: D7 retention fell from 32% to 21%. Split by channel: WhatsApp users are still at 33%, but users from a new Instagram ad are at 9%. The ad brought people who were not the target. Action: change the ad targeting, and measure the next cohort. This is the same loop as the upgrade rounds: score, find the weakest, fix, check.">
+<div class="inner">
+<div class="kicker g">Part C · Metrics</div>
+<h1>Use a metric: <em>number → why → action</em></h1>
+<div class="qa">
+<div class="card tint-b"><h3>1 · Read</h3><p>What changed, against what?</p><div class="big9" style="color:#c0392b">D7 32% → 21%</div><p class="cap">Week of 23 Nov vs previous 4 weeks</p></div>
+<div class="card tint-y"><h3>2 · Ask why (split)</h3><table class="t9s"><tr><th>Channel</th><th>New users</th><th>D7</th></tr><tr><td>WhatsApp groups</td><td>180</td><td>33%</td></tr><tr><td>Agents</td><td>90</td><td>30%</td></tr><tr><td><b>Instagram ad (new)</b></td><td><b>310</b></td><td><b style="color:#c0392b">9%</b></td></tr></table><p class="cap">The drop is in one place: the new ad.</p></div>
+<div class="card tint-g"><h3>3 · Act, then measure</h3><p>Ad brought people outside the target. Change targeting to Lagos traders 25–45, keep budget.</p><p><b>Check next cohort's D7.</b> Log it in DECISION_LOG.</p></div></div>
+<div class="grid g3" style="margin-top:14px">
+<div class="card tint-r"><h3>⚠️ Vanity metrics</h3><p>Total downloads, page views: always go up, never tell you what to do. Prefer rates and cohorts.</p></div>
+<div class="card tint-r"><h3>⚠️ Averages hide</h3><p>AOV ₦31k can be many ₦5k orders + few ₦300k orders. Look at the split.</p></div>
+<div class="card tint-r"><h3>⚠️ Definitions drift</h3><p>Write "active = paid or contributed in 30 days" once, use it everywhere.</p></div></div>
+</div></article>
+<article class="slide" data-t="References" data-note="Sources for the trainer. The NDPC site has the Act and the GAID directive. Use the DLA Piper summary for a quick overview of Nigerian rules in English. The GDPR text is the reference. For metrics, the links are classic introductions to cohorts, North Star and unit economics. Tell students: laws change, so always check the official site before a real launch.">
+<div class="inner">
+<div class="kicker">References</div>
+<h1>References <em>and sample files</em></h1>
+<div class="grid g2" style="align-items:start">
+<div class="card"><h3>Personal data law</h3><p>
+• Nigeria Data Protection Commission (Act, GAID 2025, guidance): <a href="https://ndpc.gov.ng" target="_blank" rel="noopener">ndpc.gov.ng</a><br>
+• NDP Act GAID 2025 (PDF): <a href="https://ndpc.gov.ng/wp-content/uploads/2025/07/NDP-ACT-GAID-2025-MARCH-20TH.pdf" target="_blank" rel="noopener">ndpc.gov.ng/…/NDP-ACT-GAID-2025</a><br>
+• DLA Piper, Data protection in Nigeria (overview): <a href="https://www.dlapiperdataprotection.com/?c=NG&amp;t=law" target="_blank" rel="noopener">dlapiperdataprotection.com</a><br>
+• GDPR full text: <a href="https://gdpr-info.eu" target="_blank" rel="noopener">gdpr-info.eu</a></p>
+<p class="note">Not legal advice. Laws and directives change: check the official site before launch.</p></div>
+<div class="card"><h3>Metrics + event data</h3><p>
+• Amplitude, North Star Playbook: <a href="https://amplitude.com/books/north-star" target="_blank" rel="noopener">amplitude.com/books/north-star</a><br>
+• Andreessen Horowitz, 16 startup metrics: <a href="https://a16z.com/16-startup-metrics/" target="_blank" rel="noopener">a16z.com/16-startup-metrics</a><br>
+• Segment, Tracking plan / event naming: <a href="https://segment.com/docs/protocols/tracking-plan/best-practices/" target="_blank" rel="noopener">segment.com/docs/protocols</a></p>
+<h3 style="margin-top:12px">Sample files (lessons/day9/samples)</h3><p><span class="fileref">events_sample.jsonl</span> <span class="fileref">schema.sql</span> <span class="fileref">purge_withdrawn_users.py</span> <span class="fileref">demo_purge.py</span> <span class="fileref">PRIVACY_NOTICE_template.md</span> <span class="fileref">DATA_MAP_template.md</span> <span class="fileref">METRICS_DICTIONARY.md</span></p></div></div>
+</div></article>
           </div>
           <div class="slide-controls">
             <button class="slide-nav-btn" id="prevSlide" type="button" aria-label="이전 슬라이드"><i class="fa-solid fa-chevron-left"></i></button>
-            <div class="slide-progress-wrap"><span class="slide-counter" id="slideCounter">1 / 7</span><div class="slide-progress"><span id="slideProgress"></span></div></div>
+            <div class="slide-progress-wrap"><span class="slide-counter" id="slideCounter">1 / 27</span><div class="slide-progress"><span id="slideProgress"></span></div></div>
             <div class="slide-tools"><button class="slide-nav-btn" id="notesToggle" type="button" aria-label="강의 노트 보기" aria-pressed="false" title="강의 노트 (N)"><i class="fa-regular fa-comment-dots"></i></button><button class="slide-nav-btn fullscreen-btn" id="fullscreenSlide" type="button" aria-label="슬라이드 전체 화면"><i class="fa-solid fa-expand"></i></button><button class="slide-nav-btn" id="nextSlide" type="button" aria-label="다음 슬라이드"><i class="fa-solid fa-chevron-right"></i></button></div>
           </div>
           <div class="slide-notes" id="slideNotes"><strong>LECTURE NOTE</strong><span id="slideNoteText"></span></div>
+        </div>
+        <!-- Slide Deck Action / Download Bar -->
+        <div class="slide-download-bar" style="margin-top: 20px; display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 16px;">
+          <!-- Card 1: Day9 Slides PDF -->
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px; background: var(--surface); border: 1px solid var(--line); border-radius: 16px; padding: 18px 20px; box-shadow: var(--shadow);">
+            <div style="display: flex; align-items: center; gap: 12px;">
+              <div style="width: 44px; height: 44px; border-radius: 12px; background: rgba(197,34,31,0.12); color: #C5221F; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0;">
+                <i class="fa-solid fa-file-pdf"></i>
+              </div>
+              <div>
+                <div style="font-weight: 800; font-size: 1.02rem; color: var(--ink); margin-bottom: 2px;">Day 9 발표 슬라이드 PDF</div>
+                <div style="font-size: 0.88rem; color: var(--muted);"><span class="desc">Day9_Slides.pdf (Demo day and data you can trust · 총 27 슬라이드) · PDF 2.1 MB</span></div>
+              </div>
+            </div>
+            <div>
+              <a href="day9/Day9_Slides.pdf" download="Day9_Slides.pdf" target="_blank" class="btn btn-primary" style="display: inline-flex; align-items: center; gap: 8px; padding: 10px 18px; border-radius: 12px; font-weight: 700; text-decoration: none; background: #C5221F; border-color: #C5221F;">
+                <i class="fa-solid fa-download"></i> 슬라이드 다운로드 (.pdf)
+              </a>
+            </div>
+          </div>
         </div>
       </div>
     </section>
@@ -826,11 +1550,84 @@ Must는 최대 3개로 제한하고, 각각
       try { var session=JSON.parse(store("currentUserSession")||"null"); if(session&&Number(session.expiresAt||0)>Date.now()){ var user=JSON.parse(session.value||"{}"); if(user.name)document.getElementById("profileName").textContent=user.name; if(user.studentId||user.id)document.getElementById("profileId").textContent=user.studentId||user.id; if(user.avatar)document.getElementById("profileAvatar").textContent=user.avatar; } } catch(error) {}
 
       // Slides
-      var slides=Array.from(document.querySelectorAll(".slide")); var idx=0; var counter=document.getElementById("slideCounter"); var progress=document.getElementById("slideProgress"); var prev=document.getElementById("prevSlide"); var next=document.getElementById("nextSlide"); var notes=document.getElementById("slideNotes"); var noteText=document.getElementById("slideNoteText"); var notesBtn=document.getElementById("notesToggle");
-      function showSlide(v){ idx=Math.max(0,Math.min(slides.length-1,v)); slides.forEach(function(s,i){s.classList.toggle("active",i===idx);}); counter.textContent=(idx+1)+" / "+slides.length; progress.style.width=((idx+1)/slides.length*100)+"%"; prev.disabled=idx===0; next.disabled=idx===slides.length-1; noteText.textContent=slides[idx].dataset.note||""; }
-      function toggleNotes(){ var o=notes.classList.toggle("open"); notesBtn.classList.toggle("on",o); notesBtn.setAttribute("aria-pressed",String(o)); }
-      prev.addEventListener("click",function(){showSlide(idx-1);}); next.addEventListener("click",function(){showSlide(idx+1);}); notesBtn.addEventListener("click",toggleNotes);
-      document.getElementById("fullscreenSlide").addEventListener("click",function(){ var deck=document.getElementById("slideDeck"); if(!document.fullscreenElement&&deck.requestFullscreen)deck.requestFullscreen(); else if(document.exitFullscreen)document.exitFullscreen(); });
+      var slides = Array.from(document.querySelectorAll("#slideDeck .slide"));
+      var idx = 0;
+      var counter = document.getElementById("slideCounter");
+      var progress = document.getElementById("slideProgress");
+      var prev = document.getElementById("prevSlide");
+      var next = document.getElementById("nextSlide");
+      var notes = document.getElementById("slideNotes");
+      var noteText = document.getElementById("slideNoteText");
+      var notesBtn = document.getElementById("notesToggle");
+      window.fitOne = fitOne;
+      function fitOne(sl){
+        return fitRaw(sl);
+      }
+      function fitRaw(targetSl){
+        var inn = targetSl.querySelector('.inner');
+        if(!inn) return;
+        var lo = 0.4, hi = Math.max(0.6, Math.min(targetSl.clientWidth / 1000, 2.2));
+        inn.style.zoom = hi;
+        if(targetSl.scrollHeight <= targetSl.clientHeight + 2) return;
+        for(var k = 0; k < 14; k++){
+          var mid = (lo + hi) / 2;
+          inn.style.zoom = mid;
+          if(targetSl.scrollHeight <= targetSl.clientHeight + 2) lo = mid; else hi = mid;
+        }
+        inn.style.zoom = lo;
+      }
+      function showSlide(v){
+        idx = Math.max(0, Math.min(slides.length - 1, v));
+        slides.forEach(function(s, i){
+          s.classList.toggle("active", i === idx);
+          if(i === idx) s.scrollTop = 0;
+        });
+        counter.textContent = (idx + 1) + " / " + slides.length;
+        progress.style.width = ((idx + 1) / slides.length * 100) + "%";
+        prev.disabled = (idx === 0);
+        next.disabled = (idx === slides.length - 1);
+        noteText.textContent = slides[idx].dataset.note || "이 슬라이드에는 노트가 없습니다.";
+        fitOne(slides[idx]);
+      }
+      function toggleNotes(){
+        var o = notes.classList.toggle("open");
+        notesBtn.classList.toggle("on", o);
+        notesBtn.setAttribute("aria-pressed", String(o));
+      }
+      prev.addEventListener("click", function(){ showSlide(idx - 1); });
+      next.addEventListener("click", function(){ showSlide(idx + 1); });
+      notesBtn.addEventListener("click", toggleNotes);
+      document.getElementById("fullscreenSlide").addEventListener("click", function(){
+        var deck = document.getElementById("slideDeck");
+        if(!document.fullscreenElement && deck.requestFullscreen) deck.requestFullscreen();
+        else if(document.exitFullscreen) document.exitFullscreen();
+      });
+      addEventListener("resize", function(){ if(slides[idx]) fitOne(slides[idx]); });
+      document.addEventListener("fullscreenchange", function(){ setTimeout(function(){ if(slides[idx]) fitOne(slides[idx]); }, 60); });
+      if(document.fonts && document.fonts.ready) document.fonts.ready.then(function(){ if(slides[idx]) fitOne(slides[idx]); });
+      document.querySelectorAll("#slideDeck img").forEach(function(im){
+        im.addEventListener("load", function(){ if(slides[idx]) fitOne(slides[idx]); });
+        im.addEventListener("error", function(){ if(slides[idx]) fitOne(slides[idx]); });
+      });
+      // Timer buttons inside slides
+      document.querySelectorAll("#slideDeck .timer").forEach(function(t){
+        var total = (+t.dataset.min) * 60, left = total, h = null, out = t.querySelector("span");
+        function fmt(s){ return String(Math.floor(s / 60)).padStart(2, "0") + ":" + String(s % 60).padStart(2, "0"); }
+        t.title = "Click: start / pause · Double-click: reset";
+        t.addEventListener("click", function(){
+          if(h){ clearInterval(h); h = null; t.classList.remove("run"); t.firstChild.textContent = "▶ "; return; }
+          if(left <= 0) return;
+          t.classList.add("run"); t.firstChild.textContent = "❚❚ ";
+          h = setInterval(function(){
+            left--; if(out) out.textContent = fmt(left);
+            if(left <= 0){ clearInterval(h); h = null; t.classList.remove("run"); t.classList.add("done"); }
+          }, 1000);
+        });
+        t.addEventListener("dblclick", function(){
+          clearInterval(h); h = null; left = total; if(out) out.textContent = fmt(left);
+          t.classList.remove("run", "done"); t.firstChild.textContent = "▶ ";
+        });
+      });
       showSlide(0);
 
       // Checklist
@@ -839,7 +1636,7 @@ Must는 최대 3개로 제한하고, 각각
       checks.forEach(function(c){ c.checked=store("lmsCheck-"+c.dataset.check)==="1"; c.addEventListener("change",function(){ store("lmsCheck-"+c.dataset.check,c.checked?"1":"0"); syncChecks(); }); }); syncChecks();
 
       // Copy
-      document.querySelectorAll("[data-copy]").forEach(function(btn){ btn.addEventListener("click",function(){ var text=document.getElementById(btn.dataset.copy).textContent; var done=function(){ btn.textContent="복사됨"; setTimeout(function(){btn.textContent="복사";},1400); }; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,function(){}); } }); });
+      document.querySelectorAll("[data-copy]:not(.copy)").forEach(function(btn){ btn.addEventListener("click",function(){ var text=document.getElementById(btn.dataset.copy).textContent; var done=function(){ btn.textContent="복사됨"; setTimeout(function(){btn.textContent="복사";},1400); }; if(navigator.clipboard&&navigator.clipboard.writeText){ navigator.clipboard.writeText(text).then(done,function(){}); } }); });
 
       // Videos
       var video=document.getElementById("videoPlayer"); var items=Array.from(document.querySelectorAll(".playlist-item"));
@@ -910,5 +1707,20 @@ Must는 최대 3개로 제한하고, 각각
     })();
   </script>
   <script src="shared/header-auth.js?v=20261118-project-logout"></script>
+<script id="day9-slides-interactive">
+(function(){
+document.querySelectorAll('#slideDeck .slide').forEach(function(sl){
+  sl.querySelectorAll('.tabs .tb').forEach(function(b){b.addEventListener('click',function(){
+    var k=b.dataset.tab;sl.querySelectorAll('.tabs .tb').forEach(function(x){x.classList.toggle('on',x===b);});
+    sl.querySelectorAll('.tp').forEach(function(p){p.classList.toggle('on',p.dataset.panel===k);});
+    if(window.fitOne)window.fitOne(sl);});});});
+document.querySelectorAll('#slideDeck .copy').forEach(function(b){b.addEventListener('click',function(e){e.stopPropagation();
+  var t=document.getElementById(b.dataset.copy).textContent;
+  var done=function(){b.textContent='Copied';b.classList.add('ok');setTimeout(function(){b.textContent='Copy';b.classList.remove('ok');},1500);};
+  var fb=function(){var a=document.createElement('textarea');a.value=t;a.setAttribute('readonly','');a.style.position='fixed';a.style.top='0';a.style.opacity='0';document.body.appendChild(a);a.focus();a.select();var ok=false;try{ok=document.execCommand('copy');}catch(x){}document.body.removeChild(a);if(ok){done();}else{var el=document.getElementById(b.dataset.copy),r=document.createRange();r.selectNodeContents(el);var s=window.getSelection();s.removeAllRanges();s.addRange(r);b.textContent='Ctrl+C';setTimeout(function(){b.textContent='Copy';},2500);}};try{if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(done,fb);}else{fb();}}catch(err){fb();}
+});});
+document.querySelectorAll('#slideDeck .chk').forEach(function(c){c.addEventListener('click',function(){c.classList.toggle('on');});});
+})();
+</script>
 </body>
 </html>
