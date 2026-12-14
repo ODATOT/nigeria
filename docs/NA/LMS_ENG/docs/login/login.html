@@ -148,6 +148,53 @@
       color: var(--text-desc);
     }
 
+    /* Guest Login Button */
+    .guest-login-container {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .guest-login-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 24px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(59, 130, 246, 0.18));
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      border-radius: 999px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), 0 0 12px rgba(6, 182, 212, 0.15);
+      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .guest-login-btn:hover {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.32), rgba(59, 130, 246, 0.32));
+      border-color: rgba(6, 182, 212, 0.8);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(6, 182, 212, 0.35);
+    }
+
+    .guest-login-btn .guest-arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .guest-login-btn:hover .guest-arrow {
+      transform: translateX(4px);
+    }
+
+    .guest-login-btn:focus-visible {
+      outline: 2px solid var(--secondary-color);
+      outline-offset: 3px;
+    }
+
     /* Search Bar */
     .search-container {
       width: 100%;
@@ -406,6 +453,13 @@
     <a href="../index.html" class="brand-logo">ACE AI Startup Bootcamp</a>
     <h1>Verify Your Identity</h1>
     <p>Please click on your participant profile card to safely log in to your workspace.</p>
+    <div class="guest-login-container">
+      <button type="button" class="guest-login-btn" onclick="loginAsGuest()" aria-label="Guest Login">
+        <span aria-hidden="true">👤</span>
+        <span>Guest Login</span>
+        <span class="guest-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
   </div>
 
   <!-- Search Panel -->
@@ -673,6 +727,47 @@
       cancelTimer3 = setTimeout(() => {
         window.location.href = '../index.html';
       }, 2300);
+    }
+
+    // Guest login flow
+    function loginAsGuest() {
+      cancelAuth();
+      authOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+
+      authTitle.textContent = 'Signing in as Guest...';
+      authStatus.textContent = 'User: Guest | GUEST';
+
+      const userData = JSON.stringify({
+        id: 'GUEST',
+        studentId: 'GUEST',
+        name: 'Guest',
+        email: 'guest@bootcamp.ng',
+        avatar: '👤',
+        startup: 'Guest',
+        team: 'Guest',
+        track: 'guest',
+        isGuest: true
+      });
+
+      const expiryHours = 10;
+      const d = new Date();
+      d.setTime(d.getTime() + (expiryHours * 60 * 60 * 1000));
+      document.cookie = "currentUser=" + encodeURIComponent(userData) + "; expires=" + d.toUTCString() + "; path=/; SameSite=Lax";
+
+      localStorage.setItem('currentUserSession', JSON.stringify({
+        value: userData,
+        expiresAt: Date.now() + (expiryHours * 60 * 60 * 1000)
+      }));
+
+      cancelTimer1 = setTimeout(() => {
+        authTitle.textContent = 'Access Granted!';
+        authStatus.textContent = 'Welcome, Guest. Redirecting...';
+      }, 250);
+
+      cancelTimer2 = setTimeout(() => {
+        window.location.href = '../index.html';
+      }, 750);
     }
 
     // Cancel dynamic login flow

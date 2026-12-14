@@ -38,10 +38,6 @@
       if (isLoginPage) {
         if (loggedInUser) {
           window.location.href = '../index.html';
-        } else {
-          var m = window.location.pathname.match(/^(.*\/NA\/)LMS\//);
-          var targetLogin = m ? (m[1] + 'LMS2/docs/login/login.html') : '../../LMS2/docs/login/login.html';
-          window.location.replace(targetLogin);
         }
       } else {
         if (!loggedInUser) {
@@ -159,6 +155,53 @@
     .brand-section p {
       font-size: 0.95rem;
       color: var(--text-desc);
+    }
+
+    /* Guest Login Button */
+    .guest-login-container {
+      margin-top: 20px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .guest-login-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 11px 24px;
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.16), rgba(59, 130, 246, 0.18));
+      border: 1px solid rgba(6, 182, 212, 0.45);
+      border-radius: 999px;
+      color: #ffffff;
+      font-family: inherit;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.35), 0 0 12px rgba(6, 182, 212, 0.15);
+      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .guest-login-btn:hover {
+      background: linear-gradient(135deg, rgba(6, 182, 212, 0.32), rgba(59, 130, 246, 0.32));
+      border-color: rgba(6, 182, 212, 0.8);
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45), 0 0 18px rgba(6, 182, 212, 0.35);
+    }
+
+    .guest-login-btn .guest-arrow {
+      transition: transform 0.2s ease;
+    }
+
+    .guest-login-btn:hover .guest-arrow {
+      transform: translateX(4px);
+    }
+
+    .guest-login-btn:focus-visible {
+      outline: 2px solid var(--secondary-color);
+      outline-offset: 3px;
     }
 
     /* Search Bar */
@@ -419,6 +462,13 @@
     <a href="../index.html" class="brand-logo">ACE AI Startup Bootcamp</a>
     <h1>Verify Your Identity</h1>
     <p>보유하신 참가자 프로필 카드를 클릭하여 안전하게 워크스페이스에 로그인해 주세요.</p>
+    <div class="guest-login-container">
+      <button type="button" class="guest-login-btn" onclick="loginAsGuest()" aria-label="게스트 로그인">
+        <span aria-hidden="true">👤</span>
+        <span>게스트 로그인</span>
+        <span class="guest-arrow" aria-hidden="true">→</span>
+      </button>
+    </div>
   </div>
 
   <!-- Search Panel -->
@@ -686,6 +736,47 @@
       cancelTimer3 = setTimeout(() => {
         window.location.href = '../index.html';
       }, 2300);
+    }
+
+    // Guest login flow
+    function loginAsGuest() {
+      cancelAuth();
+      authOverlay.classList.add('active');
+      document.body.style.overflow = 'hidden';
+
+      authTitle.textContent = '게스트 로그인 중...';
+      authStatus.textContent = 'User: 게스트 | GUEST';
+
+      const userData = JSON.stringify({
+        id: 'GUEST',
+        studentId: 'GUEST',
+        name: '게스트',
+        email: 'guest@bootcamp.ng',
+        avatar: '👤',
+        startup: 'Guest',
+        team: 'Guest',
+        track: 'guest',
+        isGuest: true
+      });
+
+      const expiryHours = 10;
+      const d = new Date();
+      d.setTime(d.getTime() + (expiryHours * 60 * 60 * 1000));
+      document.cookie = "currentUser=" + encodeURIComponent(userData) + "; expires=" + d.toUTCString() + "; path=/; SameSite=Lax";
+
+      localStorage.setItem('currentUserSession', JSON.stringify({
+        value: userData,
+        expiresAt: Date.now() + (expiryHours * 60 * 60 * 1000)
+      }));
+
+      cancelTimer1 = setTimeout(() => {
+        authTitle.textContent = '게스트로 로그인되었습니다.';
+        authStatus.textContent = '게스트님, 환영합니다. 이동 중...';
+      }, 250);
+
+      cancelTimer2 = setTimeout(() => {
+        window.location.href = '../index.html';
+      }, 750);
     }
 
     // Cancel dynamic login flow
