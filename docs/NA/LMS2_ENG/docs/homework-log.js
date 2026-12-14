@@ -1,7 +1,6 @@
 (function () {
   "use strict";
 
-  var APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx4kGWSG4D41ZpElazYgGKkY4V7AbnkBRir8uKRhYNGneAM6xxJKxpJJPdbU2GfDtwz/exec";
   var PAGE_NAMES = {
     "homework_week1.html": "Week 1 individual homework",
     "homework_week2.html": "Week 2 individual homework",
@@ -94,41 +93,7 @@
   function logHomeworkClick(card) {
     var user = requireValidLoginSession();
     if (!user) return;
-
-    var studentId = user && String(user.studentId || user.id || "").trim();
-
-    var mission = getMission(card);
-    if (!mission.id || !mission.title) {
-      console.warn("Couldn't find the homework ID or title, so the log wasn't sent.");
-      return;
-    }
-
-    var body = new URLSearchParams({
-      action: "homeworkClick",
-      studentId: studentId,
-      homeworkPage: pageName(),
-      missionId: mission.id,
-      missionTitle: mission.title,
-      eventId: makeEventId(),
-      sessionId: getSessionId(),
-      clientTimestamp: new Date().toISOString(),
-      pagePath: window.location.pathname,
-      userAgent: navigator.userAgent
-    });
-
-    fetch(APP_SCRIPT_URL, {
-      method: "POST",
-      body: body,
-      redirect: "follow",
-      keepalive: true
-    }).then(function (response) {
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      return response.json();
-    }).then(function (result) {
-      if (!result.ok) throw new Error(result.error || "Failed to record homework click");
-    }).catch(function (error) {
-      console.error("Failed to send homework click log:", error);
-    });
+    // Homework click logging API disabled after course completion.
   }
 
   document.addEventListener("click", function (event) {

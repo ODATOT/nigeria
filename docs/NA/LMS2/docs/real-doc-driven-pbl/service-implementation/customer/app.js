@@ -8,8 +8,6 @@
   'use strict';
 
   const SESSION_KEY = 'SANDWICH_CUSTOMER_SESSION_V1';
-  const ORDER_API_URL =
-    'https://script.google.com/macros/s/AKfycbwnBPBoFAOMYkNAATlV2jKi1dMhVTbpuevMiWkamOZGJvqZt5_PqCNPyNdn5ZYWtdVbmw/exec';
 
   const SCREEN_TITLES = {
     START: '주문 시작',
@@ -711,31 +709,12 @@
   }
 
   async function saveOrderToSheet(orderSequence) {
-    const response = await fetch(ORDER_API_URL, {
-      method: 'POST',
-      headers: {
-        // text/plain을 사용하면 Apps Script 호출 시 CORS 사전 요청을 피할 수 있습니다.
-        'Content-Type': 'text/plain;charset=utf-8'
-      },
-      body: JSON.stringify({
-        order_number: orderSequence,
-        bill_state: '결제완료',
-        order_type: session.orderType === 'DINE_IN' ? '매장' : '포장',
-        // 현재 화면에서 제공하는 결제 수단은 카드 및 카드 기반 간편결제입니다.
-        bill_type: '카드'
-      })
-    });
-
-    if (!response.ok) {
-      throw new Error(`주문 API 응답 오류 (${response.status})`);
-    }
-
-    const result = await response.json();
-    if (!result || !result.ok) {
-      throw new Error((result && result.message) || '주문 저장에 실패했습니다.');
-    }
-
-    return result.data;
+    // 서비스 종료로 인해 외부 주문 API 호출을 비활성화하고 로컬에서 즉시 성공 처리합니다.
+    return {
+      idx: orderSequence,
+      order_number: orderSequence,
+      order_date: new Date().toISOString()
+    };
   }
 
   async function finalizeOrderCreation() {

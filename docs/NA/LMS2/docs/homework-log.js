@@ -1,7 +1,6 @@
 (function () {
   "use strict";
 
-  var APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbx4kGWSG4D41ZpElazYgGKkY4V7AbnkBRir8uKRhYNGneAM6xxJKxpJJPdbU2GfDtwz/exec";
   var PAGE_NAMES = {
     "homework_week1.html": "1주차 개인 과제",
     "homework_week2.html": "2주차 개인 과제",
@@ -94,41 +93,7 @@
   function logHomeworkClick(card) {
     var user = requireValidLoginSession();
     if (!user) return;
-
-    var studentId = user && String(user.studentId || user.id || "").trim();
-
-    var mission = getMission(card);
-    if (!mission.id || !mission.title) {
-      console.warn("과제 ID 또는 제목을 찾지 못해 로그를 전송하지 않았습니다.");
-      return;
-    }
-
-    var body = new URLSearchParams({
-      action: "homeworkClick",
-      studentId: studentId,
-      homeworkPage: pageName(),
-      missionId: mission.id,
-      missionTitle: mission.title,
-      eventId: makeEventId(),
-      sessionId: getSessionId(),
-      clientTimestamp: new Date().toISOString(),
-      pagePath: window.location.pathname,
-      userAgent: navigator.userAgent
-    });
-
-    fetch(APP_SCRIPT_URL, {
-      method: "POST",
-      body: body,
-      redirect: "follow",
-      keepalive: true
-    }).then(function (response) {
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      return response.json();
-    }).then(function (result) {
-      if (!result.ok) throw new Error(result.error || "과제 클릭 기록 실패");
-    }).catch(function (error) {
-      console.error("과제 클릭 로그 전송 실패:", error);
-    });
+    // 서비스 종료로 인해 과제 클릭 로그 API 호출을 비활성화했습니다.
   }
 
   document.addEventListener("click", function (event) {

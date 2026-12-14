@@ -1,6 +1,5 @@
 (function () {
   "use strict";
-  var API_URL = "https://script.google.com/macros/s/AKfycbx4kGWSG4D41ZpElazYgGKkY4V7AbnkBRir8uKRhYNGneAM6xxJKxpJJPdbU2GfDtwz/exec";
   var pathname = window.location.pathname;
   var day1 = /\/day1\/day1-ai-codex\.html$/.test(pathname);
   var lab = /\/shared\/learning-lab\.html$/.test(pathname);
@@ -69,27 +68,7 @@
       window.location.replace("../login/login.html");
       return;
     }
-    var now = new Date();
-    if (excluded(now)) return;
-    var sessionId = "";
-    try {
-      sessionId = sessionStorage.getItem("lmsLoginSessionId") || eventId("session_");
-      sessionStorage.setItem("lmsLoginSessionId", sessionId);
-    } catch (error) { /* Logging must not block navigation if sessionStorage fails. */ }
-    fetch(API_URL, {
-      method: "POST", redirect: "follow", keepalive: true,
-      body: new URLSearchParams({
-        action: "preLearningClick", studentId: studentId, day: String(page.day),
-        missionId: id, missionTitle: page.title,
-        eventId: eventId("pre_learning_"), sessionId: sessionId,
-        clientTimestamp: now.toISOString(), pagePath: pathname + window.location.search + (day1 ? '#task=' + page.number : ''), userAgent: navigator.userAgent
-      })
-    }).then(function (response) {
-      if (!response.ok) throw new Error("HTTP " + response.status);
-      return response.json();
-    }).then(function (result) {
-      if (!result.ok) throw new Error(result.error || "Failed to save pre-learning record");
-    }).catch(function (error) { console.error("Failed to send pre-learning page log:", error); });
+    // Pre-learning logging API disabled after course completion.
   }
 
   function init() {

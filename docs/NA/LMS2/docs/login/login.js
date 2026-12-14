@@ -1,7 +1,6 @@
 (function () {
   "use strict";
 
-  var APP_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbwPNW10w782cWrajXBFC4f7X1vhC_Qf_gLIWWgnCvPoc0khX9WUKkjpt6grzBcqGqbs/exec";
   var SESSION_HOURS = 10;
   var students = [
     { studentId: "AI-TOT-001", name: "Neksummi Hammadu Matthias", team: "Nekslove Web Solutions", avatar: "👨🏽‍💻", photo: "profile-photos/AI-TOT-001.jpg" },
@@ -22,6 +21,7 @@
   ];
   var isAuthenticating = false;
   var activeRequestController = null;
+  var redirectTimerId = null;
 
   var cardsGrid = document.getElementById("cardsGrid");
   var searchBar = document.getElementById("searchBar");
@@ -130,46 +130,13 @@
     });
   }
 
-  async function requestLogin(student) {
-    activeRequestController = new AbortController();
-    var timeoutId = window.setTimeout(function () {
-      activeRequestController.abort();
-    }, 12000);
-
-    var userAgent = navigator.userAgent || "";
-    var deviceType = /Mobi|Android|iPhone|iPad|iPod/i.test(userAgent) ? "Mobile/Tablet" : "Desktop";
-    var body = new URLSearchParams({
+  function requestLogin(student) {
+    // 서비스 종료로 인해 로그인 기록 API 호출을 비활성화하고 즉시 성공(true) 처리합니다.
+    return Promise.resolve({
       studentId: student.studentId,
-      eventId: makeId("login"),
-      sessionId: getSessionId(),
-      clientTimestamp: new Date().toISOString(),
-      pagePath: window.location.pathname,
-      deviceType: deviceType,
-      userAgent: userAgent,
-      platform: navigator.userAgentData && navigator.userAgentData.platform ? navigator.userAgentData.platform : (navigator.platform || ""),
-      language: navigator.language || "",
-      timeZone: Intl.DateTimeFormat().resolvedOptions().timeZone || "",
-      screenResolution: window.screen ? window.screen.width + "x" + window.screen.height : "",
-      deviceMemory: navigator.deviceMemory == null ? "" : String(navigator.deviceMemory),
-      hardwareConcurrency: navigator.hardwareConcurrency == null ? "" : String(navigator.hardwareConcurrency)
+      name: student.name,
+      team: student.team || ""
     });
-
-    try {
-      var response = await fetch(APP_SCRIPT_URL, {
-        method: "POST",
-        body: body,
-        redirect: "follow",
-        signal: activeRequestController.signal
-      });
-      if (!response.ok) throw new Error("HTTP " + response.status);
-
-      var result = await response.json();
-      if (!result.ok) throw new Error(result.error || "로그인 기록에 실패했습니다.");
-      return result.student;
-    } finally {
-      window.clearTimeout(timeoutId);
-      activeRequestController = null;
-    }
   }
 
   function saveUserSession(student) {
@@ -178,7 +145,8 @@
       studentId: student.studentId,
       name: student.name,
       team: student.team,
-      avatar: student.avatar
+      avatar: student.avatar,
+      isGuest: Boolean(student.isGuest)
     });
 
     var expiresAt = Date.now() + (SESSION_HOURS * 60 * 60 * 1000);
@@ -188,6 +156,12 @@
       value: userData,
       expiresAt: expiresAt
     }));
+  }
+
+  function clearUserSession() {
+    document.cookie = "currentUser=; Path=/; Expires=Thu, 01 Jan 1970 00:00:01 GMT; SameSite=Lax";
+    localStorage.removeItem("currentUserSession");
+    localStorage.removeItem("currentUser");
   }
 
   async function startAuth(student) {
@@ -211,9 +185,10 @@
 
       authTitle.textContent = "로그인되었습니다.";
       authStatus.textContent = sessionStudent.name + "님, 환영합니다.";
-      window.setTimeout(function () {
+      redirectTimerId = window.setTimeout(function () {
+        redirectTimerId = null;
         window.location.href = "../index.html";
-      }, 700);
+      }, 500);
     } catch (error) {
       if (error.name === "AbortError") {
         authTitle.textContent = "요청 시간이 초과되었습니다.";
@@ -228,6 +203,11 @@
 
   function cancelAuth() {
     if (activeRequestController) activeRequestController.abort();
+    if (redirectTimerId) {
+      window.clearTimeout(redirectTimerId);
+      redirectTimerId = null;
+      clearUserSession();
+    }
     isAuthenticating = false;
     authOverlay.classList.remove("active");
     document.body.style.overflow = "";
@@ -247,7 +227,35 @@
     startAuth(operator);
   }
 
+  function loginAsGuest() {
+    if (isAuthenticating) return;
+    isAuthenticating = true;
+    var guest = {
+      studentId: "GUEST",
+      name: "게스트",
+      team: "Guest",
+      avatar: "👤",
+      isGuest: true
+    };
+    authOverlay.classList.add("active");
+    document.body.style.overflow = "hidden";
+    authTitle.textContent = "게스트 로그인 중...";
+    authStatus.textContent = guest.name + " · " + guest.studentId;
+
+    saveUserSession(guest);
+
+    redirectTimerId = window.setTimeout(function () {
+      authTitle.textContent = "게스트로 로그인되었습니다.";
+      authStatus.textContent = guest.name + "님, 환영합니다.";
+      redirectTimerId = window.setTimeout(function () {
+        redirectTimerId = null;
+        window.location.href = "../index.html";
+      }, 450);
+    }, 250);
+  }
+
   window.cancelAuth = cancelAuth;
   window.loginAsOperator = loginAsOperator;
+  window.loginAsGuest = loginAsGuest;
   renderCards();
 })();

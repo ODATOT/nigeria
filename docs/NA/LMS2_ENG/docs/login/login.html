@@ -209,11 +209,74 @@ document.addEventListener('click',later,true);document.addEventListener('keyup',
       line-height: 1.6;
     }
 
-    /* Operator Login Button */
+    /* Operator & Guest Login Buttons */
     .operator-login-container {
       margin-top: 20px;
       display: flex;
       justify-content: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .guest-login-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 22px;
+      background: linear-gradient(135deg, rgba(39,118,91,0.16), rgba(43,92,166,0.12));
+      border: 1px solid rgba(39,118,91,0.45);
+      border-radius: 999px;
+      color: #243B35;
+      font-size: 0.92rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      cursor: pointer;
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      box-shadow: 0 4px 18px rgba(36,59,53,0.063), inset 0 0 12px rgba(36,59,53,0.017);
+      transition: all 0.25s cubic-bezier(0.25, 0.8, 0.25, 1);
+    }
+
+    .guest-login-btn .guest-icon {
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: rgba(39,118,91,0.24);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 0.82rem;
+      color: #27765B;
+      transition: all 0.2s ease;
+    }
+
+    .guest-login-btn .guest-arrow {
+      font-size: 0.8rem;
+      color: #27765B;
+      transition: transform 0.2s ease, color 0.2s ease;
+    }
+
+    .guest-login-btn:hover {
+      background: linear-gradient(135deg, rgba(39,118,91,0.3), rgba(43,92,166,0.22));
+      border-color: rgba(39,118,91,0.75);
+      color: #243B35;
+      transform: translateY(-2px);
+      box-shadow: 0 8px 24px rgba(36,59,53,0.122), 0 0 16px rgba(39,118,91,0.14);
+    }
+
+    .guest-login-btn:hover .guest-arrow {
+      transform: translateX(4px);
+      color: #243B35;
+    }
+
+    .guest-login-btn:hover .guest-icon {
+      background: rgba(39,118,91,0.45);
+      color: #FFFFFF;
+    }
+
+    .guest-login-btn:focus-visible {
+      outline: 2px solid rgba(39,118,91,0.6);
+      outline-offset: 3px;
     }
 
     .operator-login-btn {
@@ -636,6 +699,11 @@ document.addEventListener('click',later,true);document.addEventListener('keyup',
           <span class="operator-label">Edunity Lab Staff Login</span>
           <i class="fa-solid fa-arrow-right operator-arrow"></i>
         </button>
+        <button type="button" class="guest-login-btn" onclick="loginAsGuest()" aria-label="Guest Login">
+          <span class="guest-icon"><i class="fa-solid fa-user-check"></i></span>
+          <span class="guest-label">Guest Login</span>
+          <i class="fa-solid fa-arrow-right guest-arrow"></i>
+        </button>
       </div>
       <div style="margin-top: 14px;">
         <a href="../notice.html" style="display: inline-flex; align-items: center; gap: 8px; padding: 8px 18px; border-radius: 999px; background: rgba(43,92,166,0.132); border: 1px solid rgba(43,92,166,0.35); color: #2B5CA6; font-size: 0.86rem; font-weight: 600; text-decoration: none; transition: all 0.2s ease;">
@@ -665,7 +733,7 @@ document.addEventListener('click',later,true);document.addEventListener('keyup',
     <button class="cancel-btn" onclick="cancelAuth()">Cancel sign-in</button>
   </div>
 
-  <script src="login.js?v=20261127-profile-photos"></script>
+  <script src="login.js?v=20261211-guest-login"></script>
   <footer class="site-footer">
     <div style="max-width: 1200px; margin: 0 auto;">
       <div style="margin-bottom: 6px; word-break: keep-all;">

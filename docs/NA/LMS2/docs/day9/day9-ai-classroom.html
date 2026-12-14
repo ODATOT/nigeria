@@ -1400,35 +1400,8 @@ document.addEventListener('click',later,true);document.addEventListener('keyup',
     }
 
         async function callGeminiAPI(userMessage, currentHistory) {
-      const formattedHistory = currentHistory.map(msg => ({
-        role: msg.role === "model" ? "model" : "user",
-        text: msg.text
-      }));
-
-      const backendApiUrl = "https://labs.edunlab.kr/chatbot/api/chat";
-
-      try {
-        const response = await fetch(backendApiUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            userMessage: userMessage,
-            currentHistory: formattedHistory,
-            day: 9,
-            lang: "ko"
-          })
-        });
-
-        const data = await response.json();
-        if (!response.ok) {
-          throw new Error(data.message || `서버 오류 (${response.status})`);
-        }
-
-        return data.text || "답변을 생성하지 못했습니다.";
-      } catch (error) {
-        console.error("AI Tutor Server Error:", error);
-        throw new Error(error.message || "AI 챗봇 서버 연결에 실패했습니다. 네트워크 상태를 확인해 주세요.");
-      }
+      // 서비스 종료로 인해 AI 튜터 서버 API 호출을 비활성화했습니다.
+      return "교육 과정이 종료되어 실시간 AI 튜터 API 연동이 비활성화되었습니다. 좌측 학습 자료와 안내 가이드를 참고해 주세요.";
     }
 
     let isSending = false;

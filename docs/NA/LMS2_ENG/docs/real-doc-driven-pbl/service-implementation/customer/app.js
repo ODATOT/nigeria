@@ -8,8 +8,6 @@
   'use strict';
 
   const SESSION_KEY = 'SANDWICH_CUSTOMER_SESSION_V1_EN';
-  const ORDER_API_URL =
-    'https://script.google.com/macros/s/AKfycbwnBPBoFAOMYkNAATlV2jKi1dMhVTbpuevMiWkamOZGJvqZt5_PqCNPyNdn5ZYWtdVbmw/exec';
 
   const SCREEN_TITLES = {
     START: 'Start order',
@@ -711,31 +709,12 @@
   }
 
   async function saveOrderToSheet(orderSequence) {
-    const response = await fetch(ORDER_API_URL, {
-      method: 'POST',
-      headers: {
-        // text/plain을 사용하면 Apps Script 호출 시 CORS 사전 요청을 피할 수 있습니다.
-        'Content-Type': 'text/plain;charset=utf-8'
-      },
-      body: JSON.stringify({
-        order_number: orderSequence,
-        bill_state: 'Paid',
-        order_type: session.orderType === 'DINE_IN' ? 'Dine-in' : 'Takeaway',
-        // 현재 화면에서 제공하는 결제 수단은 카드 및 카드 기반 간편결제입니다.
-        bill_type: 'Card'
-      })
-    });
-
-    if (!response.ok) {
-      throw new Error(`Order API response error (${response.status})`);
-    }
-
-    const result = await response.json();
-    if (!result || !result.ok) {
-      throw new Error((result && result.message) || 'Failed to save the order.');
-    }
-
-    return result.data;
+    // Order API disabled after course completion; immediately succeed locally.
+    return {
+      idx: orderSequence,
+      order_number: orderSequence,
+      order_date: new Date().toISOString()
+    };
   }
 
   async function finalizeOrderCreation() {

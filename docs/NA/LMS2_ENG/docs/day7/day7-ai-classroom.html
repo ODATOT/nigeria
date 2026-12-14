@@ -1407,35 +1407,8 @@ document.addEventListener('click',later,true);document.addEventListener('keyup',
     }
 
         async function callGeminiAPI(userMessage, currentHistory) {
-      const formattedHistory = currentHistory.map(msg => ({
-        role: msg.role === "model" ? "model" : "user",
-        text: msg.text
-      }));
-
-      const backendApiUrl = "https://labs.edunlab.kr/chatbot/api/chat";
-
-      try {
-        const response = await fetch(backendApiUrl, {
-          method: "POST",
-          headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({
-            userMessage: userMessage,
-            currentHistory: formattedHistory,
-            day: 7,
-            lang: "ko"
-          })
-        });
-
-        const data = await response.json();
-        if (!response.ok) {
-          throw new Error(data.message || `Server error (${response.status})`);
-        }
-
-        return data.text || "Couldn't generate an answer.";
-      } catch (error) {
-        console.error("AI Tutor Server Error:", error);
-        throw new Error(error.message || "Couldn't connect to the AI chatbot server. Please check your network.");
-      }
+      // AI Tutor backend API disabled after course completion.
+      return "This course has concluded, so the live AI Tutor API has been disabled. Please refer to the learning materials and guides on this page.";
     }
 
     let isSending = false;
